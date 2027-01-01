@@ -195,6 +195,36 @@ class VectorTest {
     }
 
     @Test
+    fun `should destructure by position in a lambda and in a for loop`() {
+        // given
+        val points = listOf(Vec2(1.0, 2.0), Vec2(3.0, 5.0))
+        val looped = mutableListOf<Double>()
+
+        // when
+        val mapped = points.map { [a, b] -> b - a }
+        for ([a, b] in points) looped += b - a
+
+        // then
+        assert(mapped == listOf(1.0, 2.0))
+        assert(looped == listOf(1.0, 2.0))
+    }
+
+    @Test
+    fun `should destructure by name in a lambda and in a for loop`() {
+        // given
+        val points = listOf(Vec2(1.0, 2.0), Vec2(3.0, 5.0))
+        val looped = mutableListOf<Double>()
+
+        // when
+        val mapped = points.map { (y, x) -> y - x }
+        for ((y, x) in points) looped += y - x
+
+        // then
+        assert(mapped == listOf(1.0, 2.0))
+        assert(looped == listOf(1.0, 2.0))
+    }
+
+    @Test
     fun `should reject index out of bounds`() {
         // then
         assertFailsWith<IndexOutOfBoundsException> { Vec2(0.0)[2] }

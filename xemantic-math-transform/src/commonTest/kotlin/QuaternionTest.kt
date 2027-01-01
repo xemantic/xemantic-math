@@ -227,6 +227,25 @@ class QuaternionTest {
     }
 
     @Test
+    fun `should destructure by position`() {
+        // when
+        val [a, b, c, d] = Quaternion(1.0, 2.0, 3.0, 4.0)
+
+        // then
+        assert(a == 1.0 && b == 2.0 && c == 3.0 && d == 4.0)
+    }
+
+    @Test
+    fun `should destructure by name`() {
+        // when
+        val (w, x) = Quaternion(1.0, 2.0, 3.0, 4.0)
+
+        // then
+        assert(x == 1.0)
+        assert(w == 4.0)
+    }
+
+    @Test
     fun `should compare the components`() {
         // given
         val q = Quaternion(1.0, 2.0, 3.0, 4.0)

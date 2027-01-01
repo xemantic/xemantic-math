@@ -54,7 +54,13 @@ public value class Vec2(
         else -> throw IndexOutOfBoundsException("Vec2 has no component $index")
     }
 
-    /** With the other `component` functions, allows destructuring by position: `val [x, y] = v`. */
+    /**
+     * With the other `component` functions, allows destructuring by position: `val [x, y] = v`.
+     *
+     * `val (x, y) = v` takes the properties by name instead, but only in code compiled with `-Xfull-value-classes`.
+     * Compiled with `-Xskip-prerelease-check` in its place, or with the language version 2.4, it calls these functions,
+     * so `val (y, x) = v` gives the components swapped, without a warning.
+     */
     public inline operator fun component1(): Double = x
 
     public inline operator fun component2(): Double = y

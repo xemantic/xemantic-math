@@ -195,6 +195,36 @@ class VectorFloatTest {
     }
 
     @Test
+    fun `should destructure by position in a lambda and in a for loop`() {
+        // given
+        val points = listOf(Vec2f(1f, 2f), Vec2f(3f, 5f))
+        val looped = mutableListOf<Float>()
+
+        // when
+        val mapped = points.map { [a, b] -> b - a }
+        for ([a, b] in points) looped += b - a
+
+        // then
+        assert(mapped == listOf(1f, 2f))
+        assert(looped == listOf(1f, 2f))
+    }
+
+    @Test
+    fun `should destructure by name in a lambda and in a for loop`() {
+        // given
+        val points = listOf(Vec2f(1f, 2f), Vec2f(3f, 5f))
+        val looped = mutableListOf<Float>()
+
+        // when
+        val mapped = points.map { (y, x) -> y - x }
+        for ((y, x) in points) looped += y - x
+
+        // then
+        assert(mapped == listOf(1f, 2f))
+        assert(looped == listOf(1f, 2f))
+    }
+
+    @Test
     fun `should reject index out of bounds`() {
         // then
         assertFailsWith<IndexOutOfBoundsException> { Vec2f(0f)[2] }
