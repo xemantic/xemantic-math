@@ -93,20 +93,20 @@ The other modules use it in their tests too.
   The corners share the steps of the hash, 14 instead of 24.
   The gradient is chosen by comparisons instead of a `when` with 12 branches, which is 1.4 times faster on the JVM,
   and up to 4 times on Kotlin/Native when the positions are random, because the processor cannot predict such a jump.
-  Positions from 0 to 1 need no division, which saves another 10 to 15 %.
   Calculating the signs without branches was slower, except on the JVM with random positions, and slightly on JS.
+  Positions from 0 to 1 need no division, which saves another 10 to 15 % (compare `repeating3InTexture` with `repeating3`).
+- The seed of `repeatingNoise()` is mixed on its own, before it meets the cell.
+  Xored with the cell as it is, a seed smaller than the number of cells only changed the order of the columns:
+  the seed 4 with 8 cells gave the noise of the seed 0, moved by half of the texture.
 - `hash()` is calculated on `Int`, so it gives exactly the same numbers in both precisions.
   The functions which the noise uses internally, like `permute()`, are not public, because they work only within these algorithms.
-
 - `gradientNoise()` is for everything which does not have to match webgl-noise, nor to repeat.
   Its slopes are chosen by a hash on `Int`, so it has a `seed`, does not repeat after 289, and needs no lookup table, also in GLSL ES 3.00.
   - On macosArm64 it takes about a third of the time of `perlinNoise()` and `simplexNoise()`, in two dimensions 30 to 40 % (see `NoiseBenchmark`).
   - It starts with the hash of `repeatingNoise()`, but adds one more multiplication.
     Without it the directions of cells next to each other are related:
     in two dimensions, with the directions taken from the highest bits, the correlation with cells further along y was up to 0.39, visible as stripes, in three dimensions 0.16.
-  - The seed is multiplied first. In `repeatingNoise()` it is not, so there the seeds 0 and 1 swap neighboring cells,
-    and the noises of small seeds correlate by 0.5 when shifted by a cell or two.
-    It cannot be changed there, use seeds which are far from each other, or `gradientNoise()`.
+  - The seed is mixed on its own too, for the same reason as in `repeatingNoise()`.
   - The 8 directions in two dimensions start at 22.5 degrees, so none is parallel to the cells.
   - It is not clamped, which would cost time and give a crease, so it may exceed 1 by about a hundredth.
 - `fbm()` is built only on `gradientNoise()`, without a parameter for the noise function, because a shader cannot take one.

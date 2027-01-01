@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Kazimierz Pogoda / Xemantic
+ * Copyright 2027 Kazimierz Pogoda / Xemantic
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -85,8 +85,44 @@ class RepeatingNoiseTest {
             positions.map { repeatingNoise(it, cells = 8, seed) }
         }
 
+        val distinct = noises.toSet().size
+
         // then
-        assert(noises.toSet().size == noises.size)
+        assert(distinct == 5)
+    }
+
+    @Test
+    fun `should not give the noise of another seed moved by some cells`() {
+        // given
+        val positions = (0 until 100).map { Vec3(it * 0.137, it * 0.071, it * 0.213) }
+
+        // when
+        val smallestDifference = listOf(4, 8, 16).flatMap { cells ->
+            (1..16).flatMap { seed ->
+                (0 until cells).map { shift ->
+                    val moved = Vec3(shift / cells.toDouble(), 0.0, 0.0)
+                    positions.maxOf { abs(repeatingNoise(it, cells, seed) - repeatingNoise(it + moved, cells, seed = 0)) }
+                }
+            }
+        }.min()
+
+        // then
+        assert(smallestDifference > 0.1)
+    }
+
+    @Test
+    fun `should not give the columns of another seed in another order`() {
+        // given
+        val seeds = (-32..32) + listOf(Int.MIN_VALUE, Int.MAX_VALUE)
+
+        // when
+        val distinct = seeds.flatMap { seed ->
+            val hashSeed = hashedSeed(seed)
+            (0 until 64).map { hashedX(hashSeed, it) }
+        }.toSet().size
+
+        // then
+        assert(distinct == seeds.size * 64)
     }
 
     @Test

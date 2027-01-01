@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Kazimierz Pogoda / Xemantic
+ * Copyright 2027 Kazimierz Pogoda / Xemantic
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,6 +26,9 @@ import kotlin.math.floor
  *
  * The [cells] have to be positive, otherwise the result is undefined, and for 0 cells it may fail with a division by zero.
  * The components of [p] multiplied by the [cells] have to fit into an `Int`, beyond that the result is undefined.
+ * Long before that a `Float` runs out of precision: the further this product is from 0, the fewer bits are left for the place inside of a cell,
+ * so the noise turns into steps, and from 2^24 (16,777,216) on, where a `Float` has no fraction at all, it is 0 everywhere.
+ * A shader does the same, so it is not corrected here, keep the positions close to 0 or use the `Double` overload.
  *
  * @param p the position, from 0 to 1 for the coordinates of a texture, but it can be any other, also negative.
  * @param cells the number of cells between 0 and 1, in each direction, so about how many bumps there are.
@@ -47,8 +50,9 @@ private fun repeating(px: Float, py: Float, pz: Float, cells: Int, seed: Int): F
     val k0 = wrapped(k.toInt(), cells)
     val j1 = next(j0, cells)
     val k1 = next(k0, cells)
-    val h0 = hashedX(seed, i0)
-    val h1 = hashedX(seed, next(i0, cells))
+    val hs = hashedSeed(seed)
+    val h0 = hashedX(hs, i0)
+    val h1 = hashedX(hs, next(i0, cells))
     val h00 = hashedY(h0, j0)
     val h10 = hashedY(h1, j0)
     val h01 = hashedY(h0, j1)

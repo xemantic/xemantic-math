@@ -30,6 +30,9 @@ class NoiseBenchmark {
 
     private val positions = FloatArray(COUNT * 3) { (it * 7919 % 4099) * 0.031f - 60f }
 
+    /** From 0 to 1, as the coordinates of a texture, where repeatingNoise() needs no division. */
+    private val texturePositions = FloatArray(COUNT * 3) { (it * 7919 % 4099) / 4099f }
+
     @Benchmark
     fun simplex2(): Float {
         var sum = 0f
@@ -116,6 +119,16 @@ class NoiseBenchmark {
         for (i in 0 until COUNT) {
             val o = i * 3
             sum += repeatingNoise(Vec3f(positions[o], positions[o + 1], positions[o + 2]), CELLS, SEED)
+        }
+        return sum
+    }
+
+    @Benchmark
+    fun repeating3InTexture(): Float {
+        var sum = 0f
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += repeatingNoise(Vec3f(texturePositions[o], texturePositions[o + 1], texturePositions[o + 2]), CELLS, SEED)
         }
         return sum
     }
@@ -256,6 +269,16 @@ class NoiseBenchmark {
         for (i in 0 until COUNT) {
             val o = i * 3
             sum += repeatingNoise(Vec3(positions[o].toDouble(), positions[o + 1].toDouble(), positions[o + 2].toDouble()), CELLS, SEED)
+        }
+        return sum
+    }
+
+    @Benchmark
+    fun repeating3InTextureDouble(): Double {
+        var sum = 0.0
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += repeatingNoise(Vec3(texturePositions[o].toDouble(), texturePositions[o + 1].toDouble(), texturePositions[o + 2].toDouble()), CELLS, SEED)
         }
         return sum
     }
