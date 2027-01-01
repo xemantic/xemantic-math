@@ -62,6 +62,8 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   Scratch tests used to probe behavior are fine, but replace them with a named regression test before finishing.
 - Tests keep the `// given`, `// when`, `// then` comment structure — AI agents tend to omit it.
   In a functional-style test where the setup is inlined into the action, `// given` may be omitted, but `// when` and `// then` stay.
+  A test which is only a list of assertions, each calling the tested function inline (`assert(-Vec2(1.0, -2.0) == Vec2(-1.0, 2.0))`), needs only `// then`:
+  moving every result to a value, just to have a `// when`, would double such a test without making it clearer.
 - Assert a boolean expression with `assert(expr)` from `com.xemantic.kotlin.test` — it is power-assert-instrumented by the `build-logic` convention plugin, so a failure prints every subvalue of the expression.
   Do not fall back to `assertEquals` / `assertTrue` / `assertNotNull` from `kotlin.test`, which discard that information.
 - Never assert on wall-clock time (a ratio or a bound) in `commonTest`: it runs on every target under whatever CI load there is, and fails with no code change.
@@ -69,15 +71,16 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
 
 ### Working with AI agents
 
+- The `xemantic-math` skill in `skills` is only for the users of the library, who install it in their projects.
+  Do not link or copy it to `.claude/skills` or `.agents/skills` here:
+  an agent working on the library should analyze its source code, instead of being anchored by the description for the users.
+  Update it together with the public API, and compile its examples in a scratch test, also those which it says do not compile.
 - In Claude Code "auto mode", never commit on your own — leave the changes in the working tree so the developer can review the diff first, and commit only when explicitly asked.
 - The copyright year range (e.g. 2025-2026) is applied on autosave — a new file uses only the current year.
 
 ## Known gotchas
 
 - After upgrading the Gradle wrapper, `jvmTest` may fail with `NoSuchFileException: build/test-results/jvmTest/binary/in-progress-results-generic.bin`, because the results of the previous Gradle version are stale — delete `build/test-results` (or run `clean`) and retry.
-- The `rootPackageJson` and `wasmRootPackageJson` tasks do not track yarn `resolution(...)` entries as inputs,
-  so after changing them the lock files stay stale unless these tasks are forced with `--rerun`
-  (see the comment above `npmResolutions` in `build.gradle.kts` for the full command).
 - Dependabot alerts on `kotlin-js-store/yarn.lock` and `kotlin-js-store/wasm/yarn.lock` concern only the Kotlin/JS test tooling (mocha, karma, webpack),
   none of which ships in the published artifacts —
   dismiss them on GitHub as "vulnerable code is not actually used" instead of forcing versions via yarn resolutions,
@@ -110,8 +113,13 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   A shared interface would be 5 to 18 times slower, so change both copies together.
 - The vector functions are `inline` on purpose, despite `NOTHING_TO_INLINE`:
   Kotlin/Native keeps a temporary vector off the heap only if the function creating it was inlined by Kotlin, inlining by LLVM comes too late,
-  and it halves the time of particle and mesh calculations there (see `xemantic-math-benchmarks`).
+  and on macosArm64 it halves the time of `ParticlesBenchmark.vectors`, and takes 20 to 30 % off its double variant and off `MeshNormalsBenchmark`.
   Large bodies, like `inverse`, stay regular functions to not bloat the binaries.
+- On Kotlin/Native the vectors stay 4 to 6 times slower than the same calculation on scalars, while on the JVM they are equally fast.
+  Nothing is allocated on the heap anymore, but a value class is not flattened there:
+  each temporary vector is an object on the stack, zeroed, written and read back from memory (seen in the disassembly of `ParticlesBenchmark.vectors`).
+  Only the compiler can change it, so do not look for the fix in the library, and write a hot loop meant for Native on scalars, as the noise does.
+  The proposals to follow are [KT-90090](https://youtrack.jetbrains.com/issue/KT-90090) and [KT-90073](https://youtrack.jetbrains.com/issue/KT-90073), neither is in Kotlin 2.5.0.
 
 ## Anti-patterns to avoid
 

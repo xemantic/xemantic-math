@@ -19,12 +19,21 @@ package com.xemantic.math.benchmarks
 import com.xemantic.math.*
 import kotlinx.benchmark.*
 
-/** The input and output are always floats, which is what the GPU needs. One simulation step of particles pulled by an attractor, with drag, stored in float arrays. */
+/**
+ * One simulation step of particles pulled by an attractor, with drag.
+ * The input and output are always float arrays, which is what the GPU needs.
+ *
+ * The step is written to separate arrays, so every invocation calculates the same.
+ * Fed back to the input, the particles come to rest during the warmup, with velocities stuck at subnormal floats,
+ * which are slow on some CPUs.
+ */
 @State(Scope.Benchmark)
 class ParticlesBenchmark {
 
     private val positions = FloatArray(COUNT * 3) { (it % 13) * 0.1f - 0.6f }
     private val velocities = FloatArray(COUNT * 3) { (it % 11) * 0.1f - 0.5f }
+    private val newPositions = FloatArray(COUNT * 3)
+    private val newVelocities = FloatArray(COUNT * 3)
 
     @Benchmark
     fun vectors(): FloatArray {
@@ -38,14 +47,14 @@ class ParticlesBenchmark {
             val force = toAttractor / (dot(toAttractor, toAttractor) + 0.1f)
             val newVelocity = (velocity + force * dt) * 0.999f
             val newPosition = position + newVelocity * dt
-            positions[o] = newPosition.x
-            positions[o + 1] = newPosition.y
-            positions[o + 2] = newPosition.z
-            velocities[o] = newVelocity.x
-            velocities[o + 1] = newVelocity.y
-            velocities[o + 2] = newVelocity.z
+            newPositions[o] = newPosition.x
+            newPositions[o + 1] = newPosition.y
+            newPositions[o + 2] = newPosition.z
+            newVelocities[o] = newVelocity.x
+            newVelocities[o + 1] = newVelocity.y
+            newVelocities[o + 2] = newVelocity.z
         }
-        return positions
+        return newPositions
     }
 
     @Benchmark
@@ -63,14 +72,14 @@ class ParticlesBenchmark {
             val vx = (velocities[o] + tx / d * dt) * 0.999f
             val vy = (velocities[o + 1] + ty / d * dt) * 0.999f
             val vz = (velocities[o + 2] + tz / d * dt) * 0.999f
-            positions[o] = px + vx * dt
-            positions[o + 1] = py + vy * dt
-            positions[o + 2] = pz + vz * dt
-            velocities[o] = vx
-            velocities[o + 1] = vy
-            velocities[o + 2] = vz
+            newPositions[o] = px + vx * dt
+            newPositions[o + 1] = py + vy * dt
+            newPositions[o + 2] = pz + vz * dt
+            newVelocities[o] = vx
+            newVelocities[o + 1] = vy
+            newVelocities[o + 2] = vz
         }
-        return positions
+        return newPositions
     }
 
     @Benchmark
@@ -85,14 +94,14 @@ class ParticlesBenchmark {
             val force = toAttractor / (dot(toAttractor, toAttractor) + 0.1)
             val newVelocity = (velocity + force * dt) * 0.999
             val newPosition = position + newVelocity * dt
-            positions[o] = newPosition.x.toFloat()
-            positions[o + 1] = newPosition.y.toFloat()
-            positions[o + 2] = newPosition.z.toFloat()
-            velocities[o] = newVelocity.x.toFloat()
-            velocities[o + 1] = newVelocity.y.toFloat()
-            velocities[o + 2] = newVelocity.z.toFloat()
+            newPositions[o] = newPosition.x.toFloat()
+            newPositions[o + 1] = newPosition.y.toFloat()
+            newPositions[o + 2] = newPosition.z.toFloat()
+            newVelocities[o] = newVelocity.x.toFloat()
+            newVelocities[o + 1] = newVelocity.y.toFloat()
+            newVelocities[o + 2] = newVelocity.z.toFloat()
         }
-        return positions
+        return newPositions
     }
 
     @Benchmark
@@ -110,14 +119,14 @@ class ParticlesBenchmark {
             val vx = (velocities[o].toDouble() + tx / d * dt) * 0.999
             val vy = (velocities[o + 1].toDouble() + ty / d * dt) * 0.999
             val vz = (velocities[o + 2].toDouble() + tz / d * dt) * 0.999
-            positions[o] = (px + vx * dt).toFloat()
-            positions[o + 1] = (py + vy * dt).toFloat()
-            positions[o + 2] = (pz + vz * dt).toFloat()
-            velocities[o] = vx.toFloat()
-            velocities[o + 1] = vy.toFloat()
-            velocities[o + 2] = vz.toFloat()
+            newPositions[o] = (px + vx * dt).toFloat()
+            newPositions[o + 1] = (py + vy * dt).toFloat()
+            newPositions[o + 2] = (pz + vz * dt).toFloat()
+            newVelocities[o] = vx.toFloat()
+            newVelocities[o + 1] = vy.toFloat()
+            newVelocities[o + 2] = vz.toFloat()
         }
-        return positions
+        return newPositions
     }
 
 }

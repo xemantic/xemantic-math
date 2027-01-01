@@ -41,6 +41,8 @@ class ConversionsTest {
         val m4f = Mat4f(m3f) * 2f
 
         // then
+        assert(Mat2f(1f, 2f, 3f, 4f).toMat2() == Mat2(1.0, 2.0, 3.0, 4.0))
+        assert(Mat2(1.0, 2.0, 3.0, 4.0).toMat2f() == Mat2f(1f, 2f, 3f, 4f))
         assert(m3f.toMat3() == m3)
         assert(m3.toMat3f() == m3f)
         assert(m4f.toMat4() == m4)

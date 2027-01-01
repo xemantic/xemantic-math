@@ -19,11 +19,18 @@
 package com.xemantic.math
 
 /** Multiplies matrices component-wise, unlike the `*` operator. */
+public inline fun matrixCompMult(x: Mat2f, y: Mat2f): Mat2f = Mat2f(x[0] * y[0], x[1] * y[1])
+
 public inline fun matrixCompMult(x: Mat3f, y: Mat3f): Mat3f = Mat3f(x[0] * y[0], x[1] * y[1], x[2] * y[2])
 
 public inline fun matrixCompMult(x: Mat4f, y: Mat4f): Mat4f = Mat4f(x[0] * y[0], x[1] * y[1], x[2] * y[2], x[3] * y[3])
 
 /** Swaps rows with columns. */
+public inline fun transpose(m: Mat2f): Mat2f = Mat2f(
+    m[0].x, m[1].x,
+    m[0].y, m[1].y
+)
+
 public inline fun transpose(m: Mat3f): Mat3f = Mat3f(
     m[0].x, m[1].x, m[2].x,
     m[0].y, m[1].y, m[2].y,
@@ -37,11 +44,18 @@ public inline fun transpose(m: Mat4f): Mat4f = Mat4f(
     m[0].w, m[1].w, m[2].w, m[3].w
 )
 
+public inline fun determinant(m: Mat2f): Float = m[0].x * m[1].y - m[1].x * m[0].y
+
 public inline fun determinant(m: Mat3f): Float = dot(m[0], cross(m[1], m[2]))
 
 public fun determinant(m: Mat4f): Float = MinorsFloat(m).determinant
 
 /** Inverts the matrix. The result for a singular one is undefined, as in GLSL. */
+public inline fun inverse(m: Mat2f): Mat2f = Mat2f(
+    m[1].y, -m[0].y,
+    -m[1].x, m[0].x
+) / determinant(m)
+
 public fun inverse(m: Mat3f): Mat3f = transpose(
     Mat3f(cross(m[1], m[2]), cross(m[2], m[0]), cross(m[0], m[1]))
 ) / determinant(m)

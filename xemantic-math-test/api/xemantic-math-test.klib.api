@@ -6,6 +6,10 @@
 // - Show declarations: true
 
 // Library unique name: <com.xemantic.math:xemantic-math-test>
+final fun (com.xemantic.math/Mat2).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat2): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat2(com.xemantic.math.Mat2){}[0]
+final fun (com.xemantic.math/Mat2).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat2, kotlin/Double): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat2(com.xemantic.math.Mat2;kotlin.Double){}[0]
+final fun (com.xemantic.math/Mat2f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat2f): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat2f(com.xemantic.math.Mat2f){}[0]
+final fun (com.xemantic.math/Mat2f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat2f, kotlin/Float): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat2f(com.xemantic.math.Mat2f;kotlin.Float){}[0]
 final fun (com.xemantic.math/Mat3).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat3): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat3(com.xemantic.math.Mat3){}[0]
 final fun (com.xemantic.math/Mat3).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat3, kotlin/Double): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat3(com.xemantic.math.Mat3;kotlin.Double){}[0]
 final fun (com.xemantic.math/Mat3f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat3f): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat3f(com.xemantic.math.Mat3f){}[0]

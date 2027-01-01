@@ -17,6 +17,7 @@
 package com.xemantic.math.test
 
 import com.xemantic.kotlin.test.assert
+import com.xemantic.math.Mat2f
 import com.xemantic.math.Mat3f
 import com.xemantic.math.Mat4f
 import com.xemantic.math.Vec2f
@@ -60,10 +61,15 @@ class IsCloseToFloatTest {
         assert(Float.NEGATIVE_INFINITY isCloseTo Float.NEGATIVE_INFINITY)
         assert(!(Float.POSITIVE_INFINITY isCloseTo Float.NEGATIVE_INFINITY))
         assert(!(Float.POSITIVE_INFINITY isCloseTo Float.MAX_VALUE))
+        assert(Float.POSITIVE_INFINITY.isCloseTo(Float.POSITIVE_INFINITY, tolerance = Float.POSITIVE_INFINITY))
+        assert(!Float.POSITIVE_INFINITY.isCloseTo(Float.NEGATIVE_INFINITY, tolerance = Float.POSITIVE_INFINITY))
+        assert(!Float.POSITIVE_INFINITY.isCloseTo(1f, tolerance = Float.POSITIVE_INFINITY))
+        assert(!1f.isCloseTo(Float.NEGATIVE_INFINITY, tolerance = Float.POSITIVE_INFINITY))
+        assert(1f.isCloseTo(-1f, tolerance = Float.POSITIVE_INFINITY))
     }
 
     @Test
-    fun `should compare every component of Vec2`() {
+    fun `should compare every component of Vec2f`() {
         // given
         val v = Vec2f(1.0f)
         val axes = listOf(Vec2f.UNIT_X, Vec2f.UNIT_Y)
@@ -76,7 +82,7 @@ class IsCloseToFloatTest {
     }
 
     @Test
-    fun `should compare every component of Vec3`() {
+    fun `should compare every component of Vec3f`() {
         // given
         val v = Vec3f(1.0f)
         val axes = listOf(Vec3f.UNIT_X, Vec3f.UNIT_Y, Vec3f.UNIT_Z)
@@ -89,7 +95,7 @@ class IsCloseToFloatTest {
     }
 
     @Test
-    fun `should compare every component of Vec4`() {
+    fun `should compare every component of Vec4f`() {
         // given
         val v = Vec4f(1.0f)
         val axes = listOf(Vec4f.UNIT_X, Vec4f.UNIT_Y, Vec4f.UNIT_Z, Vec4f.UNIT_W)
@@ -102,7 +108,27 @@ class IsCloseToFloatTest {
     }
 
     @Test
-    fun `should compare every component of Mat3`() {
+    fun `should compare every component of Mat2f`() {
+        // given
+        val m = Mat2f(1f)
+        val axes = listOf(Vec2f.UNIT_X, Vec2f.UNIT_Y)
+        val units = axes.flatMap { axis ->
+            listOf(
+                Mat2f(axis, Vec2f.ZERO),
+                Mat2f(Vec2f.ZERO, axis)
+            )
+        }
+
+        // then
+        assert(m isCloseTo m)
+        assert(units.all { m isCloseTo m + it * 5e-6f })
+        assert(units.none { m isCloseTo m + it * 2e-5f })
+        assert(units.all { m.isCloseTo(m + it * 0.25f, tolerance = 0.25f) })
+        assert(units.none { m.isCloseTo(m + it * 0.5f, tolerance = 0.25f) })
+    }
+
+    @Test
+    fun `should compare every component of Mat3f`() {
         // given
         val m = Mat3f(1.0f)
         val axes = listOf(Vec3f.UNIT_X, Vec3f.UNIT_Y, Vec3f.UNIT_Z)
@@ -123,7 +149,7 @@ class IsCloseToFloatTest {
     }
 
     @Test
-    fun `should compare every component of Mat4`() {
+    fun `should compare every component of Mat4f`() {
         // given
         val m = Mat4f(1.0f)
         val axes = listOf(Vec4f.UNIT_X, Vec4f.UNIT_Y, Vec4f.UNIT_Z, Vec4f.UNIT_W)

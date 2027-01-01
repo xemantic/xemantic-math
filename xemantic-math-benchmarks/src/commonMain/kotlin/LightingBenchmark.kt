@@ -92,7 +92,7 @@ class LightingBenchmark {
 
     @Benchmark
     fun doubleScalars(): Double {
-        val ll = 1.0 / sqrt(lx.toDouble() * lx + ly * ly + lz * lz)
+        val ll = 1.0 / sqrt(lx.toDouble() * lx + ly.toDouble() * ly + lz.toDouble() * lz)
         val lightX = lx * ll
         val lightY = ly * ll
         val lightZ = lz * ll

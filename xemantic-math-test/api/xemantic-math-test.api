@@ -1,6 +1,8 @@
 public final class com/xemantic/math/test/IsCloseToFloatKt {
 	public static final fun isCloseTo (FF)Z
 	public static final fun isCloseTo (FFF)Z
+	public static final fun isCloseTo (Lcom/xemantic/math/Mat2f;Lcom/xemantic/math/Mat2f;)Z
+	public static final fun isCloseTo (Lcom/xemantic/math/Mat2f;Lcom/xemantic/math/Mat2f;F)Z
 	public static final fun isCloseTo (Lcom/xemantic/math/Mat3f;Lcom/xemantic/math/Mat3f;)Z
 	public static final fun isCloseTo (Lcom/xemantic/math/Mat3f;Lcom/xemantic/math/Mat3f;F)Z
 	public static final fun isCloseTo (Lcom/xemantic/math/Mat4f;Lcom/xemantic/math/Mat4f;)Z
@@ -16,6 +18,8 @@ public final class com/xemantic/math/test/IsCloseToFloatKt {
 public final class com/xemantic/math/test/IsCloseToKt {
 	public static final fun isCloseTo (DD)Z
 	public static final fun isCloseTo (DDD)Z
+	public static final fun isCloseTo (Lcom/xemantic/math/Mat2;Lcom/xemantic/math/Mat2;)Z
+	public static final fun isCloseTo (Lcom/xemantic/math/Mat2;Lcom/xemantic/math/Mat2;D)Z
 	public static final fun isCloseTo (Lcom/xemantic/math/Mat3;Lcom/xemantic/math/Mat3;)Z
 	public static final fun isCloseTo (Lcom/xemantic/math/Mat3;Lcom/xemantic/math/Mat3;D)Z
 	public static final fun isCloseTo (Lcom/xemantic/math/Mat4;Lcom/xemantic/math/Mat4;)Z

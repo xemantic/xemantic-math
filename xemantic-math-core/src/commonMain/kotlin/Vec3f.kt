@@ -40,6 +40,9 @@ public value class Vec3f(
 
     public constructor(x: Float, yz: Vec2f) : this(x, yz.x, yz.y)
 
+    /** Takes the first three components of [v], as `vec3(v)` does in GLSL. */
+    public constructor(v: Vec4f) : this(v.x, v.y, v.z)
+
     public val r: Float inline get() = x
     public val g: Float inline get() = y
     public val b: Float inline get() = z

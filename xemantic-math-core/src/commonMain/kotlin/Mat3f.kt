@@ -48,6 +48,13 @@ public value class Mat3f(
         Vec3f(0f, 0f, v)
     )
 
+    /** Extends [m] with the last row and column of the identity matrix. */
+    public constructor(m: Mat2f) : this(
+        Vec3f(m[0], 0f),
+        Vec3f(m[1], 0f),
+        Vec3f(0f, 0f, 1f)
+    )
+
     /** Takes the upper-left 3x3 part of [m]. */
     public constructor(m: Mat4f) : this(m[0].xyz, m[1].xyz, m[2].xyz)
 
@@ -63,9 +70,18 @@ public value class Mat3f(
 
     public inline operator fun minus(m: Mat3f): Mat3f = Mat3f(c0 - m.c0, c1 - m.c1, c2 - m.c2)
 
+    /** Adds [s] to every component. */
+    public inline operator fun plus(s: Float): Mat3f = Mat3f(c0 + s, c1 + s, c2 + s)
+
+    /** Subtracts [s] from every component. */
+    public inline operator fun minus(s: Float): Mat3f = Mat3f(c0 - s, c1 - s, c2 - s)
+
     public inline operator fun times(s: Float): Mat3f = Mat3f(c0 * s, c1 * s, c2 * s)
 
     public inline operator fun div(s: Float): Mat3f = Mat3f(c0 / s, c1 / s, c2 / s)
+
+    /** Divides component by component, it is not a multiplication by the [inverse]. */
+    public inline operator fun div(m: Mat3f): Mat3f = Mat3f(c0 / m.c0, c1 / m.c1, c2 / m.c2)
 
     /** Multiplies this matrix by the column vector [v]. */
     public inline operator fun times(v: Vec3f): Vec3f = c0 * v.x + c1 * v.y + c2 * v.z
@@ -86,4 +102,10 @@ public value class Mat3f(
 
 }
 
+public inline operator fun Float.plus(m: Mat3f): Mat3f = m + this
+
+public inline operator fun Float.minus(m: Mat3f): Mat3f = Mat3f(this - m.c0, this - m.c1, this - m.c2)
+
 public inline operator fun Float.times(m: Mat3f): Mat3f = m * this
+
+public inline operator fun Float.div(m: Mat3f): Mat3f = Mat3f(this / m.c0, this / m.c1, this / m.c2)

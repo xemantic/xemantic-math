@@ -35,6 +35,12 @@ public value class Vec2f(
     /** Creates a vector with all the components set to [v]. */
     public constructor(v: Float) : this(v, v)
 
+    /** Takes the first two components of [v], as `vec2(v)` does in GLSL. */
+    public constructor(v: Vec3f) : this(v.x, v.y)
+
+    /** Takes the first two components of [v], as `vec2(v)` does in GLSL. */
+    public constructor(v: Vec4f) : this(v.x, v.y)
+
     public val r: Float inline get() = x
     public val g: Float inline get() = y
 
@@ -63,6 +69,9 @@ public value class Vec2f(
     public inline operator fun times(s: Float): Vec2f = Vec2f(x * s, y * s)
 
     public inline operator fun div(s: Float): Vec2f = Vec2f(x / s, y / s)
+
+    /** Multiplies this row vector by the matrix [m]. */
+    public inline operator fun times(m: Mat2f): Vec2f = Vec2f(dot(this, m[0]), dot(this, m[1]))
 
     public inline operator fun unaryMinus(): Vec2f = Vec2f(-x, -y)
 

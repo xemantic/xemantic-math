@@ -52,6 +52,14 @@ public value class Mat4f(
         Vec4f(0f, 0f, 0f, v)
     )
 
+    /** Extends [m] with the last two rows and columns of the identity matrix. */
+    public constructor(m: Mat2f) : this(
+        Vec4f(m[0], 0f, 0f),
+        Vec4f(m[1], 0f, 0f),
+        Vec4f(0f, 0f, 1f, 0f),
+        Vec4f(0f, 0f, 0f, 1f)
+    )
+
     /** Extends [m] with the last row and column of the identity matrix. */
     public constructor(m: Mat3f) : this(
         Vec4f(m[0], 0f),
@@ -73,9 +81,18 @@ public value class Mat4f(
 
     public inline operator fun minus(m: Mat4f): Mat4f = Mat4f(c0 - m.c0, c1 - m.c1, c2 - m.c2, c3 - m.c3)
 
+    /** Adds [s] to every component. */
+    public inline operator fun plus(s: Float): Mat4f = Mat4f(c0 + s, c1 + s, c2 + s, c3 + s)
+
+    /** Subtracts [s] from every component. */
+    public inline operator fun minus(s: Float): Mat4f = Mat4f(c0 - s, c1 - s, c2 - s, c3 - s)
+
     public inline operator fun times(s: Float): Mat4f = Mat4f(c0 * s, c1 * s, c2 * s, c3 * s)
 
     public inline operator fun div(s: Float): Mat4f = Mat4f(c0 / s, c1 / s, c2 / s, c3 / s)
+
+    /** Divides component by component, it is not a multiplication by the [inverse]. */
+    public inline operator fun div(m: Mat4f): Mat4f = Mat4f(c0 / m.c0, c1 / m.c1, c2 / m.c2, c3 / m.c3)
 
     /** Multiplies this matrix by the column vector [v]. */
     public inline operator fun times(v: Vec4f): Vec4f = c0 * v.x + c1 * v.y + c2 * v.z + c3 * v.w
@@ -97,4 +114,10 @@ public value class Mat4f(
 
 }
 
+public inline operator fun Float.plus(m: Mat4f): Mat4f = m + this
+
+public inline operator fun Float.minus(m: Mat4f): Mat4f = Mat4f(this - m.c0, this - m.c1, this - m.c2, this - m.c3)
+
 public inline operator fun Float.times(m: Mat4f): Mat4f = m * this
+
+public inline operator fun Float.div(m: Mat4f): Mat4f = Mat4f(this / m.c0, this / m.c1, this / m.c2, this / m.c3)

@@ -48,6 +48,13 @@ public value class Mat3(
         Vec3(0.0, 0.0, v)
     )
 
+    /** Extends [m] with the last row and column of the identity matrix. */
+    public constructor(m: Mat2) : this(
+        Vec3(m[0], 0.0),
+        Vec3(m[1], 0.0),
+        Vec3(0.0, 0.0, 1.0)
+    )
+
     /** Takes the upper-left 3x3 part of [m]. */
     public constructor(m: Mat4) : this(m[0].xyz, m[1].xyz, m[2].xyz)
 
@@ -63,9 +70,18 @@ public value class Mat3(
 
     public inline operator fun minus(m: Mat3): Mat3 = Mat3(c0 - m.c0, c1 - m.c1, c2 - m.c2)
 
+    /** Adds [s] to every component. */
+    public inline operator fun plus(s: Double): Mat3 = Mat3(c0 + s, c1 + s, c2 + s)
+
+    /** Subtracts [s] from every component. */
+    public inline operator fun minus(s: Double): Mat3 = Mat3(c0 - s, c1 - s, c2 - s)
+
     public inline operator fun times(s: Double): Mat3 = Mat3(c0 * s, c1 * s, c2 * s)
 
     public inline operator fun div(s: Double): Mat3 = Mat3(c0 / s, c1 / s, c2 / s)
+
+    /** Divides component by component, it is not a multiplication by the [inverse]. */
+    public inline operator fun div(m: Mat3): Mat3 = Mat3(c0 / m.c0, c1 / m.c1, c2 / m.c2)
 
     /** Multiplies this matrix by the column vector [v]. */
     public inline operator fun times(v: Vec3): Vec3 = c0 * v.x + c1 * v.y + c2 * v.z
@@ -86,4 +102,10 @@ public value class Mat3(
 
 }
 
+public inline operator fun Double.plus(m: Mat3): Mat3 = m + this
+
+public inline operator fun Double.minus(m: Mat3): Mat3 = Mat3(this - m.c0, this - m.c1, this - m.c2)
+
 public inline operator fun Double.times(m: Mat3): Mat3 = m * this
+
+public inline operator fun Double.div(m: Mat3): Mat3 = Mat3(this / m.c0, this / m.c1, this / m.c2)
