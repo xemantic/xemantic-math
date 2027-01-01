@@ -30,7 +30,7 @@ GLSL is the reference, even if other languages have a built-in which it lacks.
 
 The package `com.xemantic.math` is reserved for `xemantic-math-core`, and means "has a direct counterpart in GLSL".
 No annotation is needed to mark such functions.
-The exceptions are what Kotlin itself needs, like `toVec3f()` or `Vec3.ZERO`, and the compiler plugin has to know them as well.
+The exceptions are what Kotlin itself needs, like `toVec3f()`, `Vec3.ZERO` or `component1()`, and the compiler plugin has to know them as well.
 
 When a function is added to `xemantic-math-core`, the compiler plugin has to learn it too, because it has its own list of names.
 
