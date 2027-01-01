@@ -1,0 +1,1821 @@
+public final class com/xemantic/math/CommonFunctionsFloatKt {
+	public static final fun abs (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun abs (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun abs (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun ceil (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun ceil (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun ceil (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun clamp (FFF)F
+	public static final fun clamp (Lcom/xemantic/math/Vec2f;FF)Lcom/xemantic/math/Vec2f;
+	public static final fun clamp (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun clamp (Lcom/xemantic/math/Vec3f;FF)Lcom/xemantic/math/Vec3f;
+	public static final fun clamp (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun clamp (Lcom/xemantic/math/Vec4f;FF)Lcom/xemantic/math/Vec4f;
+	public static final fun clamp (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun floor (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun floor (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun floor (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun fract (F)F
+	public static final fun fract (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun fract (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun fract (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun max (Lcom/xemantic/math/Vec2f;F)Lcom/xemantic/math/Vec2f;
+	public static final fun max (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun max (Lcom/xemantic/math/Vec3f;F)Lcom/xemantic/math/Vec3f;
+	public static final fun max (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun max (Lcom/xemantic/math/Vec4f;F)Lcom/xemantic/math/Vec4f;
+	public static final fun max (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun min (Lcom/xemantic/math/Vec2f;F)Lcom/xemantic/math/Vec2f;
+	public static final fun min (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun min (Lcom/xemantic/math/Vec3f;F)Lcom/xemantic/math/Vec3f;
+	public static final fun min (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun min (Lcom/xemantic/math/Vec4f;F)Lcom/xemantic/math/Vec4f;
+	public static final fun min (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun mix (FFF)F
+	public static final fun mix (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;F)Lcom/xemantic/math/Vec2f;
+	public static final fun mix (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun mix (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;F)Lcom/xemantic/math/Vec3f;
+	public static final fun mix (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun mix (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;F)Lcom/xemantic/math/Vec4f;
+	public static final fun mix (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun mod (FF)F
+	public static final fun mod (Lcom/xemantic/math/Vec2f;F)Lcom/xemantic/math/Vec2f;
+	public static final fun mod (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun mod (Lcom/xemantic/math/Vec3f;F)Lcom/xemantic/math/Vec3f;
+	public static final fun mod (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun mod (Lcom/xemantic/math/Vec4f;F)Lcom/xemantic/math/Vec4f;
+	public static final fun mod (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun round (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun round (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun round (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun sign (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun sign (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun sign (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun smoothstep (FFF)F
+	public static final fun smoothstep (FFLcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun smoothstep (FFLcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun smoothstep (FFLcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun smoothstep (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun smoothstep (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun smoothstep (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun step (FF)F
+	public static final fun step (FLcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun step (FLcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun step (FLcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun step (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun step (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun step (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun trunc (F)F
+	public static final fun trunc (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun trunc (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun trunc (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+}
+
+public final class com/xemantic/math/CommonFunctionsKt {
+	public static final fun abs (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun abs (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun abs (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun ceil (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun ceil (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun ceil (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun clamp (DDD)D
+	public static final fun clamp (Lcom/xemantic/math/Vec2;DD)Lcom/xemantic/math/Vec2;
+	public static final fun clamp (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun clamp (Lcom/xemantic/math/Vec3;DD)Lcom/xemantic/math/Vec3;
+	public static final fun clamp (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun clamp (Lcom/xemantic/math/Vec4;DD)Lcom/xemantic/math/Vec4;
+	public static final fun clamp (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun floor (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun floor (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun floor (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun fract (D)D
+	public static final fun fract (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun fract (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun fract (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun max (Lcom/xemantic/math/Vec2;D)Lcom/xemantic/math/Vec2;
+	public static final fun max (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun max (Lcom/xemantic/math/Vec3;D)Lcom/xemantic/math/Vec3;
+	public static final fun max (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun max (Lcom/xemantic/math/Vec4;D)Lcom/xemantic/math/Vec4;
+	public static final fun max (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun min (Lcom/xemantic/math/Vec2;D)Lcom/xemantic/math/Vec2;
+	public static final fun min (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun min (Lcom/xemantic/math/Vec3;D)Lcom/xemantic/math/Vec3;
+	public static final fun min (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun min (Lcom/xemantic/math/Vec4;D)Lcom/xemantic/math/Vec4;
+	public static final fun min (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun mix (DDD)D
+	public static final fun mix (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;D)Lcom/xemantic/math/Vec2;
+	public static final fun mix (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun mix (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;D)Lcom/xemantic/math/Vec3;
+	public static final fun mix (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun mix (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;D)Lcom/xemantic/math/Vec4;
+	public static final fun mix (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun mod (DD)D
+	public static final fun mod (Lcom/xemantic/math/Vec2;D)Lcom/xemantic/math/Vec2;
+	public static final fun mod (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun mod (Lcom/xemantic/math/Vec3;D)Lcom/xemantic/math/Vec3;
+	public static final fun mod (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun mod (Lcom/xemantic/math/Vec4;D)Lcom/xemantic/math/Vec4;
+	public static final fun mod (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun round (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun round (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun round (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun sign (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun sign (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun sign (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun smoothstep (DDD)D
+	public static final fun smoothstep (DDLcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun smoothstep (DDLcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun smoothstep (DDLcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun smoothstep (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun smoothstep (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun smoothstep (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun step (DD)D
+	public static final fun step (DLcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun step (DLcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun step (DLcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun step (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun step (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun step (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun trunc (D)D
+	public static final fun trunc (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun trunc (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun trunc (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+}
+
+public final class com/xemantic/math/ComponentsFloatKt {
+	public static final fun map (Lcom/xemantic/math/Vec2f;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/math/Vec2f;
+	public static final fun map (Lcom/xemantic/math/Vec3f;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/math/Vec3f;
+	public static final fun map (Lcom/xemantic/math/Vec4f;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/math/Vec4f;
+	public static final fun zip (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;Lkotlin/jvm/functions/Function2;)Lcom/xemantic/math/Vec2f;
+	public static final fun zip (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;Lkotlin/jvm/functions/Function2;)Lcom/xemantic/math/Vec3f;
+	public static final fun zip (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;Lkotlin/jvm/functions/Function2;)Lcom/xemantic/math/Vec4f;
+}
+
+public final class com/xemantic/math/ComponentsKt {
+	public static final fun map (Lcom/xemantic/math/Vec2;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/math/Vec2;
+	public static final fun map (Lcom/xemantic/math/Vec3;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/math/Vec3;
+	public static final fun map (Lcom/xemantic/math/Vec4;Lkotlin/jvm/functions/Function1;)Lcom/xemantic/math/Vec4;
+	public static final fun zip (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;Lkotlin/jvm/functions/Function2;)Lcom/xemantic/math/Vec2;
+	public static final fun zip (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;Lkotlin/jvm/functions/Function2;)Lcom/xemantic/math/Vec3;
+	public static final fun zip (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;Lkotlin/jvm/functions/Function2;)Lcom/xemantic/math/Vec4;
+}
+
+public final class com/xemantic/math/ConversionsKt {
+	public static final fun toMat3 (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3;
+	public static final fun toMat3f (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3f;
+	public static final fun toMat4 (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4;
+	public static final fun toMat4f (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4f;
+	public static final fun toVec2 (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2;
+	public static final fun toVec2f (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2f;
+	public static final fun toVec3 (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3;
+	public static final fun toVec3f (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3f;
+	public static final fun toVec4 (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4;
+	public static final fun toVec4f (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4f;
+}
+
+public final class com/xemantic/math/ExponentialFunctionsFloatKt {
+	public static final fun exp (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun exp (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun exp (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun exp2 (F)F
+	public static final fun exp2 (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun exp2 (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun exp2 (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun inversesqrt (F)F
+	public static final fun inversesqrt (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun inversesqrt (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun inversesqrt (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun log (F)F
+	public static final fun log (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun log (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun log (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun log2 (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun log2 (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun log2 (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun pow (FF)F
+	public static final fun pow (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun pow (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun pow (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun sqrt (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun sqrt (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun sqrt (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+}
+
+public final class com/xemantic/math/ExponentialFunctionsKt {
+	public static final fun exp (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun exp (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun exp (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun exp2 (D)D
+	public static final fun exp2 (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun exp2 (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun exp2 (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun inversesqrt (D)D
+	public static final fun inversesqrt (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun inversesqrt (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun inversesqrt (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun log (D)D
+	public static final fun log (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun log (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun log (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun log2 (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun log2 (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun log2 (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun pow (DD)D
+	public static final fun pow (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun pow (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun pow (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun sqrt (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun sqrt (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun sqrt (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+}
+
+public final class com/xemantic/math/GeometricFunctionsFloatKt {
+	public static final fun cross (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun distance (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)F
+	public static final fun distance (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)F
+	public static final fun distance (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)F
+	public static final fun dot (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)F
+	public static final fun dot (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)F
+	public static final fun dot (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)F
+	public static final fun faceforward (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun faceforward (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun faceforward (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun length (Lcom/xemantic/math/Vec2f;)F
+	public static final fun length (Lcom/xemantic/math/Vec3f;)F
+	public static final fun length (Lcom/xemantic/math/Vec4f;)F
+	public static final fun normalize (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun normalize (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun normalize (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun reflect (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun reflect (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun reflect (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun refract (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;F)Lcom/xemantic/math/Vec2f;
+	public static final fun refract (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;F)Lcom/xemantic/math/Vec3f;
+	public static final fun refract (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;F)Lcom/xemantic/math/Vec4f;
+}
+
+public final class com/xemantic/math/GeometricFunctionsKt {
+	public static final fun cross (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun distance (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)D
+	public static final fun distance (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)D
+	public static final fun distance (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)D
+	public static final fun dot (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)D
+	public static final fun dot (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)D
+	public static final fun dot (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)D
+	public static final fun faceforward (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun faceforward (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun faceforward (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun length (Lcom/xemantic/math/Vec2;)D
+	public static final fun length (Lcom/xemantic/math/Vec3;)D
+	public static final fun length (Lcom/xemantic/math/Vec4;)D
+	public static final fun normalize (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun normalize (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun normalize (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun reflect (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun reflect (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun reflect (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun refract (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;D)Lcom/xemantic/math/Vec2;
+	public static final fun refract (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;D)Lcom/xemantic/math/Vec3;
+	public static final fun refract (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;D)Lcom/xemantic/math/Vec4;
+}
+
+public final class com/xemantic/math/Mat3 {
+	public fun <init> (D)V
+	public fun <init> (DDDDDDDDD)V
+	public fun <init> (Lcom/xemantic/math/Mat4;)V
+	public fun <init> (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)V
+	public final fun div (D)Lcom/xemantic/math/Mat3;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)Lcom/xemantic/math/Vec3;
+	public final fun getC0 ()Lcom/xemantic/math/Vec3;
+	public final fun getC1 ()Lcom/xemantic/math/Vec3;
+	public final fun getC2 ()Lcom/xemantic/math/Vec3;
+	public fun hashCode ()I
+	public final fun minus (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
+	public final fun plus (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
+	public final fun times (D)Lcom/xemantic/math/Mat3;
+	public final fun times (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
+	public final fun times (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Mat3;
+}
+
+public final class com/xemantic/math/Mat3Kt {
+	public static final fun times (DLcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
+}
+
+public final class com/xemantic/math/Mat3f {
+	public fun <init> (F)V
+	public fun <init> (FFFFFFFFF)V
+	public fun <init> (Lcom/xemantic/math/Mat4f;)V
+	public fun <init> (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)V
+	public final fun div (F)Lcom/xemantic/math/Mat3f;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)Lcom/xemantic/math/Vec3f;
+	public final fun getC0 ()Lcom/xemantic/math/Vec3f;
+	public final fun getC1 ()Lcom/xemantic/math/Vec3f;
+	public final fun getC2 ()Lcom/xemantic/math/Vec3f;
+	public fun hashCode ()I
+	public final fun minus (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
+	public final fun plus (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
+	public final fun times (F)Lcom/xemantic/math/Mat3f;
+	public final fun times (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
+	public final fun times (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Mat3f;
+}
+
+public final class com/xemantic/math/Mat3fKt {
+	public static final fun times (FLcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
+}
+
+public final class com/xemantic/math/Mat4 {
+	public fun <init> (D)V
+	public fun <init> (DDDDDDDDDDDDDDDD)V
+	public fun <init> (Lcom/xemantic/math/Mat3;)V
+	public fun <init> (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)V
+	public final fun div (D)Lcom/xemantic/math/Mat4;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)Lcom/xemantic/math/Vec4;
+	public final fun getC0 ()Lcom/xemantic/math/Vec4;
+	public final fun getC1 ()Lcom/xemantic/math/Vec4;
+	public final fun getC2 ()Lcom/xemantic/math/Vec4;
+	public final fun getC3 ()Lcom/xemantic/math/Vec4;
+	public fun hashCode ()I
+	public final fun minus (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+	public final fun plus (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+	public final fun times (D)Lcom/xemantic/math/Mat4;
+	public final fun times (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+	public final fun times (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Mat4;
+}
+
+public final class com/xemantic/math/Mat4Kt {
+	public static final fun times (DLcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+}
+
+public final class com/xemantic/math/Mat4f {
+	public fun <init> (F)V
+	public fun <init> (FFFFFFFFFFFFFFFF)V
+	public fun <init> (Lcom/xemantic/math/Mat3f;)V
+	public fun <init> (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)V
+	public final fun div (F)Lcom/xemantic/math/Mat4f;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)Lcom/xemantic/math/Vec4f;
+	public final fun getC0 ()Lcom/xemantic/math/Vec4f;
+	public final fun getC1 ()Lcom/xemantic/math/Vec4f;
+	public final fun getC2 ()Lcom/xemantic/math/Vec4f;
+	public final fun getC3 ()Lcom/xemantic/math/Vec4f;
+	public fun hashCode ()I
+	public final fun minus (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+	public final fun plus (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+	public final fun times (F)Lcom/xemantic/math/Mat4f;
+	public final fun times (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+	public final fun times (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Mat4f;
+}
+
+public final class com/xemantic/math/Mat4fKt {
+	public static final fun times (FLcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+}
+
+public final class com/xemantic/math/MatrixFunctionsFloatKt {
+	public static final fun determinant (Lcom/xemantic/math/Mat3f;)F
+	public static final fun determinant (Lcom/xemantic/math/Mat4f;)F
+	public static final fun inverse (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
+	public static final fun inverse (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+	public static final fun matrixCompMult (Lcom/xemantic/math/Mat3f;Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
+	public static final fun matrixCompMult (Lcom/xemantic/math/Mat4f;Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+	public static final fun transpose (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
+	public static final fun transpose (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+}
+
+public final class com/xemantic/math/MatrixFunctionsKt {
+	public static final fun determinant (Lcom/xemantic/math/Mat3;)D
+	public static final fun determinant (Lcom/xemantic/math/Mat4;)D
+	public static final fun inverse (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
+	public static final fun inverse (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+	public static final fun matrixCompMult (Lcom/xemantic/math/Mat3;Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
+	public static final fun matrixCompMult (Lcom/xemantic/math/Mat4;Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+	public static final fun transpose (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
+	public static final fun transpose (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+}
+
+public final class com/xemantic/math/SwizzlesFloatKt {
+	public static final fun getAaa (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getBa (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getBbb (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getBbb (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getBgr (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getBgr (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getBgra (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getGb (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getGb (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getGba (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getGgg (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getGgg (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getGgg (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getPq (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getRb (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getRb (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getRg (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getRg (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getRg (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getRgb (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getRgb (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getRgba (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getRrr (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getRrr (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getRrr (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getSt (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getSt (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getSt (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getStp (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getStp (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getStpq (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getWww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWwww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWwxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWwyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWwzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWwzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getWxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWxww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWxxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWxyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWxzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWxzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getWyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWyww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWywx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWywy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWywz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWyxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWyyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWyzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWyzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getWzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWzww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWzxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWzyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getWzzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getWzzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getXww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXwww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXwxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXwyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXwzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXwzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getXx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getXx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getXxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXxww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXxxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxxx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxxy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXxyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxyx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxyy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXxzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXxzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getXy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getXy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getXyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXyww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXywx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXywy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXywz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXyxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyxx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyxy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXyyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyyx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyyy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXyzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXyzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getXz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getXzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXzww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXzxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXzyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getXzzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getXzzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getYww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYwww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYwxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYwyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYwzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYwzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getYx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getYx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getYxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYxww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYxxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxxx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxxy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYxyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxyx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxyy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYxzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYxzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getYy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getYy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getYyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYyww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYywx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYywy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYywz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYyxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyxx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyxy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYyyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyyx (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyyy (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYyzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYyzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getYz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getYzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYzww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYzxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYzyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getYzzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getYzzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getZww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZwww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZwxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZwyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZwzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZwzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getZx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getZxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZxww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZxxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZxyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZxzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZxzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getZy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getZyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZyww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZywx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZywy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZywz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZyxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZyyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZyzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZyzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getZz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec2f;
+	public static final fun getZzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZzww (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzwx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzwy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzwz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZzxw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzxx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzxx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzxy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzxy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzxz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzxz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZzyw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzyx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzyx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzyy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzyy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzyz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzyz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec3f;
+	public static final fun getZzzw (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzzx (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzzx (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzzy (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzzy (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzzz (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec4f;
+	public static final fun getZzzz (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+}
+
+public final class com/xemantic/math/SwizzlesKt {
+	public static final fun getAaa (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getBa (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getBbb (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getBbb (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getBgr (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getBgr (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getBgra (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getGb (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getGb (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getGba (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getGgg (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec3;
+	public static final fun getGgg (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getGgg (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getPq (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getRb (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getRb (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getRg (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun getRg (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getRg (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getRgb (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getRgb (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getRgba (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getRrr (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec3;
+	public static final fun getRrr (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getRrr (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getSt (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun getSt (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getSt (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getStp (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getStp (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getStpq (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getWww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWwww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWwxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWwyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWwzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWwzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getWxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWxww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWxxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWxyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWxzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWxzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getWyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWyww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWywx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWywy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWywz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWyxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWyyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWyzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWyzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getWzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWzww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWzxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWzyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getWzzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getWzzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getXww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXwww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXwxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXwyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXwzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXwzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun getXx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getXx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getXxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXxww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec3;
+	public static final fun getXxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getXxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXxxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxxx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxxy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec3;
+	public static final fun getXxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getXxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXxyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxyx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxyy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getXxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXxzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXxzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun getXy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getXy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getXyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXyww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXywx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXywy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXywz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec3;
+	public static final fun getXyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getXyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXyxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyxx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyxy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec3;
+	public static final fun getXyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getXyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXyyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyyx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyyy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getXyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXyzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXyzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getXz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getXzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXzww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getXzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXzxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getXzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXzyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getXzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getXzzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getXzzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getYww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYwww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYwxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYwyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYwzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYwzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun getYx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getYx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getYxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYxww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec3;
+	public static final fun getYxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getYxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYxxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxxx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxxy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec3;
+	public static final fun getYxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getYxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYxyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxyx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxyy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getYxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYxzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYxzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun getYy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getYy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getYyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYyww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYywx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYywy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYywz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec3;
+	public static final fun getYyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getYyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYyxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyxx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyxy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec3;
+	public static final fun getYyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getYyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYyyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyyx (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyyy (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getYyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYyzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYyzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getYz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getYzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYzww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getYzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYzxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getYzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYzyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getYzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getYzzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getYzzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getZww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZwww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZwxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZwyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZwzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZwzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getZx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getZxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZxww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getZxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZxxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getZxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZxyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getZxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZxzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZxzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getZy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getZyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZyww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZywx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZywy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZywz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getZyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZyxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getZyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZyyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getZyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZyzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZyzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec2;
+	public static final fun getZz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec2;
+	public static final fun getZzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZzww (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzwx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzwy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzwz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getZzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZzxw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzxx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzxx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzxy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzxy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzxz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzxz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getZzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZzyw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzyx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzyx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzyy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzyy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzyz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzyz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun getZzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec3;
+	public static final fun getZzzw (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzzx (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzzx (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzzy (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzzy (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzzz (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec4;
+	public static final fun getZzzz (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+}
+
+public final class com/xemantic/math/TrigonometricFunctionsFloatKt {
+	public static final field DEGREES_PER_RADIAN_FLOAT F
+	public static final field RADIANS_PER_DEGREE_FLOAT F
+	public static final fun acos (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun acos (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun acos (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun acosh (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun acosh (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun acosh (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun asin (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun asin (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun asin (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun asinh (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun asinh (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun asinh (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun atan (FF)F
+	public static final fun atan (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun atan (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun atan (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun atan (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun atan (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun atan (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun atanh (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun atanh (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun atanh (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun cos (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun cos (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun cos (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun cosh (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun cosh (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun cosh (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun degrees (F)F
+	public static final fun degrees (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun degrees (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun degrees (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun radians (F)F
+	public static final fun radians (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun radians (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun radians (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun sin (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun sin (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun sin (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun sinh (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun sinh (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun sinh (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun tan (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun tan (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun tan (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun tanh (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun tanh (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun tanh (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+}
+
+public final class com/xemantic/math/TrigonometricFunctionsKt {
+	public static final field DEGREES_PER_RADIAN D
+	public static final field RADIANS_PER_DEGREE D
+	public static final fun acos (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun acos (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun acos (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun acosh (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun acosh (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun acosh (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun asin (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun asin (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun asin (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun asinh (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun asinh (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun asinh (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun atan (DD)D
+	public static final fun atan (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun atan (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun atan (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun atan (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun atan (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun atan (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun atanh (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun atanh (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun atanh (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun cos (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun cos (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun cos (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun cosh (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun cosh (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun cosh (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun degrees (D)D
+	public static final fun degrees (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun degrees (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun degrees (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun radians (D)D
+	public static final fun radians (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun radians (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun radians (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun sin (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun sin (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun sin (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun sinh (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun sinh (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun sinh (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun tan (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun tan (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun tan (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun tanh (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun tanh (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun tanh (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+}
+
+public final class com/xemantic/math/Vec2 {
+	public static final field Companion Lcom/xemantic/math/Vec2$Companion;
+	public fun <init> (D)V
+	public fun <init> (DD)V
+	public final fun div (D)Lcom/xemantic/math/Vec2;
+	public final fun div (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)D
+	public final fun getG ()D
+	public final fun getR ()D
+	public final fun getS ()D
+	public final fun getT ()D
+	public final fun getX ()D
+	public final fun getY ()D
+	public fun hashCode ()I
+	public final fun minus (D)Lcom/xemantic/math/Vec2;
+	public final fun minus (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public final fun plus (D)Lcom/xemantic/math/Vec2;
+	public final fun plus (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public final fun times (D)Lcom/xemantic/math/Vec2;
+	public final fun times (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Vec2;
+}
+
+public final class com/xemantic/math/Vec2$Companion {
+	public final fun getONE ()Lcom/xemantic/math/Vec2;
+	public final fun getUNIT_X ()Lcom/xemantic/math/Vec2;
+	public final fun getUNIT_Y ()Lcom/xemantic/math/Vec2;
+	public final fun getZERO ()Lcom/xemantic/math/Vec2;
+}
+
+public final class com/xemantic/math/Vec2Kt {
+	public static final fun div (DLcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun minus (DLcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun plus (DLcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun times (DLcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+}
+
+public final class com/xemantic/math/Vec2f {
+	public static final field Companion Lcom/xemantic/math/Vec2f$Companion;
+	public fun <init> (F)V
+	public fun <init> (FF)V
+	public final fun div (F)Lcom/xemantic/math/Vec2f;
+	public final fun div (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)F
+	public final fun getG ()F
+	public final fun getR ()F
+	public final fun getS ()F
+	public final fun getT ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public fun hashCode ()I
+	public final fun minus (F)Lcom/xemantic/math/Vec2f;
+	public final fun minus (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public final fun plus (F)Lcom/xemantic/math/Vec2f;
+	public final fun plus (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public final fun times (F)Lcom/xemantic/math/Vec2f;
+	public final fun times (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Vec2f;
+}
+
+public final class com/xemantic/math/Vec2f$Companion {
+	public final fun getONE ()Lcom/xemantic/math/Vec2f;
+	public final fun getUNIT_X ()Lcom/xemantic/math/Vec2f;
+	public final fun getUNIT_Y ()Lcom/xemantic/math/Vec2f;
+	public final fun getZERO ()Lcom/xemantic/math/Vec2f;
+}
+
+public final class com/xemantic/math/Vec2fKt {
+	public static final fun div (FLcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun minus (FLcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun plus (FLcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun times (FLcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+}
+
+public final class com/xemantic/math/Vec3 {
+	public static final field Companion Lcom/xemantic/math/Vec3$Companion;
+	public fun <init> (D)V
+	public fun <init> (DDD)V
+	public fun <init> (DLcom/xemantic/math/Vec2;)V
+	public fun <init> (Lcom/xemantic/math/Vec2;D)V
+	public final fun div (D)Lcom/xemantic/math/Vec3;
+	public final fun div (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)D
+	public final fun getB ()D
+	public final fun getG ()D
+	public final fun getP ()D
+	public final fun getR ()D
+	public final fun getS ()D
+	public final fun getT ()D
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun getZ ()D
+	public fun hashCode ()I
+	public final fun minus (D)Lcom/xemantic/math/Vec3;
+	public final fun minus (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public final fun plus (D)Lcom/xemantic/math/Vec3;
+	public final fun plus (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public final fun times (D)Lcom/xemantic/math/Vec3;
+	public final fun times (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Vec3;
+	public final fun times (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Vec3;
+}
+
+public final class com/xemantic/math/Vec3$Companion {
+	public final fun getONE ()Lcom/xemantic/math/Vec3;
+	public final fun getUNIT_X ()Lcom/xemantic/math/Vec3;
+	public final fun getUNIT_Y ()Lcom/xemantic/math/Vec3;
+	public final fun getUNIT_Z ()Lcom/xemantic/math/Vec3;
+	public final fun getZERO ()Lcom/xemantic/math/Vec3;
+}
+
+public final class com/xemantic/math/Vec3Kt {
+	public static final fun div (DLcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun minus (DLcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun plus (DLcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun times (DLcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+}
+
+public final class com/xemantic/math/Vec3f {
+	public static final field Companion Lcom/xemantic/math/Vec3f$Companion;
+	public fun <init> (F)V
+	public fun <init> (FFF)V
+	public fun <init> (FLcom/xemantic/math/Vec2f;)V
+	public fun <init> (Lcom/xemantic/math/Vec2f;F)V
+	public final fun div (F)Lcom/xemantic/math/Vec3f;
+	public final fun div (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)F
+	public final fun getB ()F
+	public final fun getG ()F
+	public final fun getP ()F
+	public final fun getR ()F
+	public final fun getS ()F
+	public final fun getT ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public final fun getZ ()F
+	public fun hashCode ()I
+	public final fun minus (F)Lcom/xemantic/math/Vec3f;
+	public final fun minus (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public final fun plus (F)Lcom/xemantic/math/Vec3f;
+	public final fun plus (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public final fun times (F)Lcom/xemantic/math/Vec3f;
+	public final fun times (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Vec3f;
+	public final fun times (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Vec3f;
+}
+
+public final class com/xemantic/math/Vec3f$Companion {
+	public final fun getONE ()Lcom/xemantic/math/Vec3f;
+	public final fun getUNIT_X ()Lcom/xemantic/math/Vec3f;
+	public final fun getUNIT_Y ()Lcom/xemantic/math/Vec3f;
+	public final fun getUNIT_Z ()Lcom/xemantic/math/Vec3f;
+	public final fun getZERO ()Lcom/xemantic/math/Vec3f;
+}
+
+public final class com/xemantic/math/Vec3fKt {
+	public static final fun div (FLcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun minus (FLcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun plus (FLcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun times (FLcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+}
+
+public final class com/xemantic/math/Vec4 {
+	public static final field Companion Lcom/xemantic/math/Vec4$Companion;
+	public fun <init> (D)V
+	public fun <init> (DDDD)V
+	public fun <init> (DDLcom/xemantic/math/Vec2;)V
+	public fun <init> (DLcom/xemantic/math/Vec2;D)V
+	public fun <init> (DLcom/xemantic/math/Vec3;)V
+	public fun <init> (Lcom/xemantic/math/Vec2;DD)V
+	public fun <init> (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)V
+	public fun <init> (Lcom/xemantic/math/Vec3;D)V
+	public final fun div (D)Lcom/xemantic/math/Vec4;
+	public final fun div (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)D
+	public final fun getA ()D
+	public final fun getB ()D
+	public final fun getG ()D
+	public final fun getP ()D
+	public final fun getQ ()D
+	public final fun getR ()D
+	public final fun getS ()D
+	public final fun getT ()D
+	public final fun getW ()D
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun getZ ()D
+	public fun hashCode ()I
+	public final fun minus (D)Lcom/xemantic/math/Vec4;
+	public final fun minus (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public final fun plus (D)Lcom/xemantic/math/Vec4;
+	public final fun plus (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public final fun times (D)Lcom/xemantic/math/Vec4;
+	public final fun times (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Vec4;
+	public final fun times (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Vec4;
+}
+
+public final class com/xemantic/math/Vec4$Companion {
+	public final fun getONE ()Lcom/xemantic/math/Vec4;
+	public final fun getUNIT_W ()Lcom/xemantic/math/Vec4;
+	public final fun getUNIT_X ()Lcom/xemantic/math/Vec4;
+	public final fun getUNIT_Y ()Lcom/xemantic/math/Vec4;
+	public final fun getUNIT_Z ()Lcom/xemantic/math/Vec4;
+	public final fun getZERO ()Lcom/xemantic/math/Vec4;
+}
+
+public final class com/xemantic/math/Vec4Kt {
+	public static final fun div (DLcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun minus (DLcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun plus (DLcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun times (DLcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+}
+
+public final class com/xemantic/math/Vec4f {
+	public static final field Companion Lcom/xemantic/math/Vec4f$Companion;
+	public fun <init> (F)V
+	public fun <init> (FFFF)V
+	public fun <init> (FFLcom/xemantic/math/Vec2f;)V
+	public fun <init> (FLcom/xemantic/math/Vec2f;F)V
+	public fun <init> (FLcom/xemantic/math/Vec3f;)V
+	public fun <init> (Lcom/xemantic/math/Vec2f;FF)V
+	public fun <init> (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)V
+	public fun <init> (Lcom/xemantic/math/Vec3f;F)V
+	public final fun div (F)Lcom/xemantic/math/Vec4f;
+	public final fun div (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)F
+	public final fun getA ()F
+	public final fun getB ()F
+	public final fun getG ()F
+	public final fun getP ()F
+	public final fun getQ ()F
+	public final fun getR ()F
+	public final fun getS ()F
+	public final fun getT ()F
+	public final fun getW ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public final fun getZ ()F
+	public fun hashCode ()I
+	public final fun minus (F)Lcom/xemantic/math/Vec4f;
+	public final fun minus (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public final fun plus (F)Lcom/xemantic/math/Vec4f;
+	public final fun plus (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public final fun times (F)Lcom/xemantic/math/Vec4f;
+	public final fun times (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Vec4f;
+	public final fun times (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Vec4f;
+}
+
+public final class com/xemantic/math/Vec4f$Companion {
+	public final fun getONE ()Lcom/xemantic/math/Vec4f;
+	public final fun getUNIT_W ()Lcom/xemantic/math/Vec4f;
+	public final fun getUNIT_X ()Lcom/xemantic/math/Vec4f;
+	public final fun getUNIT_Y ()Lcom/xemantic/math/Vec4f;
+	public final fun getUNIT_Z ()Lcom/xemantic/math/Vec4f;
+	public final fun getZERO ()Lcom/xemantic/math/Vec4f;
+}
+
+public final class com/xemantic/math/Vec4fKt {
+	public static final fun div (FLcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun minus (FLcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun plus (FLcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun times (FLcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+}
+

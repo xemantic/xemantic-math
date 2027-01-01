@@ -22,6 +22,16 @@ GLSL-style vector and matrix math for Kotlin Multiplatform, in double and single
 > [!NOTE]
 > This project is at its very beginning, and the API may change.
 
+## Goals
+
+1. **An API for shaders written in Kotlin.**
+   The library is the vocabulary of a compiler plugin, which translates shaders written in Kotlin to GLSL and to [Filament](https://google.github.io/filament/) materials.
+   The types and functions therefore follow GLSL, in their names and in their meaning.
+2. **Debugging these shaders in pure Kotlin, as fast as possible.**
+   The same shader code runs on the CPU, where it can be tested and stepped through in a debugger.
+   Such a run is only worth something if it computes what the GPU computes, so the functions follow the GLSL definitions also in their edge cases,
+   like `fract()` reaching 1 or `length()` overflowing for huge vectors, instead of improving on them.
+
 ## Usage
 
 In `build.gradle.kts` add:
@@ -82,12 +92,12 @@ this library adds their vector overloads and whatever is missing there.
 Both packages can be imported with a star.
 The `PI` of `kotlin.math` is a `Double`, so write `PI.toFloat()` in calculations on floats.
 
-Values are created with `vec3()`, `mat4()`, `vec3f()`, `mat4f()` and so on, so that expressions read like a shader.
-The constructors (`Vec4(…)`) do the same.
+Values are created with the constructors, which accept the same combinations of arguments as in GLSL, e.g. `Vec4(color.rgb, 1.0)`.
+There are no lowercase `vec4()` functions, translating the names to the ones of the target language is the job of the compiler plugin.
 
 Vectors and matrices are immutable [value classes](https://kotlinlang.org/docs/whatsnew25.html),
 so instead of assigning to a swizzle (`color.rgb *= color.a`) create a new vector:
-`color = vec4(color.rgb * color.a, color.a)`.
+`color = Vec4(color.rgb * color.a, color.a)`.
 
 ## Development
 
