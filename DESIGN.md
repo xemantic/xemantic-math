@@ -100,6 +100,20 @@ The other modules use it in their tests too.
 
 Fbm, Worley and Voronoi noise are the next candidates, to be written from the published algorithms.
 
+## Rotations
+
+- The quaternions are written from the mathematical definitions, like the Hamilton product, which are named in the source, and not ported from another library.
+- `q * v` divides by the squared length of `q`, so a quaternion which is not normalized, for example after many products, still gives a pure rotation.
+  It costs a division and a few multiplications, but there is no rule to remember.
+  The squared length is not guarded against overflow and underflow, by the same rule as `length()` of a vector:
+  a quaternion multiplied in each frame by one which is not normalized leaves the range, and then has to be normalized from time to time.
+  The KDoc gives the range, and the tests show what happens beyond it.
+- `around()` takes radians, like every angle in GLSL, and `radians()` converts from degrees.
+  Degrees read better in a scene description, but one unit in the whole library matters more.
+- As everywhere in this library, invalid input is not guarded against: an axis or a quaternion of zero length gives `NaN`.
+- They are for the CPU, as long as the compiler plugin cannot compile calls into library modules.
+  `toMat3()` hands a rotation over to a shader.
+
 ## What is missing from GLSL
 
 Compared with the built-ins of GLSL ES 3.00, which the compiler plugin generates by default.
@@ -126,9 +140,10 @@ If the solution requires such a library to be built with the compiler plugin, it
 it would need the plugin, which needs `xemantic-math-core`, a cycle between two projects.
 Then it has to be a module of the shader project, depending only on `xemantic-math-core`.
 
-Try it with one small function of `xemantic-math-noise` before adding more modules like it.
+Try it with one small function of `xemantic-math-noise` before adding more modules of functions which a shader calls.
+`xemantic-math-transform` did not have to wait for it: its quaternions are needed on the CPU, and reach a shader as a matrix.
 
 ### Which domains get a module
 
-Noise is the first one.
-Color (sRGB, HSV, OKLab, palettes), signed distance functions, and transformations (rotations, projections, quaternions) may follow when something needs them.
+Noise is the first one, transformations the second, for now only with quaternions, which 3D modelling needs on the CPU.
+Color (sRGB, HSV, OKLab, palettes), signed distance functions, and other transformations (like projections) may follow when something needs them.
