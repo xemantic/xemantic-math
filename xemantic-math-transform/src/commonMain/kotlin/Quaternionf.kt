@@ -80,6 +80,21 @@ public value class Quaternionf(
             return Quaternionf(-x / l2, -y / l2, -z / l2, w / l2)
         }
 
+    /**
+     * With the other `component` functions, allows destructuring by position: `val [x, y, z, w] = q`.
+     *
+     * `val (x, y) = q` takes the properties by name instead, but only in code compiled with `-Xfull-value-classes`.
+     * Compiled with `-Xskip-prerelease-check` in its place, or with the language version 2.4, it calls these functions,
+     * so `val (y, x) = q` gives the components swapped, without a warning.
+     */
+    public inline operator fun component1(): Float = x
+
+    public inline operator fun component2(): Float = y
+
+    public inline operator fun component3(): Float = z
+
+    public inline operator fun component4(): Float = w
+
     /** Combines two rotations, first [q] and then this one, like a product of matrices. It is the Hamilton product. */
     public inline operator fun times(q: Quaternionf): Quaternionf = Quaternionf(
         w * q.x + x * q.w + y * q.z - z * q.y,

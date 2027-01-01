@@ -63,6 +63,12 @@ kotlin {
 }
 ```
 
+Do not use `-Xskip-prerelease-check` in its place, although it silences the same error.
+Only `-Xfull-value-classes` makes `val (x, y) = v` destructure a vector by the names of its properties.
+Without it, and also with the language version 2.4, the same line takes the components by position,
+so `val (y, x) = v` gives them swapped, without a warning.
+To destructure by position on purpose, write `val [a, b] = v`.
+
 The functions are inline, so on the JVM and Android the `jvmTarget` has to be at least 17.
 
 ## Math

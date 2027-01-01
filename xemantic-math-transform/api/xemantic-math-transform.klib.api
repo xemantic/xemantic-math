@@ -28,6 +28,10 @@ final value class com.xemantic.math.transform/Quaternion { // com.xemantic.math.
     final fun hashCode(): kotlin/Int // com.xemantic.math.transform/Quaternion.hashCode|hashCode(){}[0]
     final fun toMat3(): com.xemantic.math/Mat3 // com.xemantic.math.transform/Quaternion.toMat3|toMat3(){}[0]
     final fun toString(): kotlin/String // com.xemantic.math.transform/Quaternion.toString|toString(){}[0]
+    final inline fun component1(): kotlin/Double // com.xemantic.math.transform/Quaternion.component1|component1(){}[0]
+    final inline fun component2(): kotlin/Double // com.xemantic.math.transform/Quaternion.component2|component2(){}[0]
+    final inline fun component3(): kotlin/Double // com.xemantic.math.transform/Quaternion.component3|component3(){}[0]
+    final inline fun component4(): kotlin/Double // com.xemantic.math.transform/Quaternion.component4|component4(){}[0]
     final inline fun times(com.xemantic.math.transform/Quaternion): com.xemantic.math.transform/Quaternion // com.xemantic.math.transform/Quaternion.times|times(com.xemantic.math.transform.Quaternion){}[0]
     final inline fun times(com.xemantic.math/Vec3): com.xemantic.math/Vec3 // com.xemantic.math.transform/Quaternion.times|times(com.xemantic.math.Vec3){}[0]
 
@@ -59,6 +63,10 @@ final value class com.xemantic.math.transform/Quaternionf { // com.xemantic.math
     final fun hashCode(): kotlin/Int // com.xemantic.math.transform/Quaternionf.hashCode|hashCode(){}[0]
     final fun toMat3(): com.xemantic.math/Mat3f // com.xemantic.math.transform/Quaternionf.toMat3|toMat3(){}[0]
     final fun toString(): kotlin/String // com.xemantic.math.transform/Quaternionf.toString|toString(){}[0]
+    final inline fun component1(): kotlin/Float // com.xemantic.math.transform/Quaternionf.component1|component1(){}[0]
+    final inline fun component2(): kotlin/Float // com.xemantic.math.transform/Quaternionf.component2|component2(){}[0]
+    final inline fun component3(): kotlin/Float // com.xemantic.math.transform/Quaternionf.component3|component3(){}[0]
+    final inline fun component4(): kotlin/Float // com.xemantic.math.transform/Quaternionf.component4|component4(){}[0]
     final inline fun times(com.xemantic.math.transform/Quaternionf): com.xemantic.math.transform/Quaternionf // com.xemantic.math.transform/Quaternionf.times|times(com.xemantic.math.transform.Quaternionf){}[0]
     final inline fun times(com.xemantic.math/Vec3f): com.xemantic.math/Vec3f // com.xemantic.math.transform/Quaternionf.times|times(com.xemantic.math.Vec3f){}[0]
 

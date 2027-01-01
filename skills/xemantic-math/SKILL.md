@@ -32,6 +32,9 @@ kotlin {
 }
 ```
 
+Do not silence that error with `-Xskip-prerelease-check` instead:
+the code compiles, but `val (y, x) = v` then takes the components by position, and gives them swapped without a warning.
+
 The functions are inline, so on the JVM and Android the `jvmTarget` has to be at least 17.
 
 The Gradle plugin of `xemantic-shader` sets the flag already.
@@ -176,7 +179,7 @@ val matrix: Mat3 = both.toMat3() // the same rotation, for a shader
 **Everything is immutable.**
 There is no assignment to a component or to a swizzle, create a new vector instead.
 Compound assignment works on a `var`.
-There is also no `copy()`, and destructuring works only with the names of the components: `val (x, y) = v`.
+There is also no `copy()`.
 
 ```kotlin
 fun premultiply(color: Vec4) = Vec4(color.rgb * color.a, color.a) // color.rgb *= color.a
@@ -187,6 +190,38 @@ fun lift(position: Vec3, height: Double): Vec3 {
     return p
 }
 ```
+
+**Vectors and quaternions can be destructured by position, or by name.**
+The brackets decide which one:
+
+```kotlin
+fun planeDistance(p: Vec3, plane: Vec4): Double {
+    val [nx, ny, nz, offset] = plane // by position: x, y, z, w
+    return dot(Vec3(nx, ny, nz), p) + offset
+}
+
+fun premultiplied(color: Vec4): Vec4 {
+    val (rgb, a) = color // by name: color.rgb, color.a
+    return Vec4(rgb * a, a)
+}
+
+fun widths(sizes: List<Vec2>) = sizes.map { [width, _] -> width } // also in a lambda, and in a for loop
+```
+
+- Use `[]` to give the components names of your own, with `_` for the skipped ones: `val [_, height] = v`.
+  Choose names which are not properties of the vector, so not `val [a, b] = v`:
+  in `()` the same names would mean alpha and blue.
+- Use `()` to take properties under their own names, including swizzles, in any order.
+  Rename with `(val height = y) = v`.
+- In `()` only the names count.
+  `val (y, x) = v` does not swap anything.
+  `val (a, b) = v` does not compile for a `Vec3`, but for a `Vec4` it takes alpha and blue, and not `x` and `y`.
+  `_` does not compile there either.
+- Both need Kotlin 2.5, and no flag besides `-Xfull-value-classes`.
+  Do not replace it with `-Xskip-prerelease-check`, and do not lower the language version to 2.4:
+  then `val (y, x) = v` takes the components by position, so swapped, without a warning.
+- A quaternion gives `x, y, z, w` with `[]`, and its properties, like `w` or `length`, with `()`.
+- Matrices cannot be destructured with `[]`, use `m[0]`.
 
 **Numbers next to a vector have to be of its precision.**
 Write `v * 2.0` and `Vec3(1.0)`, because `v * 2`, `v * 2f`, `Vec3(1)` and `Vec3(1f)` do not compile.
@@ -270,8 +305,8 @@ The geometric functions, except `cross()`, also take scalars, as vectors of one 
 - `pow(x, y)` with a negative `x` is undefined in GLSL, even when the CPU gives a number. Use `x * x` or `abs(x)`.
 - `smoothstep(edge0, edge1, x)` needs `edge0 < edge1`. For a falling edge write `1.0 - smoothstep(…)`.
 - `refract()` and `reflect()` expect the incident vector to point towards the surface, and `n` to be normalized.
-- `Mat2` and `roundEven()` are only for the CPU yet, do not use them in code called from a shader class.
-  Use `round()` there, it also rounds a half to the even number.
+- `Mat2`, `roundEven()` and destructuring with `[]` are only for the CPU yet, do not use them in code called from a shader class.
+  Use `round()` there instead of `roundEven()`, it also rounds a half to the even number.
 - Code called from a shader class has more restrictions, for example no `Long`, `MutableList`, `null` or recursion.
   The compiler plugin reports them as errors at the place to fix.
   See the skill of `xemantic-shader`.

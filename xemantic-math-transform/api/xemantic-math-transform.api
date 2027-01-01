@@ -6,6 +6,10 @@ public final class com/xemantic/math/transform/ConversionsKt {
 public final class com/xemantic/math/transform/Quaternion {
 	public static final field Companion Lcom/xemantic/math/transform/Quaternion$Companion;
 	public fun <init> (DDDD)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getInversed ()Lcom/xemantic/math/transform/Quaternion;
 	public final fun getLength ()D
@@ -32,6 +36,10 @@ public final class com/xemantic/math/transform/QuaternionKt {
 public final class com/xemantic/math/transform/Quaternionf {
 	public static final field Companion Lcom/xemantic/math/transform/Quaternionf$Companion;
 	public fun <init> (FFFF)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()F
+	public final fun component4 ()F
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getInversed ()Lcom/xemantic/math/transform/Quaternionf;
 	public final fun getLength ()F

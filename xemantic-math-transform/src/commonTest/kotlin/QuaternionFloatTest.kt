@@ -231,6 +231,25 @@ class QuaternionFloatTest {
     }
 
     @Test
+    fun `should destructure by position`() {
+        // when
+        val [a, b, c, d] = Quaternionf(1f, 2f, 3f, 4f)
+
+        // then
+        assert(a == 1f && b == 2f && c == 3f && d == 4f)
+    }
+
+    @Test
+    fun `should destructure by name`() {
+        // when
+        val (w, x) = Quaternionf(1f, 2f, 3f, 4f)
+
+        // then
+        assert(x == 1f)
+        assert(w == 4f)
+    }
+
+    @Test
     fun `should compare the components`() {
         // given
         val q = Quaternionf(1f, 2f, 3f, 4f)

@@ -109,6 +109,9 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   Repeat a character class instead (`[0-9_]*`) and check what the group expressed by hand.
 - `-Xfull-value-classes` marks everything compiled with it as pre-release,
   so any code depending on this library fails with `was compiled by a pre-release version of Kotlin` unless it sets the same flag (or `-Xskip-prerelease-check`).
+- `-Xfull-value-classes` also makes `val (x, y) = v` destructure value classes by name, while data classes stay positional in Kotlin 2.5.
+  With only `-Xskip-prerelease-check`, or with the language version 2.4, the same line calls `component1()` and `component2()`,
+  so `val (y, x) = v` silently gives the opposite result.
 - Do not add a scalar function when `kotlin.math` has an overload of the same name and parameters (`sin`, `sqrt`, `max`, …):
   star-importing both packages would make every call ambiguous.
   Add only the vector overloads, users import the `kotlin.math` ones alongside.
