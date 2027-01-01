@@ -17,13 +17,11 @@ plugins {
     alias(libs.plugins.xemantic.conventions)
 }
 
-// TODO change the group
-group = "com.xemantic.template"
+group = "com.xemantic.math"
 
-// TODO fill up the details
 xemantic {
-    description = "A template repository for Xemantic's Kotlin multiplatform projects"
-    inceptionYear = "2025"
+    description = "GLSL-style vector and matrix math for Kotlin Multiplatform, in double and single precision"
+    inceptionYear = "2026"
     applyAllConventions()
 }
 
@@ -40,10 +38,8 @@ val kotlinTarget = KotlinVersion.fromVersion(libs.versions.kotlinTarget.get())
 
 kotlin {
 
-    // TODO remove for a non-library project
     explicitApi()
 
-    // TODO remove for a non-library project
     @OptIn(ExperimentalAbiValidation::class)
     abiValidation()
 
@@ -52,8 +48,8 @@ kotlin {
         languageVersion = kotlinTarget
         extraWarnings = true
         progressiveMode = true
-        //optIn.addAll("add opt ins here")
-        //freeCompilerArgs.addAll()
+        // vectors and matrices are multi-field value classes, experimental in Kotlin 2.5
+        freeCompilerArgs.add("-Xfull-value-classes")
     }
 
     jvm {
@@ -70,7 +66,6 @@ kotlin {
     js {
         browser()
         nodejs()
-        // TODO remove for a non-library project
         binaries.library()
     }
 
@@ -78,13 +73,11 @@ kotlin {
         browser()
         nodejs()
         d8()
-        // TODO remove for a non-library project
         binaries.library()
     }
 
     wasmWasi {
-        nodejs()
-        // TODO remove for a non-library project
+        wasmtime()
         binaries.library()
     }
 
@@ -92,27 +85,20 @@ kotlin {
     // tier 1
     macosArm64()
     iosSimulatorArm64()
-    iosX64()
     iosArm64()
 
     // tier 2
     linuxX64()
     linuxArm64()
     watchosSimulatorArm64()
-    watchosArm32()
     watchosArm64()
     tvosSimulatorArm64()
     tvosArm64()
 
     // tier 3
-    androidNativeArm32()
-    androidNativeArm64()
-    androidNativeX86()
-    androidNativeX64()
     mingwX64()
     watchosDeviceArm64()
-
-    swiftExport {}
+    iosX64()
 
     sourceSets {
 
@@ -144,19 +130,6 @@ tasks {
     named("tvosSimulatorArm64Test") { enabled = false }
     named("watchosSimulatorArm64Test") { enabled = false }
 }
-
-// TODO only relevant for private projects, public project snapshots are released to maven central
-//publishing {
-//    if (isPublishingToGitHub) {
-//        repositories {
-//            maven {
-//                name = "GitHubPackages"
-//                url = uri("https://maven.pkg.github.com/xemantic/xemantic-kotlin-core")
-//                credentials(PasswordCredentials::class)
-//            }
-//        }
-//    }
-//}
 
 powerAssert {
     functions = listOf(

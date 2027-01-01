@@ -1,53 +1,93 @@
-# xemantic-project-template
+# xemantic-math
 
-A template repository for Xemantic's Kotlin multiplatform projects
+GLSL-style vector and matrix math for Kotlin Multiplatform, in double and single precision
 
-[//]: # (TODO replace title and description)
+[<img alt="Maven Central Version" src="https://img.shields.io/maven-central/v/com.xemantic.math/xemantic-math">](https://central.sonatype.com/artifact/com.xemantic.math/xemantic-math)
+[<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/xemantic/xemantic-math">](https://github.com/xemantic/xemantic-math/releases)
+[<img alt="license" src="https://img.shields.io/github/license/xemantic/xemantic-math?color=blue">](https://github.com/xemantic/xemantic-math/blob/main/LICENSE)
 
-[//]: # (TODO for the shileds below, replace com.xemantic.template group and xemantic-project-template artifactId)
+[<img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/xemantic/xemantic-math/build-main.yml">](https://github.com/xemantic/xemantic-math/actions/workflows/build-main.yml)
+[<img alt="GitHub branch check runs" src="https://img.shields.io/github/check-runs/xemantic/xemantic-math/main">](https://github.com/xemantic/xemantic-math/actions/workflows/build-main.yml)
+[<img alt="GitHub commits since latest release" src="https://img.shields.io/github/commits-since/xemantic/xemantic-math/latest">](https://github.com/xemantic/xemantic-math/commits/main/)
+[<img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/xemantic/xemantic-math">](https://github.com/xemantic/xemantic-math/commits/main/)
 
-[<img alt="Maven Central Version" src="https://img.shields.io/maven-central/v/com.xemantic.template/xemantic-project-template">](https://central.sonatype.com/artifact/com.xemantic.template/xemantic-project-template)
-[<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/xemantic/xemantic-project-template">](https://github.com/xemantic/xemantic-project-template/releases)
-[<img alt="license" src="https://img.shields.io/github/license/xemantic/xemantic-project-template?color=blue">](https://github.com/xemantic/xemantic-project-template/blob/main/LICENSE)
-
-[<img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/xemantic/xemantic-project-template/build-main.yml">](https://github.com/xemantic/xemantic-project-template/actions/workflows/build-main.yml)
-[<img alt="GitHub branch check runs" src="https://img.shields.io/github/check-runs/xemantic/xemantic-project-template/main">](https://github.com/xemantic/xemantic-project-template/actions/workflows/build-main.yml)
-[<img alt="GitHub commits since latest release" src="https://img.shields.io/github/commits-since/xemantic/xemantic-project-template/latest">](https://github.com/xemantic/xemantic-project-template/commits/main/)
-[<img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/xemantic/xemantic-project-template">](https://github.com/xemantic/xemantic-project-template/commits/main/)
-
-[<img alt="GitHub contributors" src="https://img.shields.io/github/contributors/xemantic/xemantic-project-template">](https://github.com/xemantic/xemantic-project-template/graphs/contributors)
-[<img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/t/xemantic/xemantic-project-template">](https://github.com/xemantic/xemantic-project-template/commits/main/)
-[<img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/xemantic/xemantic-project-template">]()
-[<img alt="GitHub Created At" src="https://img.shields.io/github/created-at/xemantic/xemantic-project-template">](https://github.com/xemantic/xemantic-project-template/commits)
-[<img alt="kotlin version" src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fxemantic%2Fxemantic-project-template%2Fmain%2Fgradle%2Flibs.versions.toml&query=versions.kotlin&label=kotlin">](https://kotlinlang.org/docs/releases.html)
+[<img alt="GitHub contributors" src="https://img.shields.io/github/contributors/xemantic/xemantic-math">](https://github.com/xemantic/xemantic-math/graphs/contributors)
+[<img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/t/xemantic/xemantic-math">](https://github.com/xemantic/xemantic-math/commits/main/)
+[<img alt="GitHub code size in bytes" src="https://img.shields.io/github/languages/code-size/xemantic/xemantic-math">]()
+[<img alt="GitHub Created At" src="https://img.shields.io/github/created-at/xemantic/xemantic-math">](https://github.com/xemantic/xemantic-math/commits)
+[<img alt="kotlin version" src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fxemantic%2Fxemantic-math%2Fmain%2Fgradle%2Flibs.versions.toml&query=versions.kotlin&label=kotlin">](https://kotlinlang.org/docs/releases.html)
 [<img alt="discord users online" src="https://img.shields.io/discord/811561179280965673">](https://discord.gg/vQktqqN2Vn)
 [![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?logo=bluesky&logoColor=fff)](https://bsky.app/profile/xemantic.com)
 
-## Why?
-
-Creating new gradle projects, with all the conventions we are using at [Xemantic](https://xemantic.com), might be a hassle.
-
-[//]: # (TODO replace with the rationale behind the new project)
-
-[//]: # (TODO everything starting from here can be removed in your project)
+> [!NOTE]
+> This project is at its very beginning, and the API may change.
 
 ## Usage
-
-> [!NOTE]
-> There is no value in using this project directly as a dependency, however the usage section is included, so you can replace it with your project dependency:
 
 In `build.gradle.kts` add:
 
 ```kotlin
 dependencies {
-    implementation("com.xemantic.template:xemantic-project-template:0.1.0")
+    implementation("com.xemantic.math:xemantic-math:…")
 }
 ```
 
-## How?
+Multi-field value classes are experimental in Kotlin 2.5,
+so a project using this library has to enable them too, otherwise the compiler rejects it as pre-release:
 
-1. When creating new GitHub project choose this repository as a template
-2. Follow the [CHECKLIST](CHECKLIST.md)
+```kotlin
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xfull-value-classes")
+    }
+}
+```
+
+The functions are inline, so on the JVM and Android the `jvmTarget` has to be at least 17.
+
+## Math
+
+The vocabulary is the one of GLSL, in two precisions:
+
+| GLSL | `Double` | `Float` |
+|---|---|---|
+| `vec2`, `vec3`, `vec4` | `Vec2`, `Vec3`, `Vec4` | `Vec2f`, `Vec3f`, `Vec4f` |
+| `mat3`, `mat4` | `Mat3`, `Mat4` | `Mat3f`, `Mat4f` |
+
+Both have the same functions, and `toVec3f()` or `toVec3()` converts between them.
+Doubles need no `f` after every number, floats are what the GPU takes, and they are faster on some platforms.
+
+```kotlin
+import com.xemantic.math.*
+import kotlin.math.*
+
+fun blinnPhong(
+    baseColor: Vec3,
+    normal: Vec3,
+    toLight: Vec3,
+    toEye: Vec3,
+    shininess: Double
+): Vec3 {
+    val n = normalize(normal)
+    val l = normalize(toLight)
+    val h = normalize(l + normalize(toEye))
+    val diffuse = max(dot(n, l), 0.0)
+    val specular = pow(max(dot(n, h), 0.0), shininess)
+    return baseColor * diffuse + specular
+}
+```
+
+Scalar functions which Kotlin already has, like `sin()` or `max()`, come from `kotlin.math`,
+this library adds their vector overloads and whatever is missing there.
+Both packages can be imported with a star.
+The `PI` of `kotlin.math` is a `Double`, so write `PI.toFloat()` in calculations on floats.
+
+Values are created with `vec3()`, `mat4()`, `vec3f()`, `mat4f()` and so on, so that expressions read like a shader.
+The constructors (`Vec4(…)`) do the same.
+
+Vectors and matrices are immutable [value classes](https://kotlinlang.org/docs/whatsnew25.html),
+so instead of assigning to a swizzle (`color.rgb *= color.a`) create a new vector:
+`color = vec4(color.rgb * color.a, color.a)`.
 
 ## Development
 
