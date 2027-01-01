@@ -1,0 +1,32 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.math:xemantic-math-test>
+final fun (com.xemantic.math/Mat3).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat3): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat3(com.xemantic.math.Mat3){}[0]
+final fun (com.xemantic.math/Mat3).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat3, kotlin/Double): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat3(com.xemantic.math.Mat3;kotlin.Double){}[0]
+final fun (com.xemantic.math/Mat3f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat3f): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat3f(com.xemantic.math.Mat3f){}[0]
+final fun (com.xemantic.math/Mat3f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat3f, kotlin/Float): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat3f(com.xemantic.math.Mat3f;kotlin.Float){}[0]
+final fun (com.xemantic.math/Mat4).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat4): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat4(com.xemantic.math.Mat4){}[0]
+final fun (com.xemantic.math/Mat4).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat4, kotlin/Double): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat4(com.xemantic.math.Mat4;kotlin.Double){}[0]
+final fun (com.xemantic.math/Mat4f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat4f): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat4f(com.xemantic.math.Mat4f){}[0]
+final fun (com.xemantic.math/Mat4f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Mat4f, kotlin/Float): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Mat4f(com.xemantic.math.Mat4f;kotlin.Float){}[0]
+final fun (com.xemantic.math/Vec2).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec2): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec2(com.xemantic.math.Vec2){}[0]
+final fun (com.xemantic.math/Vec2).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec2, kotlin/Double): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec2(com.xemantic.math.Vec2;kotlin.Double){}[0]
+final fun (com.xemantic.math/Vec2f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec2f): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec2f(com.xemantic.math.Vec2f){}[0]
+final fun (com.xemantic.math/Vec2f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec2f, kotlin/Float): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec2f(com.xemantic.math.Vec2f;kotlin.Float){}[0]
+final fun (com.xemantic.math/Vec3).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec3): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec3(com.xemantic.math.Vec3){}[0]
+final fun (com.xemantic.math/Vec3).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec3, kotlin/Double): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec3(com.xemantic.math.Vec3;kotlin.Double){}[0]
+final fun (com.xemantic.math/Vec3f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec3f): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec3f(com.xemantic.math.Vec3f){}[0]
+final fun (com.xemantic.math/Vec3f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec3f, kotlin/Float): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec3f(com.xemantic.math.Vec3f;kotlin.Float){}[0]
+final fun (com.xemantic.math/Vec4).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec4): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec4(com.xemantic.math.Vec4){}[0]
+final fun (com.xemantic.math/Vec4).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec4, kotlin/Double): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec4(com.xemantic.math.Vec4;kotlin.Double){}[0]
+final fun (com.xemantic.math/Vec4f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec4f): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec4f(com.xemantic.math.Vec4f){}[0]
+final fun (com.xemantic.math/Vec4f).com.xemantic.math.test/isCloseTo(com.xemantic.math/Vec4f, kotlin/Float): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@com.xemantic.math.Vec4f(com.xemantic.math.Vec4f;kotlin.Float){}[0]
+final fun (kotlin/Double).com.xemantic.math.test/isCloseTo(kotlin/Double): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@kotlin.Double(kotlin.Double){}[0]
+final fun (kotlin/Double).com.xemantic.math.test/isCloseTo(kotlin/Double, kotlin/Double): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@kotlin.Double(kotlin.Double;kotlin.Double){}[0]
+final fun (kotlin/Float).com.xemantic.math.test/isCloseTo(kotlin/Float): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@kotlin.Float(kotlin.Float){}[0]
+final fun (kotlin/Float).com.xemantic.math.test/isCloseTo(kotlin/Float, kotlin/Float): kotlin/Boolean // com.xemantic.math.test/isCloseTo|isCloseTo@kotlin.Float(kotlin.Float;kotlin.Float){}[0]

@@ -37,6 +37,7 @@ GLSL-style vector and matrix math for Kotlin Multiplatform, in double and single
 | Module | Purpose |
 |---|---|
 | `xemantic-math-core` | Vectors, matrices, and the functions of GLSL, in the package `com.xemantic.math` |
+| `xemantic-math-test` | Comparing numbers, vectors and matrices with a tolerance, see [Testing](#testing) |
 | `xemantic-math-benchmarks` | Vectors compared to scalars, not published, see [DEVELOPMENT.md](DEVELOPMENT.md#benchmarks) |
 
 ## Usage
@@ -105,6 +106,28 @@ There are no lowercase `vec4()` functions, translating the names to the ones of 
 Vectors and matrices are immutable [value classes](https://kotlinlang.org/docs/whatsnew25.html),
 so instead of assigning to a swizzle (`color.rgb *= color.a`) create a new vector:
 `color = Vec4(color.rgb * color.a, color.a)`.
+
+## Testing
+
+Most of the results are not exact, so compare them with a tolerance, using `isCloseTo` of `xemantic-math-test`:
+
+```kotlin
+commonTest {
+    dependencies {
+        implementation("com.xemantic.math:xemantic-math-test:…")
+    }
+}
+```
+
+```kotlin
+import com.xemantic.math.test.isCloseTo
+
+assert(color isCloseTo Vec3(1.0, 0.5, 0.0))
+assert(height.isCloseTo(300.0, tolerance = 1e-3))
+```
+
+Every component may differ by `1e-9`, or by `1e-5f` in single precision, unless the tolerance is specified.
+It works with any test library, because it only returns a `Boolean`.
 
 ## Development
 

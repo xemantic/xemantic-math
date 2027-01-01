@@ -17,6 +17,7 @@
 package com.xemantic.math
 
 import com.xemantic.kotlin.test.assert
+import com.xemantic.math.test.isCloseTo
 import kotlin.math.*
 import kotlin.test.Test
 

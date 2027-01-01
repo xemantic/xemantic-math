@@ -54,6 +54,15 @@ Small modules do not make shaders smaller, they only make the scope of each clea
 
 The reasons are in [CLAUDE.md](CLAUDE.md#design-goals), next to the rules for changing the code.
 
+## Comparing with a tolerance
+
+`xemantic-math-test` is published, because everybody testing shader math needs `isCloseTo`. The other modules use it in their tests too.
+
+- The infix function has a default tolerance, a second one takes it as an argument, because an infix function cannot have two parameters.
+- The tolerance is absolute, a relative one fails close to 0, and applies to each component.
+- `NaN` is not close to `NaN`, otherwise a broken calculation could pass a test.
+- No global or scoped tolerance: an assertion should show how strict it is.
+
 ## What is missing from GLSL
 
 Compared with the built-ins of GLSL ES 3.00, which the compiler plugin generates by default.

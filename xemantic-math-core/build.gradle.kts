@@ -77,6 +77,7 @@ kotlin {
             dependencies {
                 implementation(libs.kotlin.test)
                 implementation(libs.xemantic.kotlin.test)
+                implementation(project(":xemantic-math-test"))
             }
         }
 
