@@ -143,8 +143,8 @@ fun starBrightness(uv: Vec2): Double {
 ```kotlin
 import com.xemantic.math.transform.*
 
-val turn = around(Vec3.UNIT_Y, 90.0) // degrees, counterclockwise when the axis points at the viewer
-val tilt = around(Vec3.UNIT_X, 30.0)
+val turn = around(Vec3.UNIT_Y, radians(90.0)) // counterclockwise when the axis points at the viewer
+val tilt = around(Vec3.UNIT_X, radians(30.0))
 val both = tilt * turn // turns first, then tilts, as with matrices
 
 fun place(p: Vec3, position: Vec3): Vec3 = both * p + position
@@ -154,9 +154,16 @@ fun placeBack(p: Vec3, position: Vec3): Vec3 = both.inversed * (p - position)
 val matrix: Mat3 = both.toMat3() // the same rotation, for a shader
 ```
 
-- With floats, `around(Vec3f.UNIT_Y, 90f)` gives a `Quaternionf`. Convert with `toQuaternionf()` and `toQuaternion()`.
-- The axis and the quaternion can have any length, except 0, which gives `NaN`. There is no need to normalize them.
-- `Quaternion.IDENTITY` rotates nothing. Note that `w` is the last argument of `Quaternion(x, y, z, w)`.
+- The angle is in radians, as everywhere in GLSL: `around(axis, 90.0)` compiles, and turns by 90 radians.
+  With degrees write `around(axis, radians(90.0))`.
+- With floats, `around(Vec3f.UNIT_Y, radians(90f))` gives a `Quaternionf`.
+  Convert with `toQuaternionf()` and `toQuaternion()`.
+- The axis and the quaternion do not have to be normalized, only a length of 0 gives `NaN`.
+  But a quaternion multiplied in each frame by one which is not normalized, like `q = Quaternion(0.05, 0.0, 0.0, 1.0) * q`,
+  grows until the square of its length overflows, and then it does not rotate anymore: write `q = (step * q).normalized` there.
+  The length has to stay between about `1e-150` and `1e150`, with floats between `1e-18` and `1e18`.
+- `Quaternion.IDENTITY` rotates nothing.
+  Note that `w` is the last argument of `Quaternion(x, y, z, w)`.
 - They are only for the CPU yet: a shader class cannot call them, pass the matrix to it.
 - Slerp, Euler angles, look-at and projections are not available.
 

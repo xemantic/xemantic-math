@@ -21,16 +21,18 @@ import com.xemantic.math.Mat3f
 import com.xemantic.math.Vec3f
 import com.xemantic.math.Vec4f
 import com.xemantic.math.length
+import com.xemantic.math.radians
 import com.xemantic.math.test.isCloseTo
+import kotlin.math.PI
 import kotlin.test.Test
 
 class QuaternionFloatTest {
 
     private val rotations = listOf(
         Quaternionf.IDENTITY,
-        around(Vec3f(1f, 2f, 3f), 37f),
-        around(Vec3f(-0.3f, 0.1f, 0.7f), 250f),
-        around(Vec3f(5f, -4f, 0f), -110f),
+        around(Vec3f(1f, 2f, 3f), radians(37f)),
+        around(Vec3f(-0.3f, 0.1f, 0.7f), radians(250f)),
+        around(Vec3f(5f, -4f, 0f), radians(-110f)),
         Quaternionf(0.3f, -2f, 1.5f, 0.7f) // not normalized
     )
 
@@ -47,9 +49,9 @@ class QuaternionFloatTest {
     @Test
     fun `should turn counterclockwise around each axis`() {
         // when
-        val aroundX = around(Vec3f.UNIT_X, 90f)
-        val aroundY = around(Vec3f.UNIT_Y, 90f)
-        val aroundZ = around(Vec3f.UNIT_Z, 90f)
+        val aroundX = around(Vec3f.UNIT_X, radians(90f))
+        val aroundY = around(Vec3f.UNIT_Y, radians(90f))
+        val aroundZ = around(Vec3f.UNIT_Z, radians(90f))
 
         // then
         assert(aroundX * Vec3f.UNIT_X isCloseTo Vec3f.UNIT_X)
@@ -64,10 +66,17 @@ class QuaternionFloatTest {
     }
 
     @Test
+    fun `should take the angle in radians`() {
+        // then
+        assert(around(Vec3f.UNIT_Z, PI.toFloat() / 2) * Vec3f.UNIT_X isCloseTo Vec3f.UNIT_Y)
+        assert(around(Vec3f.UNIT_Z, PI.toFloat()) * Vec3f.UNIT_X isCloseTo -Vec3f.UNIT_X)
+    }
+
+    @Test
     fun `should turn around an axis of any length`() {
         // when
-        val short = around(Vec3f(0.01f), 120f)
-        val long = around(Vec3f(100f), 120f)
+        val short = around(Vec3f(0.01f), radians(120f))
+        val long = around(Vec3f(100f), radians(120f))
 
         // then
         assert(short.length isCloseTo 1f)
@@ -79,7 +88,7 @@ class QuaternionFloatTest {
     @Test
     fun `should give NaN for an axis of zero length`() {
         // when
-        val q = around(Vec3f.ZERO, 90f)
+        val q = around(Vec3f.ZERO, radians(90f))
         val rotated = q * v
 
         // then
@@ -121,8 +130,8 @@ class QuaternionFloatTest {
     @Test
     fun `should turn by the right operand first`() {
         // given
-        val a = around(Vec3f.UNIT_X, 90f)
-        val b = around(Vec3f.UNIT_Z, 90f)
+        val a = around(Vec3f.UNIT_X, radians(90f))
+        val b = around(Vec3f.UNIT_Z, radians(90f))
 
         // then
         assert(a * b * Vec3f.UNIT_X isCloseTo Vec3f.UNIT_Z)
@@ -160,14 +169,45 @@ class QuaternionFloatTest {
     @Test
     fun `should rotate the same way whatever the length of the quaternion`() {
         // given
-        val q = around(Vec3f(1f, 2f, 3f), 37f)
+        val q = around(Vec3f(1f, 2f, 3f), radians(37f))
 
         // then
-        listOf(-1f, 0.001f, 0.5f, 3f, 1000f).forEach { scale ->
+        listOf(-1f, 1e-18f, 0.001f, 0.5f, 3f, 1000f, 1e18f).forEach { scale ->
             val scaled = Quaternionf(q.x * scale, q.y * scale, q.z * scale, q.w * scale)
             assert(scaled * v isCloseTo q * v)
             assert(scaled.toMat3() isCloseTo q.toMat3())
         }
+    }
+
+    // The squared length is calculated, as DESIGN.md explains, so outside of its range there is no rotation anymore.
+    // These tests show what happens instead, they are not a promise.
+
+    @Test
+    fun `should stop rotating when the squared length overflows`() {
+        if (!(1e20f * 1e20f).isInfinite()) return // a Float has 64 bits on JS, so nothing happens in this range there
+
+        // given
+        val q = around(Vec3f.UNIT_Z, PI.toFloat() / 2)
+        val huge = Quaternionf(q.x * 1e20f, q.y * 1e20f, q.z * 1e20f, q.w * 1e20f)
+
+        // then
+        assert(huge.toMat3() == Mat3f(1f)) // the identity, and not a quarter turn
+        assert(huge.inversed == Quaternionf(0f, 0f, 0f, 0f))
+        assert(huge * Vec3f.UNIT_X == Vec3f(Float.NaN, Float.NaN, 0f))
+    }
+
+    @Test
+    fun `should give NaN when the squared length underflows`() {
+        if (!(1e20f * 1e20f).isInfinite()) return // a Float has 64 bits on JS, so nothing happens in this range there
+
+        // given
+        val q = around(Vec3f.UNIT_Z, PI.toFloat() / 2)
+        val tiny = Quaternionf(q.x * 1e-25f, q.y * 1e-25f, q.z * 1e-25f, q.w * 1e-25f)
+
+        // then
+        assert((0..2).all { tiny.toMat3()[it] == Vec3f(Float.NaN) })
+        assert(tiny.inversed.x.isNaN() && tiny.inversed.w.isInfinite())
+        assert(tiny * Vec3f.UNIT_X == Vec3f(Float.NaN))
     }
 
     @Test

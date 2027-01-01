@@ -21,7 +21,6 @@ package com.xemantic.math.transform
 import com.xemantic.math.Mat3f
 import com.xemantic.math.Vec3f
 import com.xemantic.math.Vec4f
-import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -42,13 +41,17 @@ import kotlin.math.sqrt
  * Create it with [around], combine with `*`, and apply to a vector with `*` too:
  *
  * ```
- * val turn = around(Vec3f.UNIT_Y, 90f)
- * val tilt = around(Vec3f.UNIT_X, 30f)
+ * val turn = around(Vec3f.UNIT_Y, radians(90f)) // a quarter turn, the angle is in radians
+ * val tilt = around(Vec3f.UNIT_X, radians(30f))
  * val p = tilt * turn * Vec3f(0f, 0f, 1f) // turns first, then tilts
  * ```
  *
  * It rotates the same way whatever its length is, so rounding errors collected by many products do not scale the vectors.
- * Only a quaternion of zero length is not a rotation, and gives `NaN`.
+ * This holds as long as the square of the [length] can be calculated, for a length between about `1e-18` and `1e18`:
+ * beyond this range the square overflows, or underflows, and the result is not this rotation anymore: mostly `NaN`, and the identity from [toMat3] after an overflow.
+ * Rounding errors never get that far, but a quaternion multiplied in each frame by one which is not normalized does, because its length is multiplied each time.
+ * Replace such a quaternion with its [normalized] one from time to time.
+ * A quaternion of zero length is not a rotation either, and gives `NaN`.
  *
  * It is an immutable value class without identity, like the vectors, and has the same equality: `0f` equals `-0f`,
  * and `NaN` equals itself. The components are compared, and not the rotations, so `q` and `-q` are different,
@@ -70,7 +73,7 @@ public value class Quaternionf(
             return Quaternionf(x / l, y / l, z / l, w / l)
         }
 
-    /** The opposite rotation: `q * q.inversed` is the [IDENTITY] for a quaternion of any [length], except 0, which gives `NaN`. */
+    /** The opposite rotation: `q * q.inversed` is the [IDENTITY] for a quaternion of any [length] in the range described in [Quaternionf], and `NaN` for 0. */
     public val inversed: Quaternionf
         inline get() {
             val l2 = x * x + y * y + z * z + w * w
@@ -86,7 +89,8 @@ public value class Quaternionf(
     )
 
     /**
-     * Rotates [v], and preserves its length whatever the [length] of this quaternion is, except 0, which gives `NaN`.
+     * Rotates [v], and preserves its length whatever the [length] of this quaternion is, in the range described in [Quaternionf].
+     * A length of 0 gives `NaN`.
      *
      * To rotate many vectors by the same quaternion, the matrix from [toMat3] takes fewer operations.
      */
@@ -107,7 +111,8 @@ public value class Quaternionf(
     /**
      * The matrix of the same rotation, for example for a shader: `q.toMat3() * v` is `q * v`, except for rounding.
      *
-     * It is a pure rotation whatever the [length] of this quaternion is, except 0, which gives `NaN`.
+     * It is a pure rotation whatever the [length] of this quaternion is, in the range described in [Quaternionf].
+     * A length of 0 gives `NaN`.
      */
     public fun toMat3(): Mat3f {
         // the columns are the rotated unit vectors, which is q * v with zeros and ones put in place of v
@@ -144,15 +149,16 @@ public value class Quaternionf(
 }
 
 /**
- * The rotation by the angle in [degrees] around the [axis], counterclockwise when the axis points at the viewer.
+ * The rotation by the [angle] around the [axis], counterclockwise when the axis points at the viewer.
  *
- * The [axis] can have any length, except 0, which gives `NaN`.
+ * The [angle] is in radians, like every angle in GLSL, so with degrees write `around(axis, radians(90f))`.
+ * The [axis] can have any length of which the square can be calculated, as described in [Quaternionf], and 0 gives `NaN`.
  */
-public fun around(
+public inline fun around(
     axis: Vec3f,
-    degrees: Float
+    angle: Float
 ): Quaternionf {
-    val halfAngle = degrees * (PI.toFloat() / 360f)
+    val halfAngle = angle * 0.5f
     val s = sin(halfAngle) / sqrt(axis.x * axis.x + axis.y * axis.y + axis.z * axis.z)
     return Quaternionf(axis.x * s, axis.y * s, axis.z * s, cos(halfAngle))
 }

@@ -21,16 +21,18 @@ import com.xemantic.math.Mat3
 import com.xemantic.math.Vec3
 import com.xemantic.math.Vec4
 import com.xemantic.math.length
+import com.xemantic.math.radians
 import com.xemantic.math.test.isCloseTo
+import kotlin.math.PI
 import kotlin.test.Test
 
 class QuaternionTest {
 
     private val rotations = listOf(
         Quaternion.IDENTITY,
-        around(Vec3(1.0, 2.0, 3.0), 37.0),
-        around(Vec3(-0.3, 0.1, 0.7), 250.0),
-        around(Vec3(5.0, -4.0, 0.0), -110.0),
+        around(Vec3(1.0, 2.0, 3.0), radians(37.0)),
+        around(Vec3(-0.3, 0.1, 0.7), radians(250.0)),
+        around(Vec3(5.0, -4.0, 0.0), radians(-110.0)),
         Quaternion(0.3, -2.0, 1.5, 0.7) // not normalized
     )
 
@@ -47,9 +49,9 @@ class QuaternionTest {
     @Test
     fun `should turn counterclockwise around each axis`() {
         // when
-        val aroundX = around(Vec3.UNIT_X, 90.0)
-        val aroundY = around(Vec3.UNIT_Y, 90.0)
-        val aroundZ = around(Vec3.UNIT_Z, 90.0)
+        val aroundX = around(Vec3.UNIT_X, radians(90.0))
+        val aroundY = around(Vec3.UNIT_Y, radians(90.0))
+        val aroundZ = around(Vec3.UNIT_Z, radians(90.0))
 
         // then
         assert(aroundX * Vec3.UNIT_X isCloseTo Vec3.UNIT_X)
@@ -64,10 +66,17 @@ class QuaternionTest {
     }
 
     @Test
+    fun `should take the angle in radians`() {
+        // then
+        assert(around(Vec3.UNIT_Z, PI / 2) * Vec3.UNIT_X isCloseTo Vec3.UNIT_Y)
+        assert(around(Vec3.UNIT_Z, PI) * Vec3.UNIT_X isCloseTo -Vec3.UNIT_X)
+    }
+
+    @Test
     fun `should turn around an axis of any length`() {
         // when
-        val short = around(Vec3(0.01), 120.0)
-        val long = around(Vec3(100.0), 120.0)
+        val short = around(Vec3(0.01), radians(120.0))
+        val long = around(Vec3(100.0), radians(120.0))
 
         // then
         assert(short.length isCloseTo 1.0)
@@ -79,7 +88,7 @@ class QuaternionTest {
     @Test
     fun `should give NaN for an axis of zero length`() {
         // when
-        val q = around(Vec3.ZERO, 90.0)
+        val q = around(Vec3.ZERO, radians(90.0))
         val rotated = q * v
 
         // then
@@ -121,8 +130,8 @@ class QuaternionTest {
     @Test
     fun `should turn by the right operand first`() {
         // given
-        val a = around(Vec3.UNIT_X, 90.0)
-        val b = around(Vec3.UNIT_Z, 90.0)
+        val a = around(Vec3.UNIT_X, radians(90.0))
+        val b = around(Vec3.UNIT_Z, radians(90.0))
 
         // then
         assert(a * b * Vec3.UNIT_X isCloseTo Vec3.UNIT_Z)
@@ -160,14 +169,41 @@ class QuaternionTest {
     @Test
     fun `should rotate the same way whatever the length of the quaternion`() {
         // given
-        val q = around(Vec3(1.0, 2.0, 3.0), 37.0)
+        val q = around(Vec3(1.0, 2.0, 3.0), radians(37.0))
 
         // then
-        listOf(-1.0, 0.001, 0.5, 3.0, 1000.0).forEach { scale ->
+        listOf(-1.0, 1e-150, 0.001, 0.5, 3.0, 1000.0, 1e150).forEach { scale ->
             val scaled = Quaternion(q.x * scale, q.y * scale, q.z * scale, q.w * scale)
             assert(scaled * v isCloseTo q * v)
             assert(scaled.toMat3() isCloseTo q.toMat3())
         }
+    }
+
+    // The squared length is calculated, as DESIGN.md explains, so outside of its range there is no rotation anymore.
+    // These tests show what happens instead, they are not a promise.
+
+    @Test
+    fun `should stop rotating when the squared length overflows`() {
+        // given
+        val q = around(Vec3.UNIT_Z, PI / 2)
+        val huge = Quaternion(q.x * 1e160, q.y * 1e160, q.z * 1e160, q.w * 1e160)
+
+        // then
+        assert(huge.toMat3() == Mat3(1.0)) // the identity, and not a quarter turn
+        assert(huge.inversed == Quaternion(0.0, 0.0, 0.0, 0.0))
+        assert(huge * Vec3.UNIT_X == Vec3(Double.NaN, Double.NaN, 0.0))
+    }
+
+    @Test
+    fun `should give NaN when the squared length underflows`() {
+        // given
+        val q = around(Vec3.UNIT_Z, PI / 2)
+        val tiny = Quaternion(q.x * 1e-170, q.y * 1e-170, q.z * 1e-170, q.w * 1e-170)
+
+        // then
+        assert((0..2).all { tiny.toMat3()[it] == Vec3(Double.NaN) })
+        assert(tiny.inversed.x.isNaN() && tiny.inversed.w.isInfinite())
+        assert(tiny * Vec3.UNIT_X == Vec3(Double.NaN))
     }
 
     @Test

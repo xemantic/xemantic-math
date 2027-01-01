@@ -68,7 +68,7 @@ final value class com.xemantic.math.transform/Quaternionf { // com.xemantic.math
     }
 }
 
-final fun com.xemantic.math.transform/around(com.xemantic.math/Vec3, kotlin/Double): com.xemantic.math.transform/Quaternion // com.xemantic.math.transform/around|around(com.xemantic.math.Vec3;kotlin.Double){}[0]
-final fun com.xemantic.math.transform/around(com.xemantic.math/Vec3f, kotlin/Float): com.xemantic.math.transform/Quaternionf // com.xemantic.math.transform/around|around(com.xemantic.math.Vec3f;kotlin.Float){}[0]
 final inline fun (com.xemantic.math.transform/Quaternion).com.xemantic.math.transform/toQuaternionf(): com.xemantic.math.transform/Quaternionf // com.xemantic.math.transform/toQuaternionf|toQuaternionf@com.xemantic.math.transform.Quaternion(){}[0]
 final inline fun (com.xemantic.math.transform/Quaternionf).com.xemantic.math.transform/toQuaternion(): com.xemantic.math.transform/Quaternion // com.xemantic.math.transform/toQuaternion|toQuaternion@com.xemantic.math.transform.Quaternionf(){}[0]
+final inline fun com.xemantic.math.transform/around(com.xemantic.math/Vec3, kotlin/Double): com.xemantic.math.transform/Quaternion // com.xemantic.math.transform/around|around(com.xemantic.math.Vec3;kotlin.Double){}[0]
+final inline fun com.xemantic.math.transform/around(com.xemantic.math/Vec3f, kotlin/Float): com.xemantic.math.transform/Quaternionf // com.xemantic.math.transform/around|around(com.xemantic.math.Vec3f;kotlin.Float){}[0]

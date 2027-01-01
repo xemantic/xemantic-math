@@ -22,6 +22,7 @@ import com.xemantic.math.test.isCloseTo
 import com.xemantic.math.toMat3
 import com.xemantic.math.toVec3
 import com.xemantic.math.toVec3f
+import kotlin.math.PI
 import kotlin.test.Test
 
 class QuaternionPrecisionTest {
@@ -39,10 +40,10 @@ class QuaternionPrecisionTest {
 
     @Test
     fun `should rotate the same way in both precisions`() {
-        listOf(0.0, 37.0, 90.0, -110.0, 250.0).forEach { degrees ->
+        listOf(0.0, 0.65, PI / 2, -1.92, 4.36).forEach { angle ->
             // when
-            val q = around(axis, degrees)
-            val qf = around(axis.toVec3f(), degrees.toFloat())
+            val q = around(axis, angle)
+            val qf = around(axis.toVec3f(), angle.toFloat())
 
             // then
             assert((qf * v.toVec3f()).toVec3().isCloseTo(q * v, tolerance = 1e-6))
