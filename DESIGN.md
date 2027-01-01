@@ -93,11 +93,11 @@ The other modules use it in their tests too.
   The corners share the steps of the hash, 14 instead of 24.
   The gradient is chosen by comparisons instead of a `when` with 12 branches, which is 1.4 times faster on the JVM,
   and up to 4 times on Kotlin/Native when the positions are random, because the processor cannot predict such a jump.
+  Calculating the signs without branches was slower, except on the JVM with random positions, and slightly on JS.
   Positions from 0 to 1 need no division, which saves another 10 to 15 % (compare `repeating3InTexture` with `repeating3`).
 - The seed of `repeatingNoise()` is mixed on its own, before it meets the cell.
   Xored with the cell as it is, a seed smaller than the number of cells only changed the order of the columns:
   the seed 4 with 8 cells gave the noise of the seed 0, moved by half of the texture.
-  Calculating the signs without branches was slower, except on the JVM with random positions, and slightly on JS.
 - `hash()` is calculated on `Int`, so it gives exactly the same numbers in both precisions.
   The functions which the noise uses internally, like `permute()`, are not public, because they work only within these algorithms.
 
