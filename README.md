@@ -2,7 +2,7 @@
 
 GLSL-style vector and matrix math for Kotlin Multiplatform, in double and single precision
 
-[<img alt="Maven Central Version" src="https://img.shields.io/maven-central/v/com.xemantic.math/xemantic-math">](https://central.sonatype.com/artifact/com.xemantic.math/xemantic-math)
+[<img alt="Maven Central Version" src="https://img.shields.io/maven-central/v/com.xemantic.math/xemantic-math-core">](https://central.sonatype.com/artifact/com.xemantic.math/xemantic-math-core)
 [<img alt="GitHub Release Date" src="https://img.shields.io/github/release-date/xemantic/xemantic-math">](https://github.com/xemantic/xemantic-math/releases)
 [<img alt="license" src="https://img.shields.io/github/license/xemantic/xemantic-math?color=blue">](https://github.com/xemantic/xemantic-math/blob/main/LICENSE)
 
@@ -32,13 +32,20 @@ GLSL-style vector and matrix math for Kotlin Multiplatform, in double and single
    Such a run is only worth something if it computes what the GPU computes, so the functions follow the GLSL definitions also in their edge cases,
    like `fract()` reaching 1 or `length()` overflowing for huge vectors, instead of improving on them.
 
+## Modules
+
+| Module | Purpose |
+|---|---|
+| `xemantic-math-core` | Vectors, matrices, and the functions of GLSL, in the package `com.xemantic.math` |
+| `xemantic-math-benchmarks` | Vectors compared to scalars, not published, see [DEVELOPMENT.md](DEVELOPMENT.md#benchmarks) |
+
 ## Usage
 
 In `build.gradle.kts` add:
 
 ```kotlin
 dependencies {
-    implementation("com.xemantic.math:xemantic-math:…")
+    implementation("com.xemantic.math:xemantic-math-core:…")
 }
 ```
 
@@ -100,6 +107,8 @@ so instead of assigning to a swizzle (`color.rgb *= color.a`) create a new vecto
 `color = Vec4(color.rgb * color.a, color.a)`.
 
 ## Development
+
+See [DESIGN.md](DESIGN.md) for what belongs to this library, and how it is going to evolve.
 
 See [DEVELOPMENT.md](DEVELOPMENT.md) for the documentation conventions,
 and for maintenance notes on updating the gradle wrapper and the project dependencies.

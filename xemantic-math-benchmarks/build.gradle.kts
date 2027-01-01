@@ -17,20 +17,12 @@
 @file:OptIn(ExperimentalWasmDsl::class)
 
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.allopen)
     alias(libs.plugins.kotlinx.benchmark)
-}
-
-val javaTarget = libs.versions.javaTarget.get()
-val kotlinTarget = KotlinVersion.fromVersion(libs.versions.kotlinTarget.get())
-
-repositories {
-    mavenCentral()
+    id("xemantic.math.convention")
 }
 
 // JMH generates subclasses of the benchmark classes
@@ -40,21 +32,7 @@ allOpen {
 
 kotlin {
 
-    compilerOptions {
-        apiVersion = kotlinTarget
-        languageVersion = kotlinTarget
-        extraWarnings = true
-        progressiveMode = true
-        // required to use the library, which is compiled with it
-        freeCompilerArgs.add("-Xfull-value-classes")
-    }
-
-    jvm {
-        compilerOptions {
-            jvmTarget = JvmTarget.fromTarget(javaTarget)
-            freeCompilerArgs.add("-Xjdk-release=$javaTarget")
-        }
-    }
+    jvm()
     js { nodejs() }
     wasmJs { nodejs() }
     linuxX64()
@@ -63,7 +41,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(project(":"))
+                implementation(project(":xemantic-math-core"))
                 implementation(libs.kotlinx.benchmark.runtime)
             }
         }

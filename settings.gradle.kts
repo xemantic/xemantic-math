@@ -1,3 +1,10 @@
+pluginManagement {
+    includeBuild("build-logic")
+}
+
 rootProject.name = "xemantic-math"
 
-include(":xemantic-math-benchmarks")
+include(
+    ":xemantic-math-core",
+    ":xemantic-math-benchmarks",
+)

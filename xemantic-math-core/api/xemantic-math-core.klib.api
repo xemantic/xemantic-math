@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <com.xemantic.math:xemantic-math>
+// Library unique name: <com.xemantic.math:xemantic-math-core>
 final value class com.xemantic.math/Mat3 { // com.xemantic.math/Mat3|null[0]
     constructor <init>(com.xemantic.math/Mat4) // com.xemantic.math/Mat3.<init>|<init>(com.xemantic.math.Mat4){}[0]
     constructor <init>(com.xemantic.math/Vec3, com.xemantic.math/Vec3, com.xemantic.math/Vec3) // com.xemantic.math/Mat3.<init>|<init>(com.xemantic.math.Vec3;com.xemantic.math.Vec3;com.xemantic.math.Vec3){}[0]
