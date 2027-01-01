@@ -44,6 +44,14 @@ public inline fun Vec4f.toVec4(): Vec4 = Vec4(x.toDouble(), y.toDouble(), z.toDo
  */
 public inline fun Vec4.toVec4f(): Vec4f = Vec4f(x.toFloat(), y.toFloat(), z.toFloat(), w.toFloat())
 
+public inline fun Mat2f.toMat2(): Mat2 = Mat2(this[0].toVec2(), this[1].toVec2())
+
+/**
+ * Rounds the components to the nearest floats, except on Kotlin/JS, where `Float` is a 64-bit number,
+ * so they keep the double precision until stored in a `FloatArray`.
+ */
+public inline fun Mat2.toMat2f(): Mat2f = Mat2f(this[0].toVec2f(), this[1].toVec2f())
+
 public inline fun Mat3f.toMat3(): Mat3 = Mat3(this[0].toVec3(), this[1].toVec3(), this[2].toVec3())
 
 /**

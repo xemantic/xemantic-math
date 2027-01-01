@@ -48,6 +48,10 @@ public final class com/xemantic/math/CommonFunctionsFloatKt {
 	public static final fun round (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
 	public static final fun round (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
 	public static final fun round (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun roundEven (F)F
+	public static final fun roundEven (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public static final fun roundEven (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun roundEven (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
 	public static final fun sign (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
 	public static final fun sign (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
 	public static final fun sign (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
@@ -121,6 +125,10 @@ public final class com/xemantic/math/CommonFunctionsKt {
 	public static final fun round (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
 	public static final fun round (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
 	public static final fun round (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun roundEven (D)D
+	public static final fun roundEven (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public static final fun roundEven (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun roundEven (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
 	public static final fun sign (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
 	public static final fun sign (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
 	public static final fun sign (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
@@ -163,6 +171,8 @@ public final class com/xemantic/math/ComponentsKt {
 }
 
 public final class com/xemantic/math/ConversionsKt {
+	public static final fun toMat2 (Lcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2;
+	public static final fun toMat2f (Lcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2f;
 	public static final fun toMat3 (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3;
 	public static final fun toMat3f (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3f;
 	public static final fun toMat4 (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4;
@@ -233,24 +243,31 @@ public final class com/xemantic/math/ExponentialFunctionsKt {
 
 public final class com/xemantic/math/GeometricFunctionsFloatKt {
 	public static final fun cross (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public static final fun distance (FF)F
 	public static final fun distance (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)F
 	public static final fun distance (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)F
 	public static final fun distance (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)F
+	public static final fun dot (FF)F
 	public static final fun dot (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)F
 	public static final fun dot (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)F
 	public static final fun dot (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)F
+	public static final fun faceforward (FFF)F
 	public static final fun faceforward (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
 	public static final fun faceforward (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
 	public static final fun faceforward (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun length (F)F
 	public static final fun length (Lcom/xemantic/math/Vec2f;)F
 	public static final fun length (Lcom/xemantic/math/Vec3f;)F
 	public static final fun length (Lcom/xemantic/math/Vec4f;)F
+	public static final fun normalize (F)F
 	public static final fun normalize (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
 	public static final fun normalize (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
 	public static final fun normalize (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun reflect (FF)F
 	public static final fun reflect (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
 	public static final fun reflect (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
 	public static final fun reflect (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
+	public static final fun refract (FFF)F
 	public static final fun refract (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;F)Lcom/xemantic/math/Vec2f;
 	public static final fun refract (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;F)Lcom/xemantic/math/Vec3f;
 	public static final fun refract (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;F)Lcom/xemantic/math/Vec4f;
@@ -258,42 +275,115 @@ public final class com/xemantic/math/GeometricFunctionsFloatKt {
 
 public final class com/xemantic/math/GeometricFunctionsKt {
 	public static final fun cross (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public static final fun distance (DD)D
 	public static final fun distance (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)D
 	public static final fun distance (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)D
 	public static final fun distance (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)D
+	public static final fun dot (DD)D
 	public static final fun dot (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)D
 	public static final fun dot (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)D
 	public static final fun dot (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)D
+	public static final fun faceforward (DDD)D
 	public static final fun faceforward (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
 	public static final fun faceforward (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
 	public static final fun faceforward (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun length (D)D
 	public static final fun length (Lcom/xemantic/math/Vec2;)D
 	public static final fun length (Lcom/xemantic/math/Vec3;)D
 	public static final fun length (Lcom/xemantic/math/Vec4;)D
+	public static final fun normalize (D)D
 	public static final fun normalize (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
 	public static final fun normalize (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
 	public static final fun normalize (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun reflect (DD)D
 	public static final fun reflect (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
 	public static final fun reflect (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
 	public static final fun reflect (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
+	public static final fun refract (DDD)D
 	public static final fun refract (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;D)Lcom/xemantic/math/Vec2;
 	public static final fun refract (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;D)Lcom/xemantic/math/Vec3;
 	public static final fun refract (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;D)Lcom/xemantic/math/Vec4;
 }
 
+public final class com/xemantic/math/Mat2 {
+	public fun <init> (D)V
+	public fun <init> (DDDD)V
+	public fun <init> (Lcom/xemantic/math/Mat3;)V
+	public fun <init> (Lcom/xemantic/math/Mat4;)V
+	public fun <init> (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)V
+	public final fun div (D)Lcom/xemantic/math/Mat2;
+	public final fun div (Lcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)Lcom/xemantic/math/Vec2;
+	public final fun getC0 ()Lcom/xemantic/math/Vec2;
+	public final fun getC1 ()Lcom/xemantic/math/Vec2;
+	public fun hashCode ()I
+	public final fun minus (D)Lcom/xemantic/math/Mat2;
+	public final fun minus (Lcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
+	public final fun plus (D)Lcom/xemantic/math/Mat2;
+	public final fun plus (Lcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
+	public final fun times (D)Lcom/xemantic/math/Mat2;
+	public final fun times (Lcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
+	public final fun times (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Mat2;
+}
+
+public final class com/xemantic/math/Mat2Kt {
+	public static final fun div (DLcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
+	public static final fun minus (DLcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
+	public static final fun plus (DLcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
+	public static final fun times (DLcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
+}
+
+public final class com/xemantic/math/Mat2f {
+	public fun <init> (F)V
+	public fun <init> (FFFF)V
+	public fun <init> (Lcom/xemantic/math/Mat3f;)V
+	public fun <init> (Lcom/xemantic/math/Mat4f;)V
+	public fun <init> (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)V
+	public final fun div (F)Lcom/xemantic/math/Mat2f;
+	public final fun div (Lcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (I)Lcom/xemantic/math/Vec2f;
+	public final fun getC0 ()Lcom/xemantic/math/Vec2f;
+	public final fun getC1 ()Lcom/xemantic/math/Vec2f;
+	public fun hashCode ()I
+	public final fun minus (F)Lcom/xemantic/math/Mat2f;
+	public final fun minus (Lcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
+	public final fun plus (F)Lcom/xemantic/math/Mat2f;
+	public final fun plus (Lcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
+	public final fun times (F)Lcom/xemantic/math/Mat2f;
+	public final fun times (Lcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
+	public final fun times (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
+	public fun toString ()Ljava/lang/String;
+	public final fun unaryMinus ()Lcom/xemantic/math/Mat2f;
+}
+
+public final class com/xemantic/math/Mat2fKt {
+	public static final fun div (FLcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
+	public static final fun minus (FLcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
+	public static final fun plus (FLcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
+	public static final fun times (FLcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
+}
+
 public final class com/xemantic/math/Mat3 {
 	public fun <init> (D)V
 	public fun <init> (DDDDDDDDD)V
+	public fun <init> (Lcom/xemantic/math/Mat2;)V
 	public fun <init> (Lcom/xemantic/math/Mat4;)V
 	public fun <init> (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)V
 	public final fun div (D)Lcom/xemantic/math/Mat3;
+	public final fun div (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun get (I)Lcom/xemantic/math/Vec3;
 	public final fun getC0 ()Lcom/xemantic/math/Vec3;
 	public final fun getC1 ()Lcom/xemantic/math/Vec3;
 	public final fun getC2 ()Lcom/xemantic/math/Vec3;
 	public fun hashCode ()I
+	public final fun minus (D)Lcom/xemantic/math/Mat3;
 	public final fun minus (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
+	public final fun plus (D)Lcom/xemantic/math/Mat3;
 	public final fun plus (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
 	public final fun times (D)Lcom/xemantic/math/Mat3;
 	public final fun times (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
@@ -303,22 +393,29 @@ public final class com/xemantic/math/Mat3 {
 }
 
 public final class com/xemantic/math/Mat3Kt {
+	public static final fun div (DLcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
+	public static final fun minus (DLcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
+	public static final fun plus (DLcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
 	public static final fun times (DLcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
 }
 
 public final class com/xemantic/math/Mat3f {
 	public fun <init> (F)V
 	public fun <init> (FFFFFFFFF)V
+	public fun <init> (Lcom/xemantic/math/Mat2f;)V
 	public fun <init> (Lcom/xemantic/math/Mat4f;)V
 	public fun <init> (Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;Lcom/xemantic/math/Vec3f;)V
 	public final fun div (F)Lcom/xemantic/math/Mat3f;
+	public final fun div (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun get (I)Lcom/xemantic/math/Vec3f;
 	public final fun getC0 ()Lcom/xemantic/math/Vec3f;
 	public final fun getC1 ()Lcom/xemantic/math/Vec3f;
 	public final fun getC2 ()Lcom/xemantic/math/Vec3f;
 	public fun hashCode ()I
+	public final fun minus (F)Lcom/xemantic/math/Mat3f;
 	public final fun minus (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
+	public final fun plus (F)Lcom/xemantic/math/Mat3f;
 	public final fun plus (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
 	public final fun times (F)Lcom/xemantic/math/Mat3f;
 	public final fun times (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
@@ -328,15 +425,20 @@ public final class com/xemantic/math/Mat3f {
 }
 
 public final class com/xemantic/math/Mat3fKt {
+	public static final fun div (FLcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
+	public static final fun minus (FLcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
+	public static final fun plus (FLcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
 	public static final fun times (FLcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
 }
 
 public final class com/xemantic/math/Mat4 {
 	public fun <init> (D)V
 	public fun <init> (DDDDDDDDDDDDDDDD)V
+	public fun <init> (Lcom/xemantic/math/Mat2;)V
 	public fun <init> (Lcom/xemantic/math/Mat3;)V
 	public fun <init> (Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;Lcom/xemantic/math/Vec4;)V
 	public final fun div (D)Lcom/xemantic/math/Mat4;
+	public final fun div (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun get (I)Lcom/xemantic/math/Vec4;
 	public final fun getC0 ()Lcom/xemantic/math/Vec4;
@@ -344,7 +446,9 @@ public final class com/xemantic/math/Mat4 {
 	public final fun getC2 ()Lcom/xemantic/math/Vec4;
 	public final fun getC3 ()Lcom/xemantic/math/Vec4;
 	public fun hashCode ()I
+	public final fun minus (D)Lcom/xemantic/math/Mat4;
 	public final fun minus (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+	public final fun plus (D)Lcom/xemantic/math/Mat4;
 	public final fun plus (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
 	public final fun times (D)Lcom/xemantic/math/Mat4;
 	public final fun times (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
@@ -354,15 +458,20 @@ public final class com/xemantic/math/Mat4 {
 }
 
 public final class com/xemantic/math/Mat4Kt {
+	public static final fun div (DLcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+	public static final fun minus (DLcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+	public static final fun plus (DLcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
 	public static final fun times (DLcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
 }
 
 public final class com/xemantic/math/Mat4f {
 	public fun <init> (F)V
 	public fun <init> (FFFFFFFFFFFFFFFF)V
+	public fun <init> (Lcom/xemantic/math/Mat2f;)V
 	public fun <init> (Lcom/xemantic/math/Mat3f;)V
 	public fun <init> (Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;Lcom/xemantic/math/Vec4f;)V
 	public final fun div (F)Lcom/xemantic/math/Mat4f;
+	public final fun div (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun get (I)Lcom/xemantic/math/Vec4f;
 	public final fun getC0 ()Lcom/xemantic/math/Vec4f;
@@ -370,7 +479,9 @@ public final class com/xemantic/math/Mat4f {
 	public final fun getC2 ()Lcom/xemantic/math/Vec4f;
 	public final fun getC3 ()Lcom/xemantic/math/Vec4f;
 	public fun hashCode ()I
+	public final fun minus (F)Lcom/xemantic/math/Mat4f;
 	public final fun minus (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+	public final fun plus (F)Lcom/xemantic/math/Mat4f;
 	public final fun plus (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
 	public final fun times (F)Lcom/xemantic/math/Mat4f;
 	public final fun times (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
@@ -380,27 +491,38 @@ public final class com/xemantic/math/Mat4f {
 }
 
 public final class com/xemantic/math/Mat4fKt {
+	public static final fun div (FLcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+	public static final fun minus (FLcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+	public static final fun plus (FLcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
 	public static final fun times (FLcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
 }
 
 public final class com/xemantic/math/MatrixFunctionsFloatKt {
+	public static final fun determinant (Lcom/xemantic/math/Mat2f;)F
 	public static final fun determinant (Lcom/xemantic/math/Mat3f;)F
 	public static final fun determinant (Lcom/xemantic/math/Mat4f;)F
+	public static final fun inverse (Lcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
 	public static final fun inverse (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
 	public static final fun inverse (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+	public static final fun matrixCompMult (Lcom/xemantic/math/Mat2f;Lcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
 	public static final fun matrixCompMult (Lcom/xemantic/math/Mat3f;Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
 	public static final fun matrixCompMult (Lcom/xemantic/math/Mat4f;Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
+	public static final fun transpose (Lcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Mat2f;
 	public static final fun transpose (Lcom/xemantic/math/Mat3f;)Lcom/xemantic/math/Mat3f;
 	public static final fun transpose (Lcom/xemantic/math/Mat4f;)Lcom/xemantic/math/Mat4f;
 }
 
 public final class com/xemantic/math/MatrixFunctionsKt {
+	public static final fun determinant (Lcom/xemantic/math/Mat2;)D
 	public static final fun determinant (Lcom/xemantic/math/Mat3;)D
 	public static final fun determinant (Lcom/xemantic/math/Mat4;)D
+	public static final fun inverse (Lcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
 	public static final fun inverse (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
 	public static final fun inverse (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+	public static final fun matrixCompMult (Lcom/xemantic/math/Mat2;Lcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
 	public static final fun matrixCompMult (Lcom/xemantic/math/Mat3;Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
 	public static final fun matrixCompMult (Lcom/xemantic/math/Mat4;Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
+	public static final fun transpose (Lcom/xemantic/math/Mat2;)Lcom/xemantic/math/Mat2;
 	public static final fun transpose (Lcom/xemantic/math/Mat3;)Lcom/xemantic/math/Mat3;
 	public static final fun transpose (Lcom/xemantic/math/Mat4;)Lcom/xemantic/math/Mat4;
 }
@@ -1545,6 +1667,8 @@ public final class com/xemantic/math/Vec2 {
 	public static final field Companion Lcom/xemantic/math/Vec2$Companion;
 	public fun <init> (D)V
 	public fun <init> (DD)V
+	public fun <init> (Lcom/xemantic/math/Vec3;)V
+	public fun <init> (Lcom/xemantic/math/Vec4;)V
 	public final fun div (D)Lcom/xemantic/math/Vec2;
 	public final fun div (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1561,6 +1685,7 @@ public final class com/xemantic/math/Vec2 {
 	public final fun plus (D)Lcom/xemantic/math/Vec2;
 	public final fun plus (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
 	public final fun times (D)Lcom/xemantic/math/Vec2;
+	public final fun times (Lcom/xemantic/math/Mat2;)Lcom/xemantic/math/Vec2;
 	public final fun times (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
 	public fun toString ()Ljava/lang/String;
 	public final fun unaryMinus ()Lcom/xemantic/math/Vec2;
@@ -1584,6 +1709,8 @@ public final class com/xemantic/math/Vec2f {
 	public static final field Companion Lcom/xemantic/math/Vec2f$Companion;
 	public fun <init> (F)V
 	public fun <init> (FF)V
+	public fun <init> (Lcom/xemantic/math/Vec3f;)V
+	public fun <init> (Lcom/xemantic/math/Vec4f;)V
 	public final fun div (F)Lcom/xemantic/math/Vec2f;
 	public final fun div (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1600,6 +1727,7 @@ public final class com/xemantic/math/Vec2f {
 	public final fun plus (F)Lcom/xemantic/math/Vec2f;
 	public final fun plus (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
 	public final fun times (F)Lcom/xemantic/math/Vec2f;
+	public final fun times (Lcom/xemantic/math/Mat2f;)Lcom/xemantic/math/Vec2f;
 	public final fun times (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
 	public fun toString ()Ljava/lang/String;
 	public final fun unaryMinus ()Lcom/xemantic/math/Vec2f;
@@ -1625,6 +1753,7 @@ public final class com/xemantic/math/Vec3 {
 	public fun <init> (DDD)V
 	public fun <init> (DLcom/xemantic/math/Vec2;)V
 	public fun <init> (Lcom/xemantic/math/Vec2;D)V
+	public fun <init> (Lcom/xemantic/math/Vec4;)V
 	public final fun div (D)Lcom/xemantic/math/Vec3;
 	public final fun div (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1671,6 +1800,7 @@ public final class com/xemantic/math/Vec3f {
 	public fun <init> (FFF)V
 	public fun <init> (FLcom/xemantic/math/Vec2f;)V
 	public fun <init> (Lcom/xemantic/math/Vec2f;F)V
+	public fun <init> (Lcom/xemantic/math/Vec4f;)V
 	public final fun div (F)Lcom/xemantic/math/Vec3f;
 	public final fun div (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
 	public fun equals (Ljava/lang/Object;)Z

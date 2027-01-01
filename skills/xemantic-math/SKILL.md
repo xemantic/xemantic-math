@@ -201,6 +201,7 @@ while `%` has the sign of `x`.
 | `mat2`, `mat3`, `mat4` | `Mat2`, `Mat3`, `Mat4` |
 | `vec3(v.xy, 1.0)` | `Vec3(v.xy, 1.0)`, vectors compose in any order |
 | `vec3(v4)` | `Vec3(v4)`, or `v4.xyz` |
+| `vec3(v2a, v2b)` | `Vec3(v2a, v2b.x)`, only a single bigger vector is cut to its first components |
 | `cond ? a : b` | `if (cond) a else b` |
 | `log(x)` | `ln(x)` for a scalar, `log(x)` works too, `log(v)` for a vector |
 | `trunc(x)` | `trunc(x)` |
@@ -235,6 +236,8 @@ The geometric functions, except `cross()`, also take scalars, as vectors of one 
 - `pow(x, y)` with a negative `x` is undefined in GLSL, even when the CPU gives a number. Use `x * x` or `abs(x)`.
 - `smoothstep(edge0, edge1, x)` needs `edge0 < edge1`. For a falling edge write `1.0 - smoothstep(…)`.
 - `refract()` and `reflect()` expect the incident vector to point towards the surface, and `n` to be normalized.
+- `Mat2` and `roundEven()` are only for the CPU yet, do not use them in code called from a shader class.
+  Use `round()` there, it also rounds a half to the even number.
 - Code called from a shader class has more restrictions, for example no `Long`, `MutableList`, `null` or recursion.
   The compiler plugin reports them as errors at the place to fix.
   See the `skiagraphia-shader` skill.

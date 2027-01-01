@@ -99,6 +99,19 @@ class ShaderFunctionsTest {
     }
 
     @Test
+    fun `should round a half to the even integer with roundEven`() {
+        // then
+        assert(roundEven(0.5) == 0.0)
+        assert(roundEven(1.5) == 2.0)
+        assert(roundEven(2.5) == 2.0)
+        assert(roundEven(-1.5) == -2.0)
+        assert(roundEven(1.25) == 1.0)
+        assert(roundEven(Vec2(0.5, 1.5)) == Vec2(0.0, 2.0))
+        assert(roundEven(Vec3(2.5, 3.5, -0.5)) == Vec3(2.0, 4.0, 0.0))
+        assert(roundEven(Vec4(-2.5, 0.75, 4.5, 5.5)) == Vec4(-2.0, 1.0, 4.0, 6.0))
+    }
+
+    @Test
     fun `should calculate fract as distance from floor`() {
         // then
         assert(fract(1.25) == 0.25)
@@ -227,6 +240,21 @@ class ShaderFunctionsTest {
         // then
         assert(reflect(Vec2(1.0, -1.0), Vec2(0.0, 1.0)) == Vec2(1.0, 1.0))
         assert(reflect(Vec3(1.0, -1.0, 2.0), Vec3(0.0, 1.0, 0.0)) == Vec3(1.0, 1.0, 2.0))
+    }
+
+    @Test
+    fun `should treat a scalar as a vector of one component`() {
+        // then
+        assert(length(-3.0) == 3.0)
+        assert(distance(1.0, 4.0) == 3.0)
+        assert(dot(2.0, 3.0) == 6.0)
+        assert(normalize(-5.0) == -1.0)
+        assert(normalize(0.0).isNaN())
+        assert(faceforward(2.0, -1.0, 1.0) == 2.0)
+        assert(faceforward(2.0, 1.0, 1.0) == -2.0)
+        assert(reflect(3.0, 1.0) == -3.0)
+        assert(refract(1.0, -1.0, 0.5) == 1.0)
+        assert(refract(0.5, 1.0, 2.0) == 0.0)
     }
 
     @Test

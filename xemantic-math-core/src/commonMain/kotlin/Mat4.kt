@@ -52,6 +52,14 @@ public value class Mat4(
         Vec4(0.0, 0.0, 0.0, v)
     )
 
+    /** Extends [m] with the last two rows and columns of the identity matrix. */
+    public constructor(m: Mat2) : this(
+        Vec4(m[0], 0.0, 0.0),
+        Vec4(m[1], 0.0, 0.0),
+        Vec4(0.0, 0.0, 1.0, 0.0),
+        Vec4(0.0, 0.0, 0.0, 1.0)
+    )
+
     /** Extends [m] with the last row and column of the identity matrix. */
     public constructor(m: Mat3) : this(
         Vec4(m[0], 0.0),
@@ -73,9 +81,18 @@ public value class Mat4(
 
     public inline operator fun minus(m: Mat4): Mat4 = Mat4(c0 - m.c0, c1 - m.c1, c2 - m.c2, c3 - m.c3)
 
+    /** Adds [s] to every component. */
+    public inline operator fun plus(s: Double): Mat4 = Mat4(c0 + s, c1 + s, c2 + s, c3 + s)
+
+    /** Subtracts [s] from every component. */
+    public inline operator fun minus(s: Double): Mat4 = Mat4(c0 - s, c1 - s, c2 - s, c3 - s)
+
     public inline operator fun times(s: Double): Mat4 = Mat4(c0 * s, c1 * s, c2 * s, c3 * s)
 
     public inline operator fun div(s: Double): Mat4 = Mat4(c0 / s, c1 / s, c2 / s, c3 / s)
+
+    /** Divides component by component, it is not a multiplication by the [inverse]. */
+    public inline operator fun div(m: Mat4): Mat4 = Mat4(c0 / m.c0, c1 / m.c1, c2 / m.c2, c3 / m.c3)
 
     /** Multiplies this matrix by the column vector [v]. */
     public inline operator fun times(v: Vec4): Vec4 = c0 * v.x + c1 * v.y + c2 * v.z + c3 * v.w
@@ -97,4 +114,10 @@ public value class Mat4(
 
 }
 
+public inline operator fun Double.plus(m: Mat4): Mat4 = m + this
+
+public inline operator fun Double.minus(m: Mat4): Mat4 = Mat4(this - m.c0, this - m.c1, this - m.c2, this - m.c3)
+
 public inline operator fun Double.times(m: Mat4): Mat4 = m * this
+
+public inline operator fun Double.div(m: Mat4): Mat4 = Mat4(this / m.c0, this / m.c1, this / m.c2, this / m.c3)

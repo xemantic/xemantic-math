@@ -39,14 +39,15 @@ import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradlePlugin
 @Suppress("unused")
 class XemanticMathConventionPlugin : Plugin<Project> {
 
-    @OptIn(ExperimentalKotlinGradlePluginApi::class)
     override fun apply(target: Project) = with(target) {
 
         val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
         val javaTarget = libs.findVersion("javaTarget").get().toString()
         val kotlinTarget = KotlinVersion.fromVersion(libs.findVersion("kotlinTarget").get().toString())
 
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
         plugins.apply(PowerAssertGradlePlugin::class.java)
+        @OptIn(ExperimentalKotlinGradlePluginApi::class)
         extensions.configure<PowerAssertGradleExtension> {
             functions.set(
                 listOf(

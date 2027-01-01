@@ -71,7 +71,7 @@ The vocabulary is the one of GLSL, in two precisions:
 | GLSL | `Double` | `Float` |
 |---|---|---|
 | `vec2`, `vec3`, `vec4` | `Vec2`, `Vec3`, `Vec4` | `Vec2f`, `Vec3f`, `Vec4f` |
-| `mat3`, `mat4` | `Mat3`, `Mat4` | `Mat3f`, `Mat4f` |
+| `mat2`, `mat3`, `mat4` | `Mat2`, `Mat3`, `Mat4` | `Mat2f`, `Mat3f`, `Mat4f` |
 
 Both have the same functions, and `toVec3f()` or `toVec3()` converts between them.
 Doubles need no `f` after every number, floats are what the GPU takes, and they are faster on some platforms.
@@ -101,7 +101,8 @@ this library adds their vector overloads and whatever is missing there.
 Both packages can be imported with a star.
 The `PI` of `kotlin.math` is a `Double`, so write `PI.toFloat()` in calculations on floats.
 
-Values are created with the constructors, which accept the same combinations of arguments as in GLSL, e.g. `Vec4(color.rgb, 1.0)`.
+Values are created with the constructors, which compose scalars and smaller vectors as in GLSL, e.g. `Vec4(color.rgb, 1.0)`,
+and take the first components of a bigger vector, e.g. `Vec3(color)`.
 There are no lowercase `vec4()` functions, translating the names to the ones of the target language is the job of the compiler plugin.
 
 Vectors and matrices are immutable [value classes](https://kotlinlang.org/docs/whatsnew25.html),
@@ -129,6 +130,19 @@ assert(height.isCloseTo(300.0, tolerance = 1e-3))
 
 Every component may differ by `1e-9`, or by `1e-5f` in single precision, unless the tolerance is specified.
 It works with any test library, because it only returns a `Boolean`.
+
+## Skill for AI agents
+
+The [xemantic-math](skills/xemantic-math/SKILL.md) skill teaches an AI agent to write code using this library.
+To add it to your project, run in its root directory:
+
+```shell
+npx skills add xemantic/xemantic-math
+```
+
+Without Node.js, copy the `skills/xemantic-math` directory to the skills directory of your agent,
+e.g. `.agents/skills` or `.claude/skills`.
+Take it from the [tag](https://github.com/xemantic/xemantic-math/tags) of the version you use, so that it describes the same API.
 
 ## License
 

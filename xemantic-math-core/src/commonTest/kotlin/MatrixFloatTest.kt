@@ -23,6 +23,11 @@ import kotlin.test.assertFailsWith
 
 class MatrixFloatTest {
 
+    private val m2 = Mat2f(
+        1f, 2f,
+        3f, 4f
+    )
+
     private val m3 = Mat3f(
         1f, 2f, 3f,
         4f, 5f, 6f,
@@ -137,6 +142,29 @@ class MatrixFloatTest {
     }
 
     @Test
+    fun `should apply a scalar and division to every component`() {
+        // given
+        val one3 = Mat3f(Vec3f(1f), Vec3f(1f), Vec3f(1f))
+        val one4 = Mat4f(Vec4f(1f), Vec4f(1f), Vec4f(1f), Vec4f(1f))
+
+        // then
+        assert(m3 + 1f == m3 + one3)
+        assert(1f + m3 == m3 + one3)
+        assert(m3 - 1f == m3 - one3)
+        assert(1f - m3 == one3 - m3)
+        assert(2f / (one3 * 4f) == one3 * 0.5f)
+        assert(m3 / m3 == one3)
+        assert((m3 * 2f) / (one3 * 2f) == m3)
+        assert(m4 + 1f == m4 + one4)
+        assert(1f + m4 == m4 + one4)
+        assert(m4 - 1f == m4 - one4)
+        assert(1f - m4 == one4 - m4)
+        assert(2f / (one4 * 4f) == one4 * 0.5f)
+        assert(m4 / m4 == one4)
+        assert((m4 * 2f) / (one4 * 2f) == m4)
+    }
+
+    @Test
     fun `should have equal hash codes when equal`() {
         // then
         assert(Mat3f(1f).hashCode() == Mat3f(1f).hashCode())
@@ -188,6 +216,63 @@ class MatrixFloatTest {
         assert(m3 * inverse(m3) isCloseTo Mat3f(1f))
         assert(dense * inverse(dense) isCloseTo Mat4f(1f))
         assert(inverse(dense) * dense isCloseTo Mat4f(1f))
+    }
+
+    @Test
+    fun `should access columns and components of a 2x2 matrix`() {
+        // then
+        assert(m2 == Mat2f(Vec2f(1f, 2f), Vec2f(3f, 4f)))
+        assert(m2[1] == Vec2f(3f, 4f))
+        assert(m2[1][0] == 3f)
+        assertFailsWith<IndexOutOfBoundsException> { m2[2] }
+    }
+
+    @Test
+    fun `should multiply a 2x2 matrix by vectors and matrices`() {
+        // given
+        val quarterTurn = Mat2f(0f, 1f, -1f, 0f)
+        val shear = Mat2f(1f, 0f, 1f, 1f)
+        val v = Vec2f(1f, 2f)
+
+        // then
+        assert(m2 * v == Vec2f(7f, 10f))
+        assert(v * m2 == Vec2f(5f, 11f))
+        assert(quarterTurn * Vec2f(1f, 0f) == Vec2f(0f, 1f))
+        assert(quarterTurn * quarterTurn == Mat2f(-1f))
+        assert(m2 * shear == Mat2f(1f, 2f, 4f, 6f))
+        assert((m2 * shear) * v == m2 * (shear * v))
+        assert(m2 * shear != shear * m2)
+    }
+
+    @Test
+    fun `should apply arithmetic operators to every component of a 2x2 matrix`() {
+        // given
+        val one = Mat2f(Vec2f(1f), Vec2f(1f))
+
+        // then
+        assert(m2 + one == Mat2f(2f, 3f, 4f, 5f))
+        assert(m2 + one - one == m2)
+        assert(m2 * 2f == m2 + m2)
+        assert(2f * m2 == m2 + m2)
+        assert(m2 * 2f / 2f == m2)
+        assert(-m2 == m2 * -1f)
+        assert(m2 + 1f == m2 + one)
+        assert(1f + m2 == m2 + one)
+        assert(m2 - 1f == m2 - one)
+        assert(1f - m2 == one - m2)
+        assert(2f / (one * 4f) == one * 0.5f)
+        assert(m2 / m2 == one)
+        assert(Mat2f(1f).hashCode() == Mat2f(1f).hashCode())
+    }
+
+    @Test
+    fun `should calculate matrix functions of a 2x2 matrix`() {
+        // then
+        assert(matrixCompMult(m2, m2) == Mat2f(1f, 4f, 9f, 16f))
+        assert(transpose(m2) == Mat2f(1f, 3f, 2f, 4f))
+        assert(determinant(m2) == -2f)
+        assert(inverse(m2) == Mat2f(-2f, 1f, 1.5f, -0.5f))
+        assert(m2 * inverse(m2) isCloseTo Mat2f(1f))
     }
 
 }

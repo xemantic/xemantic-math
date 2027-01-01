@@ -16,6 +16,7 @@
 
 package com.xemantic.math.test
 
+import com.xemantic.math.Mat2
 import com.xemantic.math.Mat3
 import com.xemantic.math.Mat4
 import com.xemantic.math.Vec2
@@ -32,7 +33,8 @@ private const val DEFAULT_TOLERANCE = 1e-9
  * For bigger numbers, or less exact calculations, specify the tolerance: `a.isCloseTo(b, tolerance = 1e-3)`.
  *
  * Vectors and matrices are compared component by component, each of them has to be close.
- * A `NaN` is not close to anything, not even to another `NaN`, and an infinity only to the same infinity.
+ * A `NaN` is not close to anything, not even to another `NaN`, and an infinity only to the same infinity,
+ * whatever the tolerance.
  */
 public infix fun Double.isCloseTo(
     other: Double
@@ -42,8 +44,9 @@ public infix fun Double.isCloseTo(
 public fun Double.isCloseTo(
     other: Double,
     tolerance: Double
-): Boolean = this == other // the difference of infinities is NaN
-        || abs(this - other) <= tolerance
+): Boolean = this == other // the difference of the same infinities is NaN
+        || (abs(this - other) <= tolerance
+        && isFinite() && other.isFinite()) // an infinite tolerance would accept an infinity
 
 public infix fun Vec2.isCloseTo(
     other: Vec2
@@ -77,6 +80,15 @@ public fun Vec4.isCloseTo(
         && y.isCloseTo(other.y, tolerance)
         && z.isCloseTo(other.z, tolerance)
         && w.isCloseTo(other.w, tolerance)
+
+public infix fun Mat2.isCloseTo(
+    other: Mat2
+): Boolean = isCloseTo(other, DEFAULT_TOLERANCE)
+
+public fun Mat2.isCloseTo(
+    other: Mat2,
+    tolerance: Double
+): Boolean = (0..1).all { this[it].isCloseTo(other[it], tolerance) }
 
 public infix fun Mat3.isCloseTo(
     other: Mat3

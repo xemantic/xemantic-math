@@ -17,6 +17,7 @@
 package com.xemantic.math.test
 
 import com.xemantic.kotlin.test.assert
+import com.xemantic.math.Mat2
 import com.xemantic.math.Mat3
 import com.xemantic.math.Mat4
 import com.xemantic.math.Vec2
@@ -60,6 +61,11 @@ class IsCloseToTest {
         assert(Double.NEGATIVE_INFINITY isCloseTo Double.NEGATIVE_INFINITY)
         assert(!(Double.POSITIVE_INFINITY isCloseTo Double.NEGATIVE_INFINITY))
         assert(!(Double.POSITIVE_INFINITY isCloseTo Double.MAX_VALUE))
+        assert(Double.POSITIVE_INFINITY.isCloseTo(Double.POSITIVE_INFINITY, tolerance = Double.POSITIVE_INFINITY))
+        assert(!Double.POSITIVE_INFINITY.isCloseTo(Double.NEGATIVE_INFINITY, tolerance = Double.POSITIVE_INFINITY))
+        assert(!Double.POSITIVE_INFINITY.isCloseTo(1.0, tolerance = Double.POSITIVE_INFINITY))
+        assert(!1.0.isCloseTo(Double.NEGATIVE_INFINITY, tolerance = Double.POSITIVE_INFINITY))
+        assert(1.0.isCloseTo(-1.0, tolerance = Double.POSITIVE_INFINITY))
     }
 
     @Test
@@ -99,6 +105,26 @@ class IsCloseToTest {
         assert(axes.none { v isCloseTo v + it * 2e-9 })
         assert(axes.all { v.isCloseTo(v + it * 0.25, tolerance = 0.25) })
         assert(axes.none { v.isCloseTo(v + it * 0.5, tolerance = 0.25) })
+    }
+
+    @Test
+    fun `should compare every component of Mat2`() {
+        // given
+        val m = Mat2(1.0)
+        val axes = listOf(Vec2.UNIT_X, Vec2.UNIT_Y)
+        val units = axes.flatMap { axis ->
+            listOf(
+                Mat2(axis, Vec2.ZERO),
+                Mat2(Vec2.ZERO, axis)
+            )
+        }
+
+        // then
+        assert(m isCloseTo m)
+        assert(units.all { m isCloseTo m + it * 5e-10 })
+        assert(units.none { m isCloseTo m + it * 2e-9 })
+        assert(units.all { m.isCloseTo(m + it * 0.25, tolerance = 0.25) })
+        assert(units.none { m.isCloseTo(m + it * 0.5, tolerance = 0.25) })
     }
 
     @Test

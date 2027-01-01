@@ -70,7 +70,8 @@ The reasons are in [CLAUDE.md](CLAUDE.md#design-goals), next to the rules for ch
 
 ## Comparing with a tolerance
 
-`xemantic-math-test` is published, because everybody testing shader math needs `isCloseTo`. The other modules use it in their tests too.
+`xemantic-math-test` is published, because everybody testing shader math needs `isCloseTo`.
+The other modules use it in their tests too.
 
 - The infix function has a default tolerance, a second one takes it as an argument, because an infix function cannot have two parameters.
 - The tolerance is absolute, a relative one fails close to 0, and applies to each component.
@@ -96,11 +97,13 @@ Fbm, Worley and Voronoi noise are the next candidates, to be written from the pu
 Compared with the built-ins of GLSL ES 3.00, which the compiler plugin generates by default.
 None of it was rejected, it waits for a shader which needs it.
 
-- `mat2`, the first candidate, because rotation in two dimensions is common in noise and patterns
 - matrices which are not square, and `outerProduct`
 - `bvec`, with `lessThan`, `any`, `all`, and `mix` selecting by a `bvec`
 - `ivec`, `uvec` and `uint`, there is only the `Int` of Kotlin
 - `modf`, `isnan` and `isinf` of vectors, `floatBitsToInt` and the related functions, packing and unpacking
+- constructors which use only a part of their last argument, like `vec3(vec2, vec2)`,
+  a matrix from a mix of scalars and vectors, and a scalar from a vector, like `float(v)`
+- `++` and `--` of vectors and matrices
 
 ## Open questions
 

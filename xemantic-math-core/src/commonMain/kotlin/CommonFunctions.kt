@@ -66,6 +66,15 @@ public inline fun round(x: Vec3): Vec3 = x.map { kotlin.math.round(it) }
 
 public inline fun round(x: Vec4): Vec4 = x.map { kotlin.math.round(it) }
 
+/** Rounds to the nearest integer, a half goes to the even one, also on the GPU. */
+public inline fun roundEven(x: Double): Double = kotlin.math.round(x)
+
+public inline fun roundEven(x: Vec2): Vec2 = x.map { roundEven(it) }
+
+public inline fun roundEven(x: Vec3): Vec3 = x.map { roundEven(it) }
+
+public inline fun roundEven(x: Vec4): Vec4 = x.map { roundEven(it) }
+
 /**
  * Fractional part, `x - floor(x)`, never negative.
  *

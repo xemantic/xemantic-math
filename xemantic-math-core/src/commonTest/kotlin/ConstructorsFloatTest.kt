@@ -50,6 +50,40 @@ class ConstructorsFloatTest {
     }
 
     @Test
+    fun `should take the first components of a bigger vector`() {
+        // given
+        val v3 = Vec3f(1f, 2f, 3f)
+        val v4 = Vec4f(1f, 2f, 3f, 4f)
+
+        // then
+        assert(Vec2f(v3) == Vec2f(1f, 2f))
+        assert(Vec2f(v4) == Vec2f(1f, 2f))
+        assert(Vec3f(v4) == v3)
+    }
+
+    @Test
+    fun `should create 2x2 matrices`() {
+        // given
+        val expected = Mat2f(Vec2f(1f, 2f), Vec2f(3f, 4f))
+        val m3 = Mat3f(1f, 2f, 3f, 4f, 5f, 6f, 7f, 8f, 9f)
+
+        // then
+        assert(Mat2f(1f, 2f, 3f, 4f) == expected)
+        assert(Mat2f(2f) == Mat2f(Vec2f(2f, 0f), Vec2f(0f, 2f)))
+        assert(Mat2f(m3) == Mat2f(1f, 2f, 4f, 5f))
+        assert(Mat2f(Mat4f(m3)) == Mat2f(1f, 2f, 4f, 5f))
+        assert(Mat3f(expected) == Mat3f(1f, 2f, 0f, 3f, 4f, 0f, 0f, 0f, 1f))
+        assert(
+            Mat4f(expected) == Mat4f(
+                1f, 2f, 0f, 0f,
+                3f, 4f, 0f, 0f,
+                0f, 0f, 1f, 0f,
+                0f, 0f, 0f, 1f
+            )
+        )
+    }
+
+    @Test
     fun `should create 3x3 matrices`() {
         // given
         val expected = Mat3f(Vec3f(1f, 2f, 3f), Vec3f(4f, 5f, 6f), Vec3f(7f, 8f, 9f))
