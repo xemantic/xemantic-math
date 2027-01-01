@@ -39,6 +39,7 @@ GLSL-style vector and matrix math for Kotlin Multiplatform, in double and single
 | `xemantic-math-core` | Vectors, matrices, and the functions of GLSL, in the package `com.xemantic.math` |
 | `xemantic-math-noise` | Simplex and Perlin noise in two and three dimensions, and a hash function for random numbers, for the CPU only until the compiler plugin supports functions of libraries |
 | `xemantic-math-test` | Comparing numbers, vectors and matrices with a tolerance, see [Testing](#testing) |
+| `xemantic-math-transform` | Quaternions for rotations, for the CPU only, a shader gets the rotation as a matrix |
 | `xemantic-math-benchmarks` | Vectors compared to scalars, not published, see [DEVELOPMENT.md](DEVELOPMENT.md#benchmarks) |
 
 ## Usage

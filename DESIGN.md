@@ -92,6 +92,15 @@ The other modules use it in their tests too.
 
 Fbm, Worley and Voronoi noise are the next candidates, to be written from the published algorithms.
 
+## Rotations
+
+- The quaternions are written from the mathematical definitions, like the Hamilton product, which are named in the source, and not ported from another library.
+- `q * v` divides by the squared length of `q`, so a quaternion which is not normalized, for example after many products, still gives a pure rotation.
+  It costs a division and a few multiplications, but there is no rule to remember.
+- As everywhere in this library, invalid input is not guarded against: an axis or a quaternion of zero length gives `NaN`.
+- They are for the CPU, as long as the compiler plugin cannot compile calls into library modules.
+  `toMat3()` hands a rotation over to a shader.
+
 ## What is missing from GLSL
 
 Compared with the built-ins of GLSL ES 3.00, which the compiler plugin generates by default.
@@ -122,5 +131,5 @@ Try it with one small function of `xemantic-math-noise` before adding more modul
 
 ### Which domains get a module
 
-Noise is the first one.
-Color (sRGB, HSV, OKLab, palettes), signed distance functions, and transformations (rotations, projections, quaternions) may follow when something needs them.
+Noise is the first one, transformations the second, for now only with quaternions, which 3D modelling needs on the CPU.
+Color (sRGB, HSV, OKLab, palettes), signed distance functions, and other transformations (like projections) may follow when something needs them.
