@@ -42,6 +42,7 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(project(":xemantic-math-core"))
+                implementation(project(":xemantic-math-noise"))
                 implementation(libs.kotlinx.benchmark.runtime)
             }
         }

@@ -54,6 +54,20 @@ Small modules do not make shaders smaller, they only make the scope of each clea
 
 The reasons are in [CLAUDE.md](CLAUDE.md#design-goals), next to the rules for changing the code.
 
+## Code of others
+
+- Port only from the original source, never from a collection which edited it, and read the license there.
+  A translation to Kotlin is still a derivative work, so the license of the original applies to it.
+- Port only what can be published under Apache 2.0, like MIT. No stated license means no permission.
+- Keep the copyright and license notice in every file with ported code, add the license text to the resources of the module,
+  and the license to its POM.
+- Algorithms are not covered by copyright: when the license of the code does not fit, implement it from the paper or article,
+  without working from that code.
+- [LYGIA](https://lygia.xyz/) is a good map of what shaders need, but not a source to port from.
+  Its own code is under the Prosperity and Patron licenses, which do not allow publishing a port under Apache 2.0.
+- Do not use `fract(sin(x) * 43758.5453)` as a hash function, however common it is.
+  It magnifies rounding errors, so the CPU and each GPU give a different result.
+
 ## Comparing with a tolerance
 
 `xemantic-math-test` is published, because everybody testing shader math needs `isCloseTo`. The other modules use it in their tests too.
@@ -62,6 +76,18 @@ The reasons are in [CLAUDE.md](CLAUDE.md#design-goals), next to the rules for ch
 - The tolerance is absolute, a relative one fails close to 0, and applies to each component.
 - `NaN` is not close to `NaN`, otherwise a broken calculation could pass a test.
 - No global or scoped tolerance: an assertion should show how strict it is.
+
+## Noise
+
+- `simplexNoise()` and `perlinNoise()` are ported from [webgl-noise](https://github.com/stegu/webgl-noise), and calculated corner by corner, with numbers instead of vectors.
+  A literal translation has to create many vectors, and was about 10 times slower on the JVM in three dimensions, and 3 times or more on Kotlin/Native (see `NoiseBenchmark`).
+  There is only one version, because the faster one has the same pattern.
+- The choice of a gradient must not depend on rounding, so it is made on whole numbers.
+  In three dimensions the original GLSL does depend on it: translated to `Double`, it gives different noise for more than half of the points.
+  The price is that a few gradients differ from the original.
+- Noise based on lookup tables may be faster still on the CPU, but it has another pattern, and a shader would need the table too, so it is not the default.
+
+Fbm, Worley and Voronoi noise are the next candidates, to be written from the published algorithms.
 
 ## What is missing from GLSL
 
@@ -78,17 +104,18 @@ None of it was rejected, it waits for a shader which needs it.
 
 ### Where noise, and other libraries of functions, will live
 
-They are purely numeric, and useful on the CPU alone, for example to generate a terrain, so by the scope above they belong here.
+They are purely numeric, and useful on the CPU alone, for example to generate a terrain, so by the scope above they belong here,
+and `xemantic-math-noise` starts here.
 But the compiler plugin cannot compile the body of a function from another module yet,
-so a shader could not call them.
+so a shader cannot call them.
 
 If the solution requires such a library to be built with the compiler plugin, it cannot be a part of this project:
 it would need the plugin, which needs `xemantic-math-core`, a cycle between two projects.
 Then it has to be a module of the shader project, depending only on `xemantic-math-core`.
 
-Try it with one small hash function before writing the library.
+Try it with one small function of `xemantic-math-noise` before adding more modules like it.
 
 ### Which domains get a module
 
-Noise is the first candidate.
+Noise is the first one.
 Color (sRGB, HSV, OKLab, palettes), signed distance functions, and transformations (rotations, projections, quaternions) may follow when something needs them.

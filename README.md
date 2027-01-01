@@ -37,6 +37,7 @@ GLSL-style vector and matrix math for Kotlin Multiplatform, in double and single
 | Module | Purpose |
 |---|---|
 | `xemantic-math-core` | Vectors, matrices, and the functions of GLSL, in the package `com.xemantic.math` |
+| `xemantic-math-noise` | Simplex and Perlin noise in two and three dimensions, for the CPU only until the compiler plugin supports functions of libraries |
 | `xemantic-math-test` | Comparing numbers, vectors and matrices with a tolerance, see [Testing](#testing) |
 | `xemantic-math-benchmarks` | Vectors compared to scalars, not published, see [DEVELOPMENT.md](DEVELOPMENT.md#benchmarks) |
 
@@ -128,6 +129,11 @@ assert(height.isCloseTo(300.0, tolerance = 1e-3))
 
 Every component may differ by `1e-9`, or by `1e-5f` in single precision, unless the tolerance is specified.
 It works with any test library, because it only returns a `Boolean`.
+
+## License
+
+The project is licensed under the [Apache License 2.0](LICENSE).
+`xemantic-math-noise` contains code ported from [webgl-noise](https://github.com/stegu/webgl-noise), which is under the [MIT License](xemantic-math-noise/src/commonMain/resources/META-INF/LICENSE-webgl-noise).
 
 ## Development
 
