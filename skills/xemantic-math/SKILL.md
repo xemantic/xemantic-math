@@ -1,6 +1,6 @@
 ---
 name: xemantic-math
-description: How to write vector, matrix and shader math in Kotlin with the xemantic-math library (Vec2, Vec3, Vec4, Mat2, Mat3, Mat4 of doubles, Vec2f, Vec3f, Vec4f, Mat2f, Mat3f, Mat4f of floats, swizzles, GLSL functions, simplex and Perlin noise, hash, isCloseTo). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.math, including shader and Filament material classes, or when translating GLSL to Kotlin, or when adding the library to a project.
+description: How to write vector, matrix and shader math in Kotlin with the xemantic-math library (Vec2, Vec3, Vec4, Mat2, Mat3, Mat4 of doubles, Vec2f, Vec3f, Vec4f, Mat2f, Mat3f, Mat4f of floats, swizzles, GLSL functions, simplex and Perlin noise, hash, quaternions, isCloseTo). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.math, including shader and Filament material classes, or when translating GLSL to Kotlin, or when adding the library to a project.
 ---
 
 # Using xemantic-math
@@ -15,9 +15,10 @@ Together with the compiler plugin of [xemantic-shader](https://github.com/xemant
 |---|---|---|
 | `com.xemantic.math:xemantic-math-core` | `com.xemantic.math` | vectors, matrices, and the functions of GLSL |
 | `com.xemantic.math:xemantic-math-noise` | `com.xemantic.math.noise` | `simplexNoise()`, `perlinNoise()`, `hash()` |
+| `com.xemantic.math:xemantic-math-transform` | `com.xemantic.math.transform` | `Quaternion`, `Quaternionf`, `around()` |
 | `com.xemantic.math:xemantic-math-test` | `com.xemantic.math.test` | `isCloseTo()`, only for tests |
 
-The two others bring `xemantic-math-core` with them.
+The others bring `xemantic-math-core` with them.
 Take the version from [Maven Central](https://central.sonatype.com/namespace/com.xemantic.math), do not guess it.
 
 The types are multi-field value classes, experimental in Kotlin 2.5,
@@ -136,6 +137,35 @@ fun starBrightness(uv: Vec2): Double {
 - Animate noise with the time as the third component: `simplexNoise(Vec3(uv * 4.0, time))`.
 - They are only for the CPU yet: a shader class cannot call them, because the compiler plugin needs the source of every function.
 - Fbm, Worley and Voronoi noise are not available, write them with the functions above.
+
+## Rotations
+
+```kotlin
+import com.xemantic.math.transform.*
+
+val turn = around(Vec3.UNIT_Y, radians(90.0)) // counterclockwise when the axis points at the viewer
+val tilt = around(Vec3.UNIT_X, radians(30.0))
+val both = tilt * turn // turns first, then tilts, as with matrices
+
+fun place(p: Vec3, position: Vec3): Vec3 = both * p + position
+
+fun placeBack(p: Vec3, position: Vec3): Vec3 = both.inversed * (p - position)
+
+val matrix: Mat3 = both.toMat3() // the same rotation, for a shader
+```
+
+- The angle is in radians, as everywhere in GLSL: `around(axis, 90.0)` compiles, and turns by 90 radians.
+  With degrees write `around(axis, radians(90.0))`.
+- With floats, `around(Vec3f.UNIT_Y, radians(90f))` gives a `Quaternionf`.
+  Convert with `toQuaternionf()` and `toQuaternion()`.
+- The axis and the quaternion do not have to be normalized, only a length of 0 gives `NaN`.
+  But a quaternion multiplied in each frame by one which is not normalized, like `q = Quaternion(0.05, 0.0, 0.0, 1.0) * q`,
+  grows until the square of its length overflows, and then it does not rotate anymore: write `q = (step * q).normalized` there.
+  The length has to stay between about `1e-150` and `1e150`, with floats between `1e-18` and `1e18`.
+- `Quaternion.IDENTITY` rotates nothing.
+  Note that `w` is the last argument of `Quaternion(x, y, z, w)`.
+- They are only for the CPU yet: a shader class cannot call them, pass the matrix to it.
+- Slerp, Euler angles, look-at and projections are not available.
 
 ## Rules which differ from GLSL
 

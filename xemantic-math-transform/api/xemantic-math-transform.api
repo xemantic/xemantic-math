@@ -1,0 +1,57 @@
+public final class com/xemantic/math/transform/ConversionsKt {
+	public static final fun toQuaternion (Lcom/xemantic/math/transform/Quaternionf;)Lcom/xemantic/math/transform/Quaternion;
+	public static final fun toQuaternionf (Lcom/xemantic/math/transform/Quaternion;)Lcom/xemantic/math/transform/Quaternionf;
+}
+
+public final class com/xemantic/math/transform/Quaternion {
+	public static final field Companion Lcom/xemantic/math/transform/Quaternion$Companion;
+	public fun <init> (DDDD)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInversed ()Lcom/xemantic/math/transform/Quaternion;
+	public final fun getLength ()D
+	public final fun getNormalized ()Lcom/xemantic/math/transform/Quaternion;
+	public final fun getW ()D
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun getZ ()D
+	public fun hashCode ()I
+	public final fun times (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
+	public final fun times (Lcom/xemantic/math/transform/Quaternion;)Lcom/xemantic/math/transform/Quaternion;
+	public final fun toMat3 ()Lcom/xemantic/math/Mat3;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/xemantic/math/transform/Quaternion$Companion {
+	public final fun getIDENTITY ()Lcom/xemantic/math/transform/Quaternion;
+}
+
+public final class com/xemantic/math/transform/QuaternionKt {
+	public static final fun around (Lcom/xemantic/math/Vec3;D)Lcom/xemantic/math/transform/Quaternion;
+}
+
+public final class com/xemantic/math/transform/Quaternionf {
+	public static final field Companion Lcom/xemantic/math/transform/Quaternionf$Companion;
+	public fun <init> (FFFF)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getInversed ()Lcom/xemantic/math/transform/Quaternionf;
+	public final fun getLength ()F
+	public final fun getNormalized ()Lcom/xemantic/math/transform/Quaternionf;
+	public final fun getW ()F
+	public final fun getX ()F
+	public final fun getY ()F
+	public final fun getZ ()F
+	public fun hashCode ()I
+	public final fun times (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
+	public final fun times (Lcom/xemantic/math/transform/Quaternionf;)Lcom/xemantic/math/transform/Quaternionf;
+	public final fun toMat3 ()Lcom/xemantic/math/Mat3f;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/xemantic/math/transform/Quaternionf$Companion {
+	public final fun getIDENTITY ()Lcom/xemantic/math/transform/Quaternionf;
+}
+
+public final class com/xemantic/math/transform/QuaternionfKt {
+	public static final fun around (Lcom/xemantic/math/Vec3f;F)Lcom/xemantic/math/transform/Quaternionf;
+}
+

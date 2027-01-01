@@ -1,0 +1,74 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, linuxArm64, linuxX64, macosArm64, mingwX64, tvosArm64, tvosSimulatorArm64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.xemantic.math:xemantic-math-transform>
+final value class com.xemantic.math.transform/Quaternion { // com.xemantic.math.transform/Quaternion|null[0]
+    constructor <init>(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // com.xemantic.math.transform/Quaternion.<init>|<init>(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
+
+    final val inversed // com.xemantic.math.transform/Quaternion.inversed|{}inversed[0]
+        final inline fun <get-inversed>(): com.xemantic.math.transform/Quaternion // com.xemantic.math.transform/Quaternion.inversed.<get-inversed>|<get-inversed>(){}[0]
+    final val length // com.xemantic.math.transform/Quaternion.length|{}length[0]
+        final inline fun <get-length>(): kotlin/Double // com.xemantic.math.transform/Quaternion.length.<get-length>|<get-length>(){}[0]
+    final val normalized // com.xemantic.math.transform/Quaternion.normalized|{}normalized[0]
+        final inline fun <get-normalized>(): com.xemantic.math.transform/Quaternion // com.xemantic.math.transform/Quaternion.normalized.<get-normalized>|<get-normalized>(){}[0]
+    final val w // com.xemantic.math.transform/Quaternion.w|{}w[0]
+        final fun <get-w>(): kotlin/Double // com.xemantic.math.transform/Quaternion.w.<get-w>|<get-w>(){}[0]
+    final val x // com.xemantic.math.transform/Quaternion.x|{}x[0]
+        final fun <get-x>(): kotlin/Double // com.xemantic.math.transform/Quaternion.x.<get-x>|<get-x>(){}[0]
+    final val y // com.xemantic.math.transform/Quaternion.y|{}y[0]
+        final fun <get-y>(): kotlin/Double // com.xemantic.math.transform/Quaternion.y.<get-y>|<get-y>(){}[0]
+    final val z // com.xemantic.math.transform/Quaternion.z|{}z[0]
+        final fun <get-z>(): kotlin/Double // com.xemantic.math.transform/Quaternion.z.<get-z>|<get-z>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.math.transform/Quaternion.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.math.transform/Quaternion.hashCode|hashCode(){}[0]
+    final fun toMat3(): com.xemantic.math/Mat3 // com.xemantic.math.transform/Quaternion.toMat3|toMat3(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.math.transform/Quaternion.toString|toString(){}[0]
+    final inline fun times(com.xemantic.math.transform/Quaternion): com.xemantic.math.transform/Quaternion // com.xemantic.math.transform/Quaternion.times|times(com.xemantic.math.transform.Quaternion){}[0]
+    final inline fun times(com.xemantic.math/Vec3): com.xemantic.math/Vec3 // com.xemantic.math.transform/Quaternion.times|times(com.xemantic.math.Vec3){}[0]
+
+    final object Companion { // com.xemantic.math.transform/Quaternion.Companion|null[0]
+        final val IDENTITY // com.xemantic.math.transform/Quaternion.Companion.IDENTITY|{}IDENTITY[0]
+            final inline fun <get-IDENTITY>(): com.xemantic.math.transform/Quaternion // com.xemantic.math.transform/Quaternion.Companion.IDENTITY.<get-IDENTITY>|<get-IDENTITY>(){}[0]
+    }
+}
+
+final value class com.xemantic.math.transform/Quaternionf { // com.xemantic.math.transform/Quaternionf|null[0]
+    constructor <init>(kotlin/Float, kotlin/Float, kotlin/Float, kotlin/Float) // com.xemantic.math.transform/Quaternionf.<init>|<init>(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Float){}[0]
+
+    final val inversed // com.xemantic.math.transform/Quaternionf.inversed|{}inversed[0]
+        final inline fun <get-inversed>(): com.xemantic.math.transform/Quaternionf // com.xemantic.math.transform/Quaternionf.inversed.<get-inversed>|<get-inversed>(){}[0]
+    final val length // com.xemantic.math.transform/Quaternionf.length|{}length[0]
+        final inline fun <get-length>(): kotlin/Float // com.xemantic.math.transform/Quaternionf.length.<get-length>|<get-length>(){}[0]
+    final val normalized // com.xemantic.math.transform/Quaternionf.normalized|{}normalized[0]
+        final inline fun <get-normalized>(): com.xemantic.math.transform/Quaternionf // com.xemantic.math.transform/Quaternionf.normalized.<get-normalized>|<get-normalized>(){}[0]
+    final val w // com.xemantic.math.transform/Quaternionf.w|{}w[0]
+        final fun <get-w>(): kotlin/Float // com.xemantic.math.transform/Quaternionf.w.<get-w>|<get-w>(){}[0]
+    final val x // com.xemantic.math.transform/Quaternionf.x|{}x[0]
+        final fun <get-x>(): kotlin/Float // com.xemantic.math.transform/Quaternionf.x.<get-x>|<get-x>(){}[0]
+    final val y // com.xemantic.math.transform/Quaternionf.y|{}y[0]
+        final fun <get-y>(): kotlin/Float // com.xemantic.math.transform/Quaternionf.y.<get-y>|<get-y>(){}[0]
+    final val z // com.xemantic.math.transform/Quaternionf.z|{}z[0]
+        final fun <get-z>(): kotlin/Float // com.xemantic.math.transform/Quaternionf.z.<get-z>|<get-z>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.xemantic.math.transform/Quaternionf.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.xemantic.math.transform/Quaternionf.hashCode|hashCode(){}[0]
+    final fun toMat3(): com.xemantic.math/Mat3f // com.xemantic.math.transform/Quaternionf.toMat3|toMat3(){}[0]
+    final fun toString(): kotlin/String // com.xemantic.math.transform/Quaternionf.toString|toString(){}[0]
+    final inline fun times(com.xemantic.math.transform/Quaternionf): com.xemantic.math.transform/Quaternionf // com.xemantic.math.transform/Quaternionf.times|times(com.xemantic.math.transform.Quaternionf){}[0]
+    final inline fun times(com.xemantic.math/Vec3f): com.xemantic.math/Vec3f // com.xemantic.math.transform/Quaternionf.times|times(com.xemantic.math.Vec3f){}[0]
+
+    final object Companion { // com.xemantic.math.transform/Quaternionf.Companion|null[0]
+        final val IDENTITY // com.xemantic.math.transform/Quaternionf.Companion.IDENTITY|{}IDENTITY[0]
+            final inline fun <get-IDENTITY>(): com.xemantic.math.transform/Quaternionf // com.xemantic.math.transform/Quaternionf.Companion.IDENTITY.<get-IDENTITY>|<get-IDENTITY>(){}[0]
+    }
+}
+
+final inline fun (com.xemantic.math.transform/Quaternion).com.xemantic.math.transform/toQuaternionf(): com.xemantic.math.transform/Quaternionf // com.xemantic.math.transform/toQuaternionf|toQuaternionf@com.xemantic.math.transform.Quaternion(){}[0]
+final inline fun (com.xemantic.math.transform/Quaternionf).com.xemantic.math.transform/toQuaternion(): com.xemantic.math.transform/Quaternion // com.xemantic.math.transform/toQuaternion|toQuaternion@com.xemantic.math.transform.Quaternionf(){}[0]
+final inline fun com.xemantic.math.transform/around(com.xemantic.math/Vec3, kotlin/Double): com.xemantic.math.transform/Quaternion // com.xemantic.math.transform/around|around(com.xemantic.math.Vec3;kotlin.Double){}[0]
+final inline fun com.xemantic.math.transform/around(com.xemantic.math/Vec3f, kotlin/Float): com.xemantic.math.transform/Quaternionf // com.xemantic.math.transform/around|around(com.xemantic.math.Vec3f;kotlin.Float){}[0]
