@@ -81,7 +81,8 @@ Alternatively toggle it for the current file with `Alt`+`Z` (`Option`+`Z` on mac
 ## Benchmarks
 
 The `xemantic-math-benchmarks` module compares the vector functions with the same calculations on scalars,
-and the noise functions with a literal translation of the original GLSL.
+and the noise functions with a literal translation of the original GLSL,
+and the hash function with the one common in shaders.
 It is not published.
 
 ```shell

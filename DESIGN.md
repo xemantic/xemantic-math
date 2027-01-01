@@ -86,6 +86,8 @@ The reasons are in [CLAUDE.md](CLAUDE.md#design-goals), next to the rules for ch
   In three dimensions the original GLSL does depend on it: translated to `Double`, it gives different noise for more than half of the points.
   The price is that a few gradients differ from the original.
 - Noise based on lookup tables may be faster still on the CPU, but it has another pattern, and a shader would need the table too, so it is not the default.
+- `hash()` is calculated on `Int`, so it gives exactly the same numbers in both precisions.
+  The functions which the noise uses internally, like `permute()`, are not public, because they work only within these algorithms.
 
 Fbm, Worley and Voronoi noise are the next candidates, to be written from the published algorithms.
 

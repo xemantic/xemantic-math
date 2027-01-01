@@ -1,3 +1,15 @@
+public final class com/xemantic/math/noise/HashFloatKt {
+	public static final fun hash (F)F
+	public static final fun hash (Lcom/xemantic/math/Vec2f;)F
+	public static final fun hash (Lcom/xemantic/math/Vec3f;)F
+}
+
+public final class com/xemantic/math/noise/HashKt {
+	public static final fun hash (D)D
+	public static final fun hash (Lcom/xemantic/math/Vec2;)D
+	public static final fun hash (Lcom/xemantic/math/Vec3;)D
+}
+
 public final class com/xemantic/math/noise/PerlinNoiseFloatKt {
 	public static final fun perlinNoise (Lcom/xemantic/math/Vec2f;)F
 	public static final fun perlinNoise (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)F
