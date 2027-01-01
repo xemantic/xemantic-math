@@ -12,6 +12,21 @@ Both developers and AI agents are expected to add entries as they encounter surp
 - Keep entries concise: the lesson and its non-obvious *why*, grouped under a heading if a theme emerges.
   Name a symbol or test as a pointer, but don't restate what its source comment already says.
 
+## Design goals
+
+The [goals in the README](README.md#goals) decide every trade-off here: the library is the API of a Kotlin-to-GLSL (and Filament) compiler plugin first,
+and a way to debug such shaders in pure Kotlin, at the highest possible performance, second.
+
+- Do not make a function numerically "better" than its GLSL definition (capping `fract` below 1, overflow-safe `length`, `hypot`, a guarded `normalize`):
+  it would hide in the Kotlin run a bug which still happens on the GPU, and it costs time per call.
+  Keep the GLSL formula and describe the edge case in the KDoc instead — a code review will keep proposing these as fixes.
+- `Float` has 64 bits on JS, so results there differ from the other targets in rounding and range;
+  this is accepted, rounding with `Math.fround` would cost more than it is worth.
+
+- Do not add lowercase factory functions (`vec3()`, `mat4f()`) next to the constructors, even though GLSL spells them this way:
+  two ways to create the same value cause more confusion than benefit, especially for an LLM writing Kotlin,
+  and the compiler plugin translates `Vec3(…)` to `vec3`, `float3` or whatever the target language needs.
+
 ## Conventions
 
 ### Markdown authoring

@@ -1,0 +1,109 @@
+/*
+ * Copyright 2026 Kazimierz Pogoda / Xemantic
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+@file:Suppress("NOTHING_TO_INLINE") // see CLAUDE.md, it saves allocations
+
+package com.xemantic.math
+
+/**
+ * A vector of three doubles, the counterpart of `vec3` in GLSL.
+ *
+ * It is an immutable value class without identity, because shader vectors have value semantics: after `b = a`, changing `b` must
+ * not alter `a`. Compound assignment, e.g. `v += u`, works on a `var`.
+ *
+ * Equality treats `0.0` and `-0.0` as equal, like shaders do, but `NaN` as equal to itself, which
+ * the contract of [equals] requires.
+ */
+public value class Vec3(
+    public val x: Double,
+    public val y: Double,
+    public val z: Double
+) {
+
+    /** Creates a vector with all the components set to [v]. */
+    public constructor(v: Double) : this(v, v, v)
+
+    public constructor(xy: Vec2, z: Double) : this(xy.x, xy.y, z)
+
+    public constructor(x: Double, yz: Vec2) : this(x, yz.x, yz.y)
+
+    public val r: Double inline get() = x
+    public val g: Double inline get() = y
+    public val b: Double inline get() = z
+
+    public val s: Double inline get() = x
+    public val t: Double inline get() = y
+    public val p: Double inline get() = z
+
+    /** Returns the component at the [index], counted from 0. */
+    public inline operator fun get(index: Int): Double = when (index) {
+        0 -> x
+        1 -> y
+        2 -> z
+        else -> throw IndexOutOfBoundsException("Vec3 has no component $index")
+    }
+
+    public inline operator fun plus(v: Vec3): Vec3 = Vec3(x + v.x, y + v.y, z + v.z)
+
+    public inline operator fun minus(v: Vec3): Vec3 = Vec3(x - v.x, y - v.y, z - v.z)
+
+    public inline operator fun times(v: Vec3): Vec3 = Vec3(x * v.x, y * v.y, z * v.z)
+
+    public inline operator fun div(v: Vec3): Vec3 = Vec3(x / v.x, y / v.y, z / v.z)
+
+    public inline operator fun plus(s: Double): Vec3 = Vec3(x + s, y + s, z + s)
+
+    public inline operator fun minus(s: Double): Vec3 = Vec3(x - s, y - s, z - s)
+
+    public inline operator fun times(s: Double): Vec3 = Vec3(x * s, y * s, z * s)
+
+    public inline operator fun div(s: Double): Vec3 = Vec3(x / s, y / s, z / s)
+
+    /** Multiplies this row vector by the matrix [m]. */
+    public inline operator fun times(m: Mat3): Vec3 = Vec3(dot(this, m[0]), dot(this, m[1]), dot(this, m[2]))
+
+    public inline operator fun unaryMinus(): Vec3 = Vec3(-x, -y, -z)
+
+    override fun equals(other: Any?): Boolean = other is Vec3
+            && x sameAs other.x
+            && y sameAs other.y
+            && z sameAs other.z
+
+    override fun hashCode(): Int = 31 * (31 * x.normalizedHash() + y.normalizedHash()) + z.normalizedHash()
+
+    public companion object {
+
+        public val ZERO: Vec3 inline get() = Vec3(0.0)
+
+        public val ONE: Vec3 inline get() = Vec3(1.0)
+
+        public val UNIT_X: Vec3 inline get() = Vec3(1.0, 0.0, 0.0)
+
+        public val UNIT_Y: Vec3 inline get() = Vec3(0.0, 1.0, 0.0)
+
+        public val UNIT_Z: Vec3 inline get() = Vec3(0.0, 0.0, 1.0)
+
+    }
+
+}
+
+public inline operator fun Double.plus(v: Vec3): Vec3 = Vec3(this + v.x, this + v.y, this + v.z)
+
+public inline operator fun Double.minus(v: Vec3): Vec3 = Vec3(this - v.x, this - v.y, this - v.z)
+
+public inline operator fun Double.times(v: Vec3): Vec3 = Vec3(this * v.x, this * v.y, this * v.z)
+
+public inline operator fun Double.div(v: Vec3): Vec3 = Vec3(this / v.x, this / v.y, this / v.z)
