@@ -7,7 +7,7 @@ description: How to write vector, matrix and shader math in Kotlin with the xema
 
 Write the math as in GLSL, either in doubles (`vec3` → `Vec3`, `mat4` → `Mat4`), or in floats (`Vec3f`, `Mat4f`).
 The code runs on the CPU, on every target of the library.
-Together with the compiler plugin of [skiagraphia](https://github.com/xemantic/skiagraphia), the same code is also translated to GLSL and Filament when used in a shader class.
+Together with the compiler plugin of [xemantic-shader](https://github.com/xemantic/xemantic-shader), the same code is also translated to GLSL and Filament when used in a shader class.
 
 ## Setup
 
@@ -33,7 +33,7 @@ kotlin {
 
 The functions are inline, so on the JVM and Android the `jvmTarget` has to be at least 17.
 
-The `com.xemantic.skiagraphia` Gradle plugin sets the flag already.
+The Gradle plugin of `xemantic-shader` sets the flag already.
 
 ## Names
 
@@ -41,7 +41,7 @@ The `com.xemantic.skiagraphia` Gradle plugin sets the flag already.
 To create a value, call the constructor, there are no lowercase functions like `vec3()`:
 
 ```kotlin
-fun shade(baseColor: Vec4, light: Double): Vec4 = Vec4(baseColor.rgb * light, 1.0)
+fun shade(baseColor: Vec4, light: Double) = Vec4(baseColor.rgb * light, 1.0)
 ```
 
 The constants are `Vec3.ZERO`, `Vec3.ONE`, `Vec3.UNIT_X`, `Vec3.UNIT_Y` and `Vec3.UNIT_Z`, and the same of the other vectors. They work in shaders too.
@@ -53,13 +53,13 @@ The constants are `Vec3.ZERO`, `Vec3.ONE`, `Vec3.UNIT_X`, `Vec3.UNIT_Y` and `Vec
 They have exactly the same functions, only the numbers need the `f` suffix:
 
 ```kotlin
-fun shade(baseColor: Vec4f, light: Float): Vec4f = Vec4f(baseColor.rgb * light, 1f)
+fun shade(baseColor: Vec4f, light: Float) = Vec4f(baseColor.rgb * light, 1f)
 ```
 
 - Use doubles by default, and floats when `Float` data dominates, or when the speed matters.
 - Do not mix both in one expression, it does not compile. Convert with `toVec3f()`, `toVec3()`, `toMat4f()`, and so on.
 - Keep bulk data, like positions of particles, in a `FloatArray` in both cases, because the GPU needs floats.
-- Code called from a shader class can use both, see the `skiagraphia-shader` skill.
+- Code called from a shader class can use both, see the skill of `xemantic-shader`.
 
 ## Imports
 
@@ -107,9 +107,9 @@ fun palette(t: Double): Vec3 =
 ```kotlin
 import com.xemantic.math.noise.*
 
-fun height(p: Vec2): Double = 0.5 + 0.5 * simplexNoise(p * 4.0) // the noise is roughly between -1 and 1
+fun height(p: Vec2) = 0.5 + 0.5 * simplexNoise(p * 4.0) // the noise is roughly between -1 and 1
 
-fun tile(uv: Vec2): Double = perlinNoise(uv * 8.0, period = Vec2(8.0)) // seamless, for whole numbers up to 289
+fun tile(uv: Vec2) = perlinNoise(uv * 8.0, period = Vec2(8.0)) // seamless, for whole numbers up to 289
 
 fun clouds(p: Vec3): Double {
     var sum = 0.0
@@ -145,7 +145,7 @@ Compound assignment works on a `var`.
 There is also no `copy()`, and destructuring works only with the names of the components: `val (x, y) = v`.
 
 ```kotlin
-fun premultiply(color: Vec4): Vec4 = Vec4(color.rgb * color.a, color.a) // color.rgb *= color.a
+fun premultiply(color: Vec4) = Vec4(color.rgb * color.a, color.a) // color.rgb *= color.a
 
 fun lift(position: Vec3, height: Double): Vec3 {
     var p = position
@@ -240,7 +240,7 @@ The geometric functions, except `cross()`, also take scalars, as vectors of one 
   Use `round()` there, it also rounds a half to the even number.
 - Code called from a shader class has more restrictions, for example no `Long`, `MutableList`, `null` or recursion.
   The compiler plugin reports them as errors at the place to fix.
-  See the `skiagraphia-shader` skill.
+  See the skill of `xemantic-shader`.
 
 ## Testing
 

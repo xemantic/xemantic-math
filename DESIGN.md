@@ -8,7 +8,7 @@ Change this file together with the decision it describes.
 
 This project contains math which works without a GPU, a compiler plugin, or a graphics engine.
 Whatever needs one of them belongs to the project with the compiler plugin,
-which is [skiagraphia](https://github.com/xemantic/skiagraphia) now, and may become `xemantic-shader`.
+which is [xemantic-shader](https://github.com/xemantic/xemantic-shader).
 
 That project depends on this one, never the other way round.
 So nothing here knows about the target languages:
