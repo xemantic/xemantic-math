@@ -77,3 +77,19 @@ add the following to your `settings.json`:
 ```
 
 Alternatively toggle it for the current file with `Alt`+`Z` (`Option`+`Z` on macOS).
+
+## Benchmarks
+
+The `xemantic-math-benchmarks` module compares the vector functions with the same calculations on scalars.
+It is not published.
+
+```shell
+./gradlew :xemantic-math-benchmarks:jvmBenchmark
+./gradlew :xemantic-math-benchmarks:macosArm64Benchmark
+./gradlew :xemantic-math-benchmarks:linuxX64Benchmark
+./gradlew :xemantic-math-benchmarks:jsBenchmark
+./gradlew :xemantic-math-benchmarks:wasmJsBenchmark
+```
+
+A native benchmark runs only on the platform it is named after.
+Run them one at a time on an idle machine, otherwise they distort each other's results.
