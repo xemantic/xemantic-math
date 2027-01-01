@@ -6,6 +6,14 @@
 // - Show declarations: true
 
 // Library unique name: <com.xemantic.math:xemantic-math-noise>
+final fun com.xemantic.math.noise/fbm(com.xemantic.math/Vec2, kotlin/Int, kotlin/Double = ..., kotlin/Int = ...): kotlin/Double // com.xemantic.math.noise/fbm|fbm(com.xemantic.math.Vec2;kotlin.Int;kotlin.Double;kotlin.Int){}[0]
+final fun com.xemantic.math.noise/fbm(com.xemantic.math/Vec2f, kotlin/Int, kotlin/Float = ..., kotlin/Int = ...): kotlin/Float // com.xemantic.math.noise/fbm|fbm(com.xemantic.math.Vec2f;kotlin.Int;kotlin.Float;kotlin.Int){}[0]
+final fun com.xemantic.math.noise/fbm(com.xemantic.math/Vec3, kotlin/Int, kotlin/Double = ..., kotlin/Int = ...): kotlin/Double // com.xemantic.math.noise/fbm|fbm(com.xemantic.math.Vec3;kotlin.Int;kotlin.Double;kotlin.Int){}[0]
+final fun com.xemantic.math.noise/fbm(com.xemantic.math/Vec3f, kotlin/Int, kotlin/Float = ..., kotlin/Int = ...): kotlin/Float // com.xemantic.math.noise/fbm|fbm(com.xemantic.math.Vec3f;kotlin.Int;kotlin.Float;kotlin.Int){}[0]
+final fun com.xemantic.math.noise/gradientNoise(com.xemantic.math/Vec2, kotlin/Int = ...): kotlin/Double // com.xemantic.math.noise/gradientNoise|gradientNoise(com.xemantic.math.Vec2;kotlin.Int){}[0]
+final fun com.xemantic.math.noise/gradientNoise(com.xemantic.math/Vec2f, kotlin/Int = ...): kotlin/Float // com.xemantic.math.noise/gradientNoise|gradientNoise(com.xemantic.math.Vec2f;kotlin.Int){}[0]
+final fun com.xemantic.math.noise/gradientNoise(com.xemantic.math/Vec3, kotlin/Int = ...): kotlin/Double // com.xemantic.math.noise/gradientNoise|gradientNoise(com.xemantic.math.Vec3;kotlin.Int){}[0]
+final fun com.xemantic.math.noise/gradientNoise(com.xemantic.math/Vec3f, kotlin/Int = ...): kotlin/Float // com.xemantic.math.noise/gradientNoise|gradientNoise(com.xemantic.math.Vec3f;kotlin.Int){}[0]
 final fun com.xemantic.math.noise/hash(com.xemantic.math/Vec2): kotlin/Double // com.xemantic.math.noise/hash|hash(com.xemantic.math.Vec2){}[0]
 final fun com.xemantic.math.noise/hash(com.xemantic.math/Vec2f): kotlin/Float // com.xemantic.math.noise/hash|hash(com.xemantic.math.Vec2f){}[0]
 final fun com.xemantic.math.noise/hash(com.xemantic.math/Vec3): kotlin/Double // com.xemantic.math.noise/hash|hash(com.xemantic.math.Vec3){}[0]

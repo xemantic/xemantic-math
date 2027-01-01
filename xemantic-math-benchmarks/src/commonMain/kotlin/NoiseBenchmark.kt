@@ -17,6 +17,8 @@
 package com.xemantic.math.benchmarks
 
 import com.xemantic.math.*
+import com.xemantic.math.noise.fbm
+import com.xemantic.math.noise.gradientNoise
 import com.xemantic.math.noise.perlinNoise
 import com.xemantic.math.noise.repeatingNoise
 import com.xemantic.math.noise.simplexNoise
@@ -129,6 +131,46 @@ class NoiseBenchmark {
     }
 
     @Benchmark
+    fun gradient2(): Float {
+        var sum = 0f
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += gradientNoise(Vec2f(positions[o], positions[o + 1]), SEED)
+        }
+        return sum
+    }
+
+    @Benchmark
+    fun gradient3(): Float {
+        var sum = 0f
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += gradientNoise(Vec3f(positions[o], positions[o + 1], positions[o + 2]), SEED)
+        }
+        return sum
+    }
+
+    @Benchmark
+    fun fbm2(): Float {
+        var sum = 0f
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += fbm(Vec2f(positions[o], positions[o + 1]), OCTAVES)
+        }
+        return sum
+    }
+
+    @Benchmark
+    fun fbm3(): Float {
+        var sum = 0f
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += fbm(Vec3f(positions[o], positions[o + 1], positions[o + 2]), OCTAVES)
+        }
+        return sum
+    }
+
+    @Benchmark
     fun simplex2Double(): Double {
         var sum = 0.0
         for (i in 0 until COUNT) {
@@ -228,9 +270,50 @@ class NoiseBenchmark {
         return sum
     }
 
+    @Benchmark
+    fun gradient2Double(): Double {
+        var sum = 0.0
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += gradientNoise(Vec2(positions[o].toDouble(), positions[o + 1].toDouble()), SEED)
+        }
+        return sum
+    }
+
+    @Benchmark
+    fun gradient3Double(): Double {
+        var sum = 0.0
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += gradientNoise(Vec3(positions[o].toDouble(), positions[o + 1].toDouble(), positions[o + 2].toDouble()), SEED)
+        }
+        return sum
+    }
+
+    @Benchmark
+    fun fbm2Double(): Double {
+        var sum = 0.0
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += fbm(Vec2(positions[o].toDouble(), positions[o + 1].toDouble()), OCTAVES)
+        }
+        return sum
+    }
+
+    @Benchmark
+    fun fbm3Double(): Double {
+        var sum = 0.0
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += fbm(Vec3(positions[o].toDouble(), positions[o + 1].toDouble(), positions[o + 2].toDouble()), OCTAVES)
+        }
+        return sum
+    }
+
     private companion object {
         const val CELLS = 8
         const val SEED = 3
+        const val OCTAVES = 5
     }
 
 }

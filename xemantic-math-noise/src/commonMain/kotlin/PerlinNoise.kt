@@ -142,8 +142,6 @@ private fun perlin(
     )
 }
 
-private fun fade(t: Double): Double = t * t * t * (t * (t * 6.0 - 15.0) + 10.0)
-
 /** The dot product with one of 49 gradients, a rectangle of 7 by 7 points folded to an octahedron. */
 private fun gradient(hash: Double, x: Double, y: Double, z: Double): Double {
     val row = divideBy7(hash)

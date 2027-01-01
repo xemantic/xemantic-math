@@ -1,3 +1,31 @@
+public final class com/xemantic/math/noise/FbmFloatKt {
+	public static final fun fbm (Lcom/xemantic/math/Vec2f;IFI)F
+	public static final fun fbm (Lcom/xemantic/math/Vec3f;IFI)F
+	public static synthetic fun fbm$default (Lcom/xemantic/math/Vec2f;IFIILjava/lang/Object;)F
+	public static synthetic fun fbm$default (Lcom/xemantic/math/Vec3f;IFIILjava/lang/Object;)F
+}
+
+public final class com/xemantic/math/noise/FbmKt {
+	public static final fun fbm (Lcom/xemantic/math/Vec2;IDI)D
+	public static final fun fbm (Lcom/xemantic/math/Vec3;IDI)D
+	public static synthetic fun fbm$default (Lcom/xemantic/math/Vec2;IDIILjava/lang/Object;)D
+	public static synthetic fun fbm$default (Lcom/xemantic/math/Vec3;IDIILjava/lang/Object;)D
+}
+
+public final class com/xemantic/math/noise/GradientNoiseFloatKt {
+	public static final fun gradientNoise (Lcom/xemantic/math/Vec2f;I)F
+	public static final fun gradientNoise (Lcom/xemantic/math/Vec3f;I)F
+	public static synthetic fun gradientNoise$default (Lcom/xemantic/math/Vec2f;IILjava/lang/Object;)F
+	public static synthetic fun gradientNoise$default (Lcom/xemantic/math/Vec3f;IILjava/lang/Object;)F
+}
+
+public final class com/xemantic/math/noise/GradientNoiseKt {
+	public static final fun gradientNoise (Lcom/xemantic/math/Vec2;I)D
+	public static final fun gradientNoise (Lcom/xemantic/math/Vec3;I)D
+	public static synthetic fun gradientNoise$default (Lcom/xemantic/math/Vec2;IILjava/lang/Object;)D
+	public static synthetic fun gradientNoise$default (Lcom/xemantic/math/Vec3;IILjava/lang/Object;)D
+}
+
 public final class com/xemantic/math/noise/HashFloatKt {
 	public static final fun hash (F)F
 	public static final fun hash (Lcom/xemantic/math/Vec2f;)F
