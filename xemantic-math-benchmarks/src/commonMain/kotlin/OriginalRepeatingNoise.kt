@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Kazimierz Pogoda / Xemantic
+ * Copyright 2027 Kazimierz Pogoda / Xemantic
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,8 +33,8 @@ internal fun originalRepeatingNoise(at: Vec3, cells: Int, seed: Int): Double {
 
     // the slope at a corner of the cell, times the way from it
     fun slope(i: Int, j: Int, k: Int): Double {
-        var hash = seed
-        hash = (hash xor (column.toInt() + i).mod(cells)) * -1640531535
+        var hash = seed * 668265263 // the seed is mixed on its own, before it meets the cell
+        hash = ((hash xor (hash ushr 15)) xor (column.toInt() + i).mod(cells)) * -1640531535
         hash = ((hash xor (hash ushr 15)) xor (row.toInt() + j).mod(cells)) * -2048144777
         hash = ((hash xor (hash ushr 13)) xor (layer.toInt() + k).mod(cells)) * -1028477379
         hash = hash xor (hash ushr 16)

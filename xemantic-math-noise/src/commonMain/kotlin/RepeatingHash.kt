@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Kazimierz Pogoda / Xemantic
+ * Copyright 2027 Kazimierz Pogoda / Xemantic
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,20 @@ package com.xemantic.math.noise
 // The hash of a corner for repeatingNoise(). It goes through the coordinates one after another,
 // so corners which share the first ones share the work too. Changing anything here changes the pattern.
 
-internal fun hashedX(seed: Int, i: Int): Int {
-    val h = (seed xor i) * -1640531535 // 2654435761u
+/**
+ * The seed spread over all the bits, once for a noise value.
+ *
+ * Without it a seed smaller than the number of cells would only change the order of the columns,
+ * for example the seed 4 with 8 cells would give the noise of the seed 0 moved by half of the texture.
+ * The seed 0 stays 0.
+ */
+internal fun hashedSeed(seed: Int): Int {
+    val h = seed * 668265263
+    return h xor (h ushr 15)
+}
+
+internal fun hashedX(hashSeed: Int, i: Int): Int {
+    val h = (hashSeed xor i) * -1640531535 // 2654435761u
     return h xor (h ushr 15)
 }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Kazimierz Pogoda / Xemantic
+ * Copyright 2027 Kazimierz Pogoda / Xemantic
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -47,8 +47,9 @@ private fun repeating(px: Double, py: Double, pz: Double, cells: Int, seed: Int)
     val k0 = wrapped(k.toInt(), cells)
     val j1 = next(j0, cells)
     val k1 = next(k0, cells)
-    val h0 = hashedX(seed, i0)
-    val h1 = hashedX(seed, next(i0, cells))
+    val hs = hashedSeed(seed)
+    val h0 = hashedX(hs, i0)
+    val h1 = hashedX(hs, next(i0, cells))
     val h00 = hashedY(h0, j0)
     val h10 = hashedY(h1, j0)
     val h01 = hashedY(h0, j1)
