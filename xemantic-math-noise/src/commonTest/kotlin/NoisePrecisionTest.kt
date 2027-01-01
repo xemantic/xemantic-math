@@ -78,4 +78,16 @@ class NoisePrecisionTest {
         assert(differences.max() < 1e-3)
     }
 
+    @Test
+    fun `should calculate the same repeating noise in both precisions`() {
+        // when
+        val differences = (0 until 1000).map { i ->
+            val p = Vec3f(i * 0.013f - 6f, 4f - i * 0.007f, i * 0.0031f - 1f)
+            abs(repeatingNoise(p.toVec3(), cells = 12, seed = i) - repeatingNoise(p, cells = 12, seed = i).toDouble())
+        }
+
+        // then
+        assert(differences.max() < 1e-4)
+    }
+
 }

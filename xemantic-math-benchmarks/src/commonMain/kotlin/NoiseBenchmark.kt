@@ -18,6 +18,7 @@ package com.xemantic.math.benchmarks
 
 import com.xemantic.math.*
 import com.xemantic.math.noise.perlinNoise
+import com.xemantic.math.noise.repeatingNoise
 import com.xemantic.math.noise.simplexNoise
 import kotlinx.benchmark.*
 
@@ -108,6 +109,26 @@ class NoiseBenchmark {
     }
 
     @Benchmark
+    fun repeating3(): Float {
+        var sum = 0f
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += repeatingNoise(Vec3f(positions[o], positions[o + 1], positions[o + 2]), CELLS, SEED)
+        }
+        return sum
+    }
+
+    @Benchmark
+    fun originalRepeating3(): Float {
+        var sum = 0f
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += originalRepeatingNoise(Vec3f(positions[o], positions[o + 1], positions[o + 2]), CELLS, SEED)
+        }
+        return sum
+    }
+
+    @Benchmark
     fun simplex2Double(): Double {
         var sum = 0.0
         for (i in 0 until COUNT) {
@@ -185,6 +206,31 @@ class NoiseBenchmark {
             sum += originalPerlin(Vec3(positions[o].toDouble(), positions[o + 1].toDouble(), positions[o + 2].toDouble()))
         }
         return sum
+    }
+
+    @Benchmark
+    fun repeating3Double(): Double {
+        var sum = 0.0
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += repeatingNoise(Vec3(positions[o].toDouble(), positions[o + 1].toDouble(), positions[o + 2].toDouble()), CELLS, SEED)
+        }
+        return sum
+    }
+
+    @Benchmark
+    fun originalRepeating3Double(): Double {
+        var sum = 0.0
+        for (i in 0 until COUNT) {
+            val o = i * 3
+            sum += originalRepeatingNoise(Vec3(positions[o].toDouble(), positions[o + 1].toDouble(), positions[o + 2].toDouble()), CELLS, SEED)
+        }
+        return sum
+    }
+
+    private companion object {
+        const val CELLS = 8
+        const val SEED = 3
     }
 
 }

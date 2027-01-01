@@ -24,6 +24,16 @@ public final class com/xemantic/math/noise/PerlinNoiseKt {
 	public static final fun perlinNoise (Lcom/xemantic/math/Vec3;Lcom/xemantic/math/Vec3;)D
 }
 
+public final class com/xemantic/math/noise/RepeatingNoiseFloatKt {
+	public static final fun repeatingNoise (Lcom/xemantic/math/Vec3f;II)F
+	public static synthetic fun repeatingNoise$default (Lcom/xemantic/math/Vec3f;IIILjava/lang/Object;)F
+}
+
+public final class com/xemantic/math/noise/RepeatingNoiseKt {
+	public static final fun repeatingNoise (Lcom/xemantic/math/Vec3;II)D
+	public static synthetic fun repeatingNoise$default (Lcom/xemantic/math/Vec3;IIILjava/lang/Object;)D
+}
+
 public final class com/xemantic/math/noise/SimplexNoiseFloatKt {
 	public static final fun simplexNoise (Lcom/xemantic/math/Vec2f;)F
 	public static final fun simplexNoise (Lcom/xemantic/math/Vec3f;)F
