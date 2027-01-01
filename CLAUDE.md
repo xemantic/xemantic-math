@@ -108,7 +108,7 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   A shared interface would be 5 to 18 times slower, so change both copies together.
 - The vector functions are `inline` on purpose, despite `NOTHING_TO_INLINE`:
   Kotlin/Native keeps a temporary vector off the heap only if the function creating it was inlined by Kotlin, inlining by LLVM comes too late,
-  and it halves the time of particle and mesh calculations there (see `skiagraphia-benchmarks` in the [skiagraphia](https://github.com/xemantic/skiagraphia) repository).
+  and it halves the time of particle and mesh calculations there (see `xemantic-math-benchmarks`).
   Large bodies, like `inverse`, stay regular functions to not bloat the binaries.
 
 ## Anti-patterns to avoid
