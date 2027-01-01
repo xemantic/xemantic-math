@@ -1669,6 +1669,8 @@ public final class com/xemantic/math/Vec2 {
 	public fun <init> (DD)V
 	public fun <init> (Lcom/xemantic/math/Vec3;)V
 	public fun <init> (Lcom/xemantic/math/Vec4;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
 	public final fun div (D)Lcom/xemantic/math/Vec2;
 	public final fun div (Lcom/xemantic/math/Vec2;)Lcom/xemantic/math/Vec2;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1711,6 +1713,8 @@ public final class com/xemantic/math/Vec2f {
 	public fun <init> (FF)V
 	public fun <init> (Lcom/xemantic/math/Vec3f;)V
 	public fun <init> (Lcom/xemantic/math/Vec4f;)V
+	public final fun component1 ()F
+	public final fun component2 ()F
 	public final fun div (F)Lcom/xemantic/math/Vec2f;
 	public final fun div (Lcom/xemantic/math/Vec2f;)Lcom/xemantic/math/Vec2f;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1754,6 +1758,9 @@ public final class com/xemantic/math/Vec3 {
 	public fun <init> (DLcom/xemantic/math/Vec2;)V
 	public fun <init> (Lcom/xemantic/math/Vec2;D)V
 	public fun <init> (Lcom/xemantic/math/Vec4;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
 	public final fun div (D)Lcom/xemantic/math/Vec3;
 	public final fun div (Lcom/xemantic/math/Vec3;)Lcom/xemantic/math/Vec3;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1801,6 +1808,9 @@ public final class com/xemantic/math/Vec3f {
 	public fun <init> (FLcom/xemantic/math/Vec2f;)V
 	public fun <init> (Lcom/xemantic/math/Vec2f;F)V
 	public fun <init> (Lcom/xemantic/math/Vec4f;)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()F
 	public final fun div (F)Lcom/xemantic/math/Vec3f;
 	public final fun div (Lcom/xemantic/math/Vec3f;)Lcom/xemantic/math/Vec3f;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1851,6 +1861,10 @@ public final class com/xemantic/math/Vec4 {
 	public fun <init> (Lcom/xemantic/math/Vec2;DD)V
 	public fun <init> (Lcom/xemantic/math/Vec2;Lcom/xemantic/math/Vec2;)V
 	public fun <init> (Lcom/xemantic/math/Vec3;D)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
 	public final fun div (D)Lcom/xemantic/math/Vec4;
 	public final fun div (Lcom/xemantic/math/Vec4;)Lcom/xemantic/math/Vec4;
 	public fun equals (Ljava/lang/Object;)Z
@@ -1905,6 +1919,10 @@ public final class com/xemantic/math/Vec4f {
 	public fun <init> (Lcom/xemantic/math/Vec2f;FF)V
 	public fun <init> (Lcom/xemantic/math/Vec2f;Lcom/xemantic/math/Vec2f;)V
 	public fun <init> (Lcom/xemantic/math/Vec3f;F)V
+	public final fun component1 ()F
+	public final fun component2 ()F
+	public final fun component3 ()F
+	public final fun component4 ()F
 	public final fun div (F)Lcom/xemantic/math/Vec4f;
 	public final fun div (Lcom/xemantic/math/Vec4f;)Lcom/xemantic/math/Vec4f;
 	public fun equals (Ljava/lang/Object;)Z

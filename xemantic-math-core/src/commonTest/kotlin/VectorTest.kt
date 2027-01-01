@@ -172,6 +172,29 @@ class VectorTest {
     }
 
     @Test
+    fun `should destructure by position`() {
+        // when
+        val [a2, b2] = Vec2(1.0, 2.0)
+        val [a3, b3, c3] = Vec3(1.0, 2.0, 3.0)
+        val [a4, b4, c4, d4] = Vec4(1.0, 2.0, 3.0, 4.0)
+
+        // then
+        assert(a2 == 1.0 && b2 == 2.0)
+        assert(a3 == 1.0 && b3 == 2.0 && c3 == 3.0)
+        assert(a4 == 1.0 && b4 == 2.0 && c4 == 3.0 && d4 == 4.0)
+    }
+
+    @Test
+    fun `should destructure by name`() {
+        // when
+        val (z, x) = Vec3(1.0, 2.0, 3.0)
+
+        // then
+        assert(x == 1.0)
+        assert(z == 3.0)
+    }
+
+    @Test
     fun `should reject index out of bounds`() {
         // then
         assertFailsWith<IndexOutOfBoundsException> { Vec2(0.0)[2] }

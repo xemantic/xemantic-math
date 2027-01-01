@@ -68,6 +68,15 @@ public value class Vec4f(
         else -> throw IndexOutOfBoundsException("Vec4f has no component $index")
     }
 
+    /** With the other `component` functions, allows destructuring by position: `val [x, y, z, w] = v`. */
+    public inline operator fun component1(): Float = x
+
+    public inline operator fun component2(): Float = y
+
+    public inline operator fun component3(): Float = z
+
+    public inline operator fun component4(): Float = w
+
     public inline operator fun plus(v: Vec4f): Vec4f = Vec4f(x + v.x, y + v.y, z + v.z, w + v.w)
 
     public inline operator fun minus(v: Vec4f): Vec4f = Vec4f(x - v.x, y - v.y, z - v.z, w - v.w)

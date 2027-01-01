@@ -172,6 +172,29 @@ class VectorFloatTest {
     }
 
     @Test
+    fun `should destructure by position`() {
+        // when
+        val [a2, b2] = Vec2f(1f, 2f)
+        val [a3, b3, c3] = Vec3f(1f, 2f, 3f)
+        val [a4, b4, c4, d4] = Vec4f(1f, 2f, 3f, 4f)
+
+        // then
+        assert(a2 == 1f && b2 == 2f)
+        assert(a3 == 1f && b3 == 2f && c3 == 3f)
+        assert(a4 == 1f && b4 == 2f && c4 == 3f && d4 == 4f)
+    }
+
+    @Test
+    fun `should destructure by name`() {
+        // when
+        val (z, x) = Vec3f(1f, 2f, 3f)
+
+        // then
+        assert(x == 1f)
+        assert(z == 3f)
+    }
+
+    @Test
     fun `should reject index out of bounds`() {
         // then
         assertFailsWith<IndexOutOfBoundsException> { Vec2f(0f)[2] }
