@@ -31,15 +31,15 @@ class RepeatingNoiseTest {
         val random = Random(1)
 
         // when
-        val differences = (0 until 20000).map {
+        val largestDifference = (0 until 20000).map {
             val p = Vec3(random.nextDouble(-3.0, 3.0), random.nextDouble(-3.0, 3.0), random.nextDouble(-3.0, 3.0))
             val cells = random.nextInt(1, if (it % 2 == 0) 20 else 5000)
             val seed = random.nextInt()
             abs(repeatingNoise(p, cells, seed) - referenceRepeatingNoise(p, cells, seed))
-        }
+        }.max()
 
         // then
-        assert(differences.max() < 1e-12)
+        assert(largestDifference < 1e-12)
     }
 
     @Test
@@ -48,7 +48,7 @@ class RepeatingNoiseTest {
         val random = Random(2)
 
         // when
-        val differences = (0 until 1000).flatMap {
+        val largestDifference = (0 until 1000).flatMap {
             // multiples of a power of 2, so that adding 1 is exact
             val p = Vec3(random.nextInt(-2048, 2048) / 1024.0, random.nextInt(-2048, 2048) / 1024.0, random.nextInt(-2048, 2048) / 1024.0)
             val cells = random.nextInt(1, 20)
@@ -56,23 +56,23 @@ class RepeatingNoiseTest {
             listOf(Vec3(1.0, 0.0, 0.0), Vec3(0.0, 1.0, 0.0), Vec3(0.0, 0.0, 1.0)).map {
                 abs(noise - repeatingNoise(p + it, cells))
             }
-        }
+        }.max()
 
         // then
-        assert(differences.max() < 1e-12)
+        assert(largestDifference < 1e-12)
     }
 
     @Test
     fun `should be continuous in all three directions also where it repeats`() {
         // when
-        val steps = listOf(Vec3(1.0, 0.0, 0.0), Vec3(0.0, 1.0, 0.0), Vec3(0.0, 0.0, 1.0)).flatMap { direction ->
+        val largestStep = listOf(Vec3(1.0, 0.0, 0.0), Vec3(0.0, 1.0, 0.0), Vec3(0.0, 0.0, 1.0)).flatMap { direction ->
             val line = (-4096..4096).map { repeatingNoise(Vec3(0.3, 0.45, 0.6) + direction * (it / 2048.0), cells = 4) }
             line.zipWithNext { a, b -> abs(a - b) }
-        }
+        }.max()
 
         // then
-        assert(steps.max() < 0.01)
-        assert(steps.max() > 0.001) // it is not flat
+        assert(largestStep < 0.01)
+        assert(largestStep > 0.001) // it is not flat
     }
 
     @Test
@@ -108,11 +108,14 @@ class RepeatingNoiseTest {
         val noises = (0 until 20000).map {
             repeatingNoise(Vec3(random.nextDouble(), random.nextDouble(), random.nextDouble()), cells = 16)
         }
+        val min = noises.min()
+        val max = noises.max()
+        val average = noises.sum() / noises.size.toDouble()
 
         // then
-        assert(noises.min() >= -1.0 && noises.min() < -0.7)
-        assert(noises.max() <= 1.0 && noises.max() > 0.7)
-        assert(abs(noises.sum() / noises.size.toDouble()) < 0.03)
+        assert(min >= -1.0 && min < -0.7)
+        assert(max <= 1.0 && max > 0.7)
+        assert(abs(average) < 0.03)
     }
 
     @Test

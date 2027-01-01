@@ -66,6 +66,9 @@ see [DEVELOPMENT.md](DEVELOPMENT.md#markdown-soft-wrapping-in-the-ide) for how t
   moving every result to a value, just to have a `// when`, would double such a test without making it clearer.
 - Assert a boolean expression with `assert(expr)` from `com.xemantic.kotlin.test` — it is power-assert-instrumented by the `build-logic` convention plugin, so a failure prints every subvalue of the expression.
   Do not fall back to `assertEquals` / `assertTrue` / `assertNotNull` from `kotlin.test`, which discard that information.
+- Keep large collections out of the expression given to `assert`: calculate `val largest = differences.max()` before it, instead of `assert(differences.max() < 1e-12)`.
+  The values of all subexpressions are converted to text even if the assertion passes,
+  which for 24,000 numbers took 2.5 seconds on macosArm64, and exceeded the 2 seconds which a test may take in the browser.
 - Never assert on wall-clock time (a ratio or a bound) in `commonTest`: it runs on every target under whatever CI load there is, and fails with no code change.
   To guard against, say, quadratic backtracking, feed an input large enough that the regression hangs for minutes while the correct code takes milliseconds.
 
