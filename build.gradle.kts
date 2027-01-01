@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalWasmDsl::class, ExperimentalKotlinGradlePluginApi::class)
-
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -76,6 +74,7 @@ kotlin {
         binaries.library()
     }
 
+    @OptIn(ExperimentalWasmDsl::class)
     wasmWasi {
         wasmtime()
         binaries.library()
@@ -131,6 +130,7 @@ tasks {
     named("watchosSimulatorArm64Test") { enabled = false }
 }
 
+@OptIn(ExperimentalKotlinGradlePluginApi::class)
 powerAssert {
     functions = listOf(
         "com.xemantic.kotlin.test.assert",
