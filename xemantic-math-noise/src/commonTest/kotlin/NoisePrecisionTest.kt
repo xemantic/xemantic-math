@@ -33,49 +33,61 @@ class NoisePrecisionTest {
     @Test
     fun `should calculate the same two-dimensional simplex noise in both precisions`() {
         // when
-        val differences = (0 until 1000).map { i ->
+        val largestDifference = (0 until 1000).map { i ->
             val p = Vec2f(i * 0.25f - 125f, 90f - i * 0.125f)
             abs(simplexNoise(p.toVec2()) - simplexNoise(p).toDouble())
-        }
+        }.max()
 
         // then
-        assert(differences.max() < 1e-3)
+        assert(largestDifference < 1e-3)
     }
 
     @Test
     fun `should calculate the same three-dimensional simplex noise in both precisions`() {
         // when
-        val differences = (0 until 1000).map { i ->
+        val largestDifference = (0 until 1000).map { i ->
             val p = Vec3f(i * 0.25f - 125f, 90f - i * 0.125f, i * 0.0625f - 30f)
             abs(simplexNoise(p.toVec3()) - simplexNoise(p).toDouble())
-        }
+        }.max()
 
         // then
-        assert(differences.max() < 1e-3)
+        assert(largestDifference < 1e-3)
     }
 
     @Test
     fun `should calculate the same two-dimensional Perlin noise in both precisions`() {
         // when
-        val differences = (0 until 1000).map { i ->
+        val largestDifference = (0 until 1000).map { i ->
             val p = Vec2f(i * 0.25f - 125f, 90f - i * 0.125f)
             abs(perlinNoise(p.toVec2()) - perlinNoise(p).toDouble())
-        }
+        }.max()
 
         // then
-        assert(differences.max() < 1e-3)
+        assert(largestDifference < 1e-3)
     }
 
     @Test
     fun `should calculate the same three-dimensional Perlin noise in both precisions`() {
         // when
-        val differences = (0 until 1000).map { i ->
+        val largestDifference = (0 until 1000).map { i ->
             val p = Vec3f(i * 0.25f - 125f, 90f - i * 0.125f, i * 0.0625f - 30f)
             abs(perlinNoise(p.toVec3()) - perlinNoise(p).toDouble())
-        }
+        }.max()
 
         // then
-        assert(differences.max() < 1e-3)
+        assert(largestDifference < 1e-3)
+    }
+
+    @Test
+    fun `should calculate the same repeating noise in both precisions`() {
+        // when
+        val largestDifference = (0 until 1000).map { i ->
+            val p = Vec3f(i * 0.013f - 6f, 4f - i * 0.007f, i * 0.0031f - 1f)
+            abs(repeatingNoise(p.toVec3(), cells = 12, seed = i) - repeatingNoise(p, cells = 12, seed = i).toDouble())
+        }.max()
+
+        // then
+        assert(largestDifference < 1e-4)
     }
 
 }

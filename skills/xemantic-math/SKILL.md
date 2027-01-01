@@ -14,7 +14,7 @@ Together with the compiler plugin of [xemantic-shader](https://github.com/xemant
 | Module | Package | Contains |
 |---|---|---|
 | `com.xemantic.math:xemantic-math-core` | `com.xemantic.math` | vectors, matrices, and the functions of GLSL |
-| `com.xemantic.math:xemantic-math-noise` | `com.xemantic.math.noise` | `simplexNoise()`, `perlinNoise()`, `hash()` |
+| `com.xemantic.math:xemantic-math-noise` | `com.xemantic.math.noise` | `simplexNoise()`, `perlinNoise()`, `repeatingNoise()`, `hash()` |
 | `com.xemantic.math:xemantic-math-transform` | `com.xemantic.math.transform` | `Quaternion`, `Quaternionf`, `around()` |
 | `com.xemantic.math:xemantic-math-test` | `com.xemantic.math.test` | `isCloseTo()`, only for tests |
 
@@ -115,6 +115,8 @@ fun height(p: Vec2) = 0.5 + 0.5 * simplexNoise(p * 4.0) // the noise is roughly 
 
 fun tile(uv: Vec2) = perlinNoise(uv * 8.0, period = Vec2(8.0)) // seamless, for whole numbers up to 289
 
+fun grain(uvw: Vec3) = repeatingNoise(uvw, cells = 8, seed = 1) // seamless from 0 to 1, with 8 cells in each direction
+
 fun clouds(p: Vec3): Double {
     var sum = 0.0
     var amplitude = 0.5
@@ -134,7 +136,9 @@ fun starBrightness(uv: Vec2): Double {
 }
 ```
 
-- All of them take a vector of 2 or 3 components, in both precisions, `hash()` also a single number.
+- All of them take a vector of 2 or 3 components, in both precisions, `hash()` also a single number, and `repeatingNoise()` only 3 components.
+- Use `repeatingNoise()` to fill a texture which repeats, it takes about a third of the time of `perlinNoise()` with 3 components, on JS more than a half.
+  For a flat texture pass a constant as the third one: `repeatingNoise(Vec3(uv, 0.3), cells = 8)`.
 - `hash()` gives a number from 0 up to, but not including 1, which is the same for a whole cell of the size 1.
   Multiply the position to have smaller cells. Use it instead of `fract(sin(x) * 43758.5453)`, which depends on the precision.
 - Animate noise with the time as the third component: `simplexNoise(Vec3(uv * 4.0, time))`.

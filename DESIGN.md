@@ -87,6 +87,17 @@ The other modules use it in their tests too.
   In three dimensions the original GLSL does depend on it: translated to `Double`, it gives different noise for more than half of the points.
   The price is that a few gradients differ from the original.
 - Noise based on lookup tables may be faster still on the CPU, but it has another pattern, and a shader would need the table too, so it is not the default.
+- The pattern of `repeatingNoise()` is fixed: [phantasia](https://github.com/xemantic/phantasia) has the same function in GLSL, and both have to give the same numbers.
+  So its hash, its 12 gradients, the fade and the clamping cannot change, only the way they are calculated, and the tests contain their readable definition.
+- That way is 2 to 3 times faster than the readable one, and about 3 times faster than the three-dimensional `perlinNoise()` (see `NoiseBenchmark`), on JS both are closer to 1.8.
+  The corners share the steps of the hash, 14 instead of 24.
+  The gradient is chosen by comparisons instead of a `when` with 12 branches, which is 1.4 times faster on the JVM,
+  and up to 4 times on Kotlin/Native when the positions are random, because the processor cannot predict such a jump.
+  Calculating the signs without branches was slower, except on the JVM with random positions, and slightly on JS.
+  Positions from 0 to 1 need no division, which saves another 10 to 15 % (compare `repeating3InTexture` with `repeating3`).
+- The seed of `repeatingNoise()` is mixed on its own, before it meets the cell.
+  Xored with the cell as it is, a seed smaller than the number of cells only changed the order of the columns:
+  the seed 4 with 8 cells gave the noise of the seed 0, moved by half of the texture.
 - `hash()` is calculated on `Int`, so it gives exactly the same numbers in both precisions.
   The functions which the noise uses internally, like `permute()`, are not public, because they work only within these algorithms.
 
