@@ -100,8 +100,22 @@ The other modules use it in their tests too.
   the seed 4 with 8 cells gave the noise of the seed 0, moved by half of the texture.
 - `hash()` is calculated on `Int`, so it gives exactly the same numbers in both precisions.
   The functions which the noise uses internally, like `permute()`, are not public, because they work only within these algorithms.
+- `gradientNoise()` is for everything which does not have to match webgl-noise, nor to repeat.
+  Its slopes are chosen by a hash on `Int`, so it has a `seed`, does not repeat after 289, and needs no lookup table, also in GLSL ES 3.00.
+  - On macosArm64 it takes about a third of the time of `perlinNoise()` and `simplexNoise()`, in two dimensions 30 to 40 % (see `NoiseBenchmark`).
+  - It starts with the hash of `repeatingNoise()`, but adds one more multiplication.
+    Without it the directions of cells next to each other are related:
+    in two dimensions, with the directions taken from the highest bits, the correlation with cells further along y was up to 0.39, visible as stripes, in three dimensions 0.16.
+  - The seed is mixed on its own too, for the same reason as in `repeatingNoise()`.
+  - The 8 directions in two dimensions start at 22.5 degrees, so none is parallel to the cells.
+  - It is not clamped, which would cost time and give a crease, so it may exceed 1 by about 0.012 in two dimensions, and by almost 0.04 in three.
+- `fbm()` is built only on `gradientNoise()`, without a parameter for the noise function, because a shader cannot take one.
+  - The first octave has the strength `1 - gain`, so the sum needs no division, and another octave does not change the ones before.
+  - The octaves are shifted, otherwise they would all be 0 at whole numbers, and the shifts are exact in both precisions.
+  - Each octave is exactly twice as fine.
+    Factors like 2.02 are a common way to hide what the shifts already solve, so there is no parameter for it.
 
-Fbm, Worley and Voronoi noise are the next candidates, to be written from the published algorithms.
+Worley and Voronoi noise are the next candidates, to be written from the published algorithms.
 
 ## Rotations
 

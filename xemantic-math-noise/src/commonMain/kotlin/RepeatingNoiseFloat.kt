@@ -82,8 +82,3 @@ private fun slope(hash: Int, x: Float, y: Float, z: Float): Float {
     val b = if (plane == 0) y else z
     return (if (hash and 2 == 0) a else -a) + (if (hash and 1 == 0) b else -b)
 }
-
-private fun fade(t: Float): Float = t * t * t * (t * (t * 6.0f - 15.0f) + 10.0f)
-
-/** Unlike `mix()` it multiplies only once. */
-private fun lerp(a: Float, b: Float, t: Float): Float = a + (b - a) * t

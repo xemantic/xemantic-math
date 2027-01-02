@@ -1,6 +1,6 @@
 ---
 name: xemantic-math
-description: How to write vector, matrix and shader math in Kotlin with the xemantic-math library (Vec2, Vec3, Vec4, Mat2, Mat3, Mat4 of doubles, Vec2f, Vec3f, Vec4f, Mat2f, Mat3f, Mat4f of floats, swizzles, GLSL functions, simplex and Perlin noise, hash, quaternions, isCloseTo). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.math, including shader and Filament material classes, or when translating GLSL to Kotlin, or when adding the library to a project.
+description: How to write vector, matrix and shader math in Kotlin with the xemantic-math library (Vec2, Vec3, Vec4, Mat2, Mat3, Mat4 of doubles, Vec2f, Vec3f, Vec4f, Mat2f, Mat3f, Mat4f of floats, swizzles, GLSL functions, simplex, Perlin and gradient noise, fbm, hash, quaternions, isCloseTo). Use when writing, porting, reviewing or testing Kotlin code which imports com.xemantic.math, including shader and Filament material classes, or when translating GLSL to Kotlin, or when adding the library to a project.
 ---
 
 # Using xemantic-math
@@ -14,7 +14,7 @@ Together with the compiler plugin of [xemantic-shader](https://github.com/xemant
 | Module | Package | Contains |
 |---|---|---|
 | `com.xemantic.math:xemantic-math-core` | `com.xemantic.math` | vectors, matrices, and the functions of GLSL |
-| `com.xemantic.math:xemantic-math-noise` | `com.xemantic.math.noise` | `simplexNoise()`, `perlinNoise()`, `repeatingNoise()`, `hash()` |
+| `com.xemantic.math:xemantic-math-noise` | `com.xemantic.math.noise` | `gradientNoise()`, `fbm()`, `simplexNoise()`, `perlinNoise()`, `repeatingNoise()`, `hash()` |
 | `com.xemantic.math:xemantic-math-transform` | `com.xemantic.math.transform` | `Quaternion`, `Quaternionf`, `around()` |
 | `com.xemantic.math:xemantic-math-test` | `com.xemantic.math.test` | `isCloseTo()`, only for tests |
 
@@ -111,23 +111,15 @@ fun palette(t: Double): Vec3 =
 ```kotlin
 import com.xemantic.math.noise.*
 
-fun height(p: Vec2) = 0.5 + 0.5 * simplexNoise(p * 4.0) // the noise is roughly between -1 and 1
+fun height(p: Vec2) = 0.5 + 0.5 * gradientNoise(p * 4.0, seed = 7) // the noise is roughly between -1 and 1
+
+fun clouds(p: Vec3) = fbm(p, octaves = 5) // also gain = 0.5, seed = 0
+
+fun smooth(p: Vec2) = simplexNoise(p * 4.0)
 
 fun tile(uv: Vec2) = perlinNoise(uv * 8.0, period = Vec2(8.0)) // seamless, for whole numbers up to 289
 
 fun grain(uvw: Vec3) = repeatingNoise(uvw, cells = 8, seed = 1) // seamless from 0 to 1, with 8 cells in each direction
-
-fun clouds(p: Vec3): Double {
-    var sum = 0.0
-    var amplitude = 0.5
-    var q = p
-    for (i in 0 until 5) {
-        sum += amplitude * simplexNoise(q)
-        q = q * 2.0 + 17.0
-        amplitude *= 0.5
-    }
-    return sum
-}
 
 fun starBrightness(uv: Vec2): Double {
     val cell = floor(uv * 64.0)
@@ -137,13 +129,18 @@ fun starBrightness(uv: Vec2): Double {
 ```
 
 - All of them take a vector of 2 or 3 components, in both precisions, `hash()` also a single number, and `repeatingNoise()` only 3 components.
+- Use `gradientNoise()` by default.
+  Use `simplexNoise()` and `perlinNoise()` to get the same pattern as webgl-noise (`snoise()`, `cnoise()`), they have no `seed`.
+- `fbm()` adds up octaves of `gradientNoise()`, each twice as fine and `gain` times as strong, do not write this loop yourself.
+  It stays roughly between -1 and 1 for any number of octaves, each costs as much as one `gradientNoise()`.
+- For several independent noises at the same position change the `seed` of `gradientNoise()` or `fbm()`: `Vec2(fbm(p, 4, seed = 1), fbm(p, 4, seed = 2))`.
 - Use `repeatingNoise()` to fill a texture which repeats, it takes about a third of the time of `perlinNoise()` with 3 components, on JS more than a half.
   For a flat texture pass a constant as the third one: `repeatingNoise(Vec3(uv, 0.3), cells = 8)`.
 - `hash()` gives a number from 0 up to, but not including 1, which is the same for a whole cell of the size 1.
   Multiply the position to have smaller cells. Use it instead of `fract(sin(x) * 43758.5453)`, which depends on the precision.
-- Animate noise with the time as the third component: `simplexNoise(Vec3(uv * 4.0, time))`.
+- Animate noise with the time as the third component: `gradientNoise(Vec3(uv * 4.0, time))`.
 - They are only for the CPU yet: a shader class cannot call them, because the compiler plugin needs the source of every function.
-- Fbm, Worley and Voronoi noise are not available, write them with the functions above.
+- Worley and Voronoi noise are not available, write them with the functions above.
 
 ## Rotations
 

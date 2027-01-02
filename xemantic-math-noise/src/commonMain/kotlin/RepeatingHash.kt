@@ -16,8 +16,9 @@
 
 package com.xemantic.math.noise
 
-// The hash of a corner for repeatingNoise(). It goes through the coordinates one after another,
-// so corners which share the first ones share the work too. Changing anything here changes the pattern.
+// The hash of a corner for repeatingNoise(), and the first steps of the one for gradientNoise() and fbm() (see GradientHash.kt).
+// It goes through the coordinates one after another, so corners which share the first ones share the work too.
+// Changing anything here changes the pattern of all three.
 
 /**
  * The seed spread over all the bits, once for a noise value.
