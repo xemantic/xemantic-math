@@ -20,9 +20,6 @@ package com.xemantic.math.noise
 // but these alone let the pattern nearly repeat after a few cells, so one more multiplication follows,
 // and only the highest bits are taken, because they depend on all the others. Changing anything here changes the pattern.
 
-/** Spreads the [seed] over all the bits, otherwise the seeds 0 and 1 would only swap neighboring cells. */
-internal fun seeded(seed: Int): Int = seed * -1640531527 // 2654435769u
-
 /** One of 8 directions, from 0 to 7. */
 internal fun directionOf(hash: Int): Int = (hash * LAST) ushr 29
 
@@ -31,5 +28,5 @@ internal fun edgeOf(hash: Int): Int = (((hash * LAST) ushr 16) * 12) ushr 16
 
 private const val LAST: Int = 668265263
 
-/** Added to the seed for each octave of `fbm()`, so that they do not share the noise with each other, nor with another seed. */
+/** Added to the hashed seed for each octave of `fbm()`, so that they do not share the noise with each other, nor with another seed. */
 internal const val NEXT_OCTAVE: Int = 0x5851F42D

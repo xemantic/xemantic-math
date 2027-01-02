@@ -34,7 +34,7 @@ import com.xemantic.math.Vec3f
  * @param gain from 0 up to, but not including 1, a higher one is rougher.
  * @param seed another one gives another noise.
  */
-public fun fbm(p: Vec2f, octaves: Int, gain: Float = 0.5f, seed: Int = 0): Float = fbmAt(p.x, p.y, octaves, gain, seeded(seed))
+public fun fbm(p: Vec2f, octaves: Int, gain: Float = 0.5f, seed: Int = 0): Float = fbmAt(p.x, p.y, octaves, gain, hashedSeed(seed))
 
 /**
  * Three-dimensional fractal noise (fractional Brownian motion), roughly between -1 and 1: [gradientNoise] with finer and finer details,
@@ -51,38 +51,38 @@ public fun fbm(p: Vec2f, octaves: Int, gain: Float = 0.5f, seed: Int = 0): Float
  * @param gain from 0 up to, but not including 1, a higher one is rougher.
  * @param seed another one gives another noise.
  */
-public fun fbm(p: Vec3f, octaves: Int, gain: Float = 0.5f, seed: Int = 0): Float = fbmAt(p.x, p.y, p.z, octaves, gain, seeded(seed))
+public fun fbm(p: Vec3f, octaves: Int, gain: Float = 0.5f, seed: Int = 0): Float = fbmAt(p.x, p.y, p.z, octaves, gain, hashedSeed(seed))
 
-private fun fbmAt(px: Float, py: Float, octaves: Int, gain: Float, seeded: Int): Float {
+private fun fbmAt(px: Float, py: Float, octaves: Int, gain: Float, hashedSeed: Int): Float {
     var x = px
     var y = py
-    var seed = seeded
+    var hashSeed = hashedSeed
     var amplitude = 1.0f - gain
     var sum = 0.0f
     for (i in 0 until octaves) {
-        sum += amplitude * gradientNoiseAt(x, y, seed)
+        sum += amplitude * gradientNoiseAt(x, y, hashSeed)
         // the shifts are exact in both precisions
         x = x * 2.0f + 0.3125f
         y = y * 2.0f + 0.5625f
-        seed += NEXT_OCTAVE
+        hashSeed += NEXT_OCTAVE
         amplitude *= gain
     }
     return sum
 }
 
-private fun fbmAt(px: Float, py: Float, pz: Float, octaves: Int, gain: Float, seeded: Int): Float {
+private fun fbmAt(px: Float, py: Float, pz: Float, octaves: Int, gain: Float, hashedSeed: Int): Float {
     var x = px
     var y = py
     var z = pz
-    var seed = seeded
+    var hashSeed = hashedSeed
     var amplitude = 1.0f - gain
     var sum = 0.0f
     for (i in 0 until octaves) {
-        sum += amplitude * gradientNoiseAt(x, y, z, seed)
+        sum += amplitude * gradientNoiseAt(x, y, z, hashSeed)
         x = x * 2.0f + 0.3125f
         y = y * 2.0f + 0.5625f
         z = z * 2.0f + 0.8125f
-        seed += NEXT_OCTAVE
+        hashSeed += NEXT_OCTAVE
         amplitude *= gain
     }
     return sum

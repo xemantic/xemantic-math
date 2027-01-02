@@ -34,7 +34,7 @@ class FbmTest {
         fun expected(p: Vec2, octaves: Int, gain: Double, seed: Int) = (0 until octaves).sumOf { octave ->
             val scale = 2.0.pow(octave)
             val at = p * scale + Vec2(0.3125, 0.5625) * (scale - 1.0)
-            (1.0 - gain) * gain.pow(octave) * referenceGradientNoise(at, seed + octave * OCTAVE_SEED)
+            (1.0 - gain) * gain.pow(octave) * referenceGradientNoise(at, seed, octave)
         }
 
         // when
@@ -57,7 +57,7 @@ class FbmTest {
         fun expected(p: Vec3, octaves: Int, gain: Double, seed: Int) = (0 until octaves).sumOf { octave ->
             val scale = 2.0.pow(octave)
             val at = p * scale + Vec3(0.3125, 0.5625, 0.8125) * (scale - 1.0)
-            (1.0 - gain) * gain.pow(octave) * referenceGradientNoise(at, seed + octave * OCTAVE_SEED)
+            (1.0 - gain) * gain.pow(octave) * referenceGradientNoise(at, seed, octave)
         }
 
         // when
@@ -118,6 +118,3 @@ class FbmTest {
     }
 
 }
-
-/** Multiplied by the constant for seeds, modulo 2^32, it is the number which the library adds for each octave. */
-private const val OCTAVE_SEED = 1955117077

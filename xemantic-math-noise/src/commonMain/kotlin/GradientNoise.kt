@@ -31,7 +31,7 @@ import kotlin.math.floor
  * @param p the position, a cell has the size 1.
  * @param seed another one gives another noise.
  */
-public fun gradientNoise(p: Vec2, seed: Int = 0): Double = gradientNoiseAt(p.x, p.y, seeded(seed))
+public fun gradientNoise(p: Vec2, seed: Int = 0): Double = gradientNoiseAt(p.x, p.y, hashedSeed(seed))
 
 /**
  * Three-dimensional gradient noise, roughly between -1 and 1, and 0 at whole numbers.
@@ -44,18 +44,18 @@ public fun gradientNoise(p: Vec2, seed: Int = 0): Double = gradientNoiseAt(p.x, 
  * @param p the position, a cell has the size 1.
  * @param seed another one gives another noise.
  */
-public fun gradientNoise(p: Vec3, seed: Int = 0): Double = gradientNoiseAt(p.x, p.y, p.z, seeded(seed))
+public fun gradientNoise(p: Vec3, seed: Int = 0): Double = gradientNoiseAt(p.x, p.y, p.z, hashedSeed(seed))
 
 /** Separate, because only a function as small as the public one is inlined by the JVM, which saves creating the vector. */
-internal fun gradientNoiseAt(px: Double, py: Double, seeded: Int): Double {
+internal fun gradientNoiseAt(px: Double, py: Double, hashSeed: Int): Double {
     val i = floor(px)
     val j = floor(py)
     val x = px - i
     val y = py - j
     val i0 = i.toInt()
     val j0 = j.toInt()
-    val h0 = hashedX(seeded, i0)
-    val h1 = hashedX(seeded, i0 + 1)
+    val h0 = hashedX(hashSeed, i0)
+    val h1 = hashedX(hashSeed, i0 + 1)
     val u = fade(x)
     return lerp(
         lerp(slope(hashedY(h0, j0), x, y), slope(hashedY(h1, j0), x - 1.0, y), u),
@@ -64,7 +64,7 @@ internal fun gradientNoiseAt(px: Double, py: Double, seeded: Int): Double {
     )
 }
 
-internal fun gradientNoiseAt(px: Double, py: Double, pz: Double, seeded: Int): Double {
+internal fun gradientNoiseAt(px: Double, py: Double, pz: Double, hashSeed: Int): Double {
     val i = floor(px)
     val j = floor(py)
     val k = floor(pz)
@@ -75,8 +75,8 @@ internal fun gradientNoiseAt(px: Double, py: Double, pz: Double, seeded: Int): D
     val j0 = j.toInt()
     val k0 = k.toInt()
     val k1 = k0 + 1
-    val h0 = hashedX(seeded, i0)
-    val h1 = hashedX(seeded, i0 + 1)
+    val h0 = hashedX(hashSeed, i0)
+    val h1 = hashedX(hashSeed, i0 + 1)
     val h00 = hashedY(h0, j0)
     val h10 = hashedY(h1, j0)
     val h01 = hashedY(h0, j0 + 1)

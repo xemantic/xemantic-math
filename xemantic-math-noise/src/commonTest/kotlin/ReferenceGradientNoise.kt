@@ -27,12 +27,12 @@ import kotlin.math.sqrt
 
 // The definition of the pattern of gradientNoise() and fbm(), as readable as possible. The library has to give the same numbers.
 
-internal fun referenceGradientNoise(p: Vec2, seed: Int): Double {
+internal fun referenceGradientNoise(p: Vec2, seed: Int, octave: Int = 0): Double {
     val cell = floor(p)
     val d = p - cell
 
     fun slope(i: Int, j: Int): Double {
-        val hash = referenceHash(seed * 0x9E3779B9u.toInt(), cell.x.toInt() + i, cell.y.toInt() + j)
+        val hash = referenceHash(seed, octave, cell.x.toInt() + i, cell.y.toInt() + j)
         // multiples of 45 degrees, in the order given by the 3 highest bits
         val degrees = doubleArrayOf(22.5, -22.5, 157.5, 202.5, 67.5, 112.5, -67.5, 247.5)[(hash * 668265263u shr 29).toInt()]
         val gradient = Vec2(cos(degrees * PI / 180.0), sin(degrees * PI / 180.0)) * sqrt(8.0 - 4.0 * sqrt(2.0))
@@ -43,12 +43,12 @@ internal fun referenceGradientNoise(p: Vec2, seed: Int): Double {
     return mixed(mixed(slope(0, 0), slope(1, 0), u), mixed(slope(0, 1), slope(1, 1), u), eased(d.y))
 }
 
-internal fun referenceGradientNoise(p: Vec3, seed: Int): Double {
+internal fun referenceGradientNoise(p: Vec3, seed: Int, octave: Int = 0): Double {
     val cell = floor(p)
     val d = p - cell
 
     fun slope(i: Int, j: Int, k: Int): Double {
-        val xy = referenceHash(seed * 0x9E3779B9u.toInt(), cell.x.toInt() + i, cell.y.toInt() + j)
+        val xy = referenceHash(seed, octave, cell.x.toInt() + i, cell.y.toInt() + j)
         val h = (xy xor (cell.z.toInt() + k).toUInt()) * 3266489917u
         val hash = (h xor (h shr 16)) * 668265263u
         val (x, y, z) = d - Vec3(i.toDouble(), j.toDouble(), k.toDouble())
@@ -75,8 +75,9 @@ internal fun referenceGradientNoise(p: Vec3, seed: Int): Double {
     return mixed(level(0), level(1), eased(d.z))
 }
 
-private fun referenceHash(seed: Int, i: Int, j: Int): UInt {
-    val x = (seed xor i).toUInt() * 2654435761u
+private fun referenceHash(seed: Int, octave: Int, i: Int, j: Int): UInt {
+    val s = seed.toUInt() * 668265263u // the seed is mixed on its own, before it meets the cell
+    val x = (((s xor (s shr 15)) + octave.toUInt() * 0x5851F42Du) xor i.toUInt()) * 2654435761u
     val y = ((x xor (x shr 15)) xor j.toUInt()) * 2246822519u
     return y xor (y shr 13)
 }
