@@ -35,6 +35,7 @@ public fun gradientNoise(p: Vec2, seed: Int = 0): Double = gradientNoiseAt(p.x, 
 
 /**
  * Three-dimensional gradient noise, roughly between -1 and 1, and 0 at whole numbers.
+ * It is not clamped, and may exceed this range by almost 0.04.
  *
  * It is faster than [perlinNoise] and [simplexNoise]. Like the noise of Ken Perlin it interpolates between slopes at the corners of cells,
  * but they are chosen by a hash calculated on integers, so it has another pattern than [perlinNoise], and does not repeat after 289.

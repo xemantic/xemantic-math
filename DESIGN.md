@@ -108,11 +108,12 @@ The other modules use it in their tests too.
     in two dimensions, with the directions taken from the highest bits, the correlation with cells further along y was up to 0.39, visible as stripes, in three dimensions 0.16.
   - The seed is mixed on its own too, for the same reason as in `repeatingNoise()`.
   - The 8 directions in two dimensions start at 22.5 degrees, so none is parallel to the cells.
-  - It is not clamped, which would cost time and give a crease, so it may exceed 1 by about a hundredth.
+  - It is not clamped, which would cost time and give a crease, so it may exceed 1 by about 0.012 in two dimensions, and by almost 0.04 in three.
 - `fbm()` is built only on `gradientNoise()`, without a parameter for the noise function, because a shader cannot take one.
   - The first octave has the strength `1 - gain`, so the sum needs no division, and another octave does not change the ones before.
   - The octaves are shifted, otherwise they would all be 0 at whole numbers, and the shifts are exact in both precisions.
-  - Each octave is exactly twice as fine. Factors like 2.02 are a common way to hide what the shifts already solve, so there is no parameter for it.
+  - Each octave is exactly twice as fine.
+    Factors like 2.02 are a common way to hide what the shifts already solve, so there is no parameter for it.
 
 Worley and Voronoi noise are the next candidates, to be written from the published algorithms.
 

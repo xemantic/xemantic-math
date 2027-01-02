@@ -25,9 +25,14 @@ import com.xemantic.math.Vec3f
  *
  * Each of the [octaves] is twice as fine as the one before, and [gain] times as strong.
  * The first one has the strength `1 - gain`, so the sum stays in the range, and more octaves only add details.
- * Each costs as much as one [gradientNoise]. Less than 1 gives 0.
+ * Each costs as much as one [gradientNoise].
+ * With less than 1 octave the result is 0.
  *
  * The details are also shifted, and have their own seeds, otherwise the noise would be 0 at all whole numbers.
+ *
+ * The position is doubled for each octave, so the components of [p] multiplied by 2 to the power of `octaves - 1` have to fit into an `Int`,
+ * beyond that the result is undefined.
+ * Already above 2 to the power of 23 a `Float` has no fraction, so such an octave gives 0.
  *
  * @param p the position, the cells of the first octave have the size 1.
  * @param octaves the number of noises added together, details smaller than a pixel only flicker.
@@ -42,9 +47,14 @@ public fun fbm(p: Vec2f, octaves: Int, gain: Float = 0.5f, seed: Int = 0): Float
  *
  * Each of the [octaves] is twice as fine as the one before, and [gain] times as strong.
  * The first one has the strength `1 - gain`, so the sum stays in the range, and more octaves only add details.
- * Each costs as much as one [gradientNoise]. Less than 1 gives 0.
+ * Each costs as much as one [gradientNoise].
+ * With less than 1 octave the result is 0.
  *
  * The details are also shifted, and have their own seeds, otherwise the noise would be 0 at all whole numbers.
+ *
+ * The position is doubled for each octave, so the components of [p] multiplied by 2 to the power of `octaves - 1` have to fit into an `Int`,
+ * beyond that the result is undefined.
+ * Already above 2 to the power of 23 a `Float` has no fraction, so such an octave gives 0.
  *
  * @param p the position, the cells of the first octave have the size 1.
  * @param octaves the number of noises added together, details smaller than a pixel only flicker.

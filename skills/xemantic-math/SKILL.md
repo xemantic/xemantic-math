@@ -129,7 +129,8 @@ fun starBrightness(uv: Vec2): Double {
 ```
 
 - All of them take a vector of 2 or 3 components, in both precisions, `hash()` also a single number, and `repeatingNoise()` only 3 components.
-- Use `gradientNoise()` by default. Use `simplexNoise()` and `perlinNoise()` to get the same pattern as webgl-noise (`snoise()`, `cnoise()`), they have no `seed`.
+- Use `gradientNoise()` by default.
+  Use `simplexNoise()` and `perlinNoise()` to get the same pattern as webgl-noise (`snoise()`, `cnoise()`), they have no `seed`.
 - `fbm()` adds up octaves of `gradientNoise()`, each twice as fine and `gain` times as strong, do not write this loop yourself.
   It stays roughly between -1 and 1 for any number of octaves, each costs as much as one `gradientNoise()`.
 - For several independent noises at the same position change the `seed` of `gradientNoise()` or `fbm()`: `Vec2(fbm(p, 4, seed = 1), fbm(p, 4, seed = 2))`.
